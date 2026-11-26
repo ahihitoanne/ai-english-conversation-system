@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type RecorderStatus = "idle" | "recording" | "recorded" | "error";
+export type RecorderStatus = "idle" | "preparing" | "recording" | "recorded" | "error";
 
 const PREFERRED_MIME_TYPES = [
   "audio/webm;codecs=opus",
@@ -96,7 +96,14 @@ export function useAudioRecorder() {
     }
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      setStatus("preparing");
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
       streamRef.current = stream;
 
       const mimeType = pickSupportedMimeType();
@@ -112,7 +119,7 @@ export function useAudioRecorder() {
         }
       };
 
-      recorder.onstop = () => {
+      recorder.onstop = async () => {
         const effectiveMime = recorder.mimeType || mimeType || "audio/webm";
         const ext = getFileExtension(effectiveMime);
         const blob = new Blob(chunksRef.current, { type: effectiveMime });
@@ -122,6 +129,22 @@ export function useAudioRecorder() {
           setStatus("error");
           setErrorMessage("Không thu được dữ liệu âm thanh nào. Hãy thử nói lại.");
           return;
+        }
+
+        // Đo chính xác 100% thời lượng của file âm thanh thực tế
+        try {
+          const AudioContextClass = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+          if (AudioContextClass) {
+            const ctx = new AudioContextClass();
+            const arrayBuf = await blob.arrayBuffer();
+            const decoded = await ctx.decodeAudioData(arrayBuf);
+            if (decoded && decoded.duration > 0) {
+              setElapsedMs(Math.round(decoded.duration * 1000));
+            }
+            await ctx.close();
+          }
+        } catch {
+          // fallback giữ nguyên elapsedMs nếu không decode được
         }
 
         const nextUrl = URL.createObjectURL(blob);
@@ -137,10 +160,11 @@ export function useAudioRecorder() {
         setErrorMessage("Có lỗi xảy ra khi đang ghi âm.");
       };
 
+      // Bắt đầu thu với lát cắt 100ms để bắt trọn âm thanh, không bị trễ đuôi
+      recorder.start(100);
       startedAtRef.current = Date.now();
       setElapsedMs(0);
       setStatus("recording");
-      recorder.start(250);
 
       timerRef.current = window.setInterval(() => {
         const nextElapsed = Date.now() - startedAtRef.current;
@@ -148,7 +172,7 @@ export function useAudioRecorder() {
         if (nextElapsed >= MAX_RECORDING_SECONDS * 1000 && recorder.state === "recording") {
           recorder.stop();
         }
-      }, 200);
+      }, 100);
     } catch (error) {
       stopTracksAndTimer();
       setStatus("error");

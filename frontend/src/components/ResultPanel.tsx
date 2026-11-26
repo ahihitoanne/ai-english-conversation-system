@@ -52,7 +52,9 @@ export function ResultPanel({ turns, onUseHint, onClearHistory }: ResultPanelPro
       return;
     }
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
+    // Phát âm tiếng Anh tự nhiên, bỏ qua phần giải nghĩa tiếng Việt trong ngoặc
+    const speechText = text.replace(/\([^)]*\)/g, "").trim() || text;
+    const utterance = new SpeechSynthesisUtterance(speechText);
     utterance.lang = "en-US";
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);

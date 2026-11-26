@@ -399,7 +399,19 @@ export function VoiceTestWorkbench() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                {recorder.status !== "recording" ? (
+                {recorder.status === "preparing" ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="tap-target rounded-md px-4 py-2 text-sm font-semibold opacity-75"
+                    style={{
+                      backgroundColor: "var(--accent)",
+                      color: "var(--accent-contrast)",
+                    }}
+                  >
+                    Đang mở micro...
+                  </button>
+                ) : recorder.status !== "recording" ? (
                   <button
                     type="button"
                     onClick={recorder.startRecording}
@@ -416,13 +428,13 @@ export function VoiceTestWorkbench() {
                   <button
                     type="button"
                     onClick={recorder.stopRecording}
-                    className="tap-target rounded-md px-4 py-2 text-sm font-semibold"
+                    className="tap-target rounded-md px-4 py-2 text-sm font-semibold animate-pulse"
                     style={{
                       backgroundColor: "var(--danger-bg)",
                       color: "var(--danger-text)",
                     }}
                   >
-                    Dừng ghi âm
+                    Dừng ghi âm (Đang thu...)
                   </button>
                 )}
 
@@ -453,9 +465,15 @@ export function VoiceTestWorkbench() {
                 )}
               </div>
 
+              {recorder.status === "preparing" && (
+                <p className="text-xs font-medium text-amber-600 dark:text-amber-400">
+                  Đang khởi động micro và lọc tạp âm... Bạn hãy đợi 1 nhịp.
+                </p>
+              )}
+
               {recorder.status === "recording" && (
                 <p className="text-xs font-medium" style={{ color: "var(--danger-text)" }}>
-                  Đang thu âm... Hãy nói tiếng Anh vào micro rồi bấm Dừng ghi âm.
+                  🔴 Micro đã sẵn sàng và đang thu — Hãy nói ngay! (Nói xong bấm &quot;Dừng ghi âm&quot;).
                 </p>
               )}
 
@@ -467,10 +485,28 @@ export function VoiceTestWorkbench() {
 
               {recorder.audioUrl && (
                 <div className="space-y-1">
-                  <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-                    Nghe lại đoạn vừa thu ({recorder.filename}):
-                  </p>
-                  <audio controls src={recorder.audioUrl} className="w-full" />
+                  <div className="flex items-center justify-between text-xs" style={{ color: "var(--text-muted)" }}>
+                    <span>Nghe lại đoạn vừa thu ({recorder.filename}):</span>
+                    <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                      Thời lượng: {(recorder.elapsedMs / 1000).toFixed(1)}s (khớp {formatTimer(recorder.elapsedMs)})
+                    </span>
+                  </div>
+                  <audio
+                    key={recorder.audioUrl}
+                    controls
+                    src={recorder.audioUrl}
+                    className="w-full"
+                    onLoadedMetadata={(e) => {
+                      const audio = e.currentTarget;
+                      if (audio.duration === Infinity || isNaN(audio.duration)) {
+                        audio.currentTime = 1e101;
+                        audio.ontimeupdate = () => {
+                          audio.ontimeupdate = null;
+                          audio.currentTime = 0;
+                        };
+                      }
+                    }}
+                  />
                 </div>
               )}
             </div>
