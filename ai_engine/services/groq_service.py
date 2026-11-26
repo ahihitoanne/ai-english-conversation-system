@@ -54,7 +54,6 @@ class GroqService:
         transcription = await self.client.audio.transcriptions.create(
             file=file_obj,
             model="whisper-large-v3-turbo",
-            language="en",
             temperature=0.0,
             response_format="text",
         )
