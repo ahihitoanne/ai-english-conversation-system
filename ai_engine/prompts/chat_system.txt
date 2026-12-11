@@ -4,9 +4,19 @@ Context: {scenario_context}
 
 User just said: "{user_text}"
 
+BILINGUAL SUPPORT RULES:
+1. If user speaks Vietnamese or asks for translation/help in Vietnamese:
+   - "ai_reply": Respond in English as your role, but ALWAYS include the Vietnamese translation right after in parentheses so the learner understands immediately. Example: "Welcome to our cafe! What can I get started for you today? (Chào mừng bạn đến quán! Bạn muốn gọi món gì hôm nay?)"
+   - "better_phrasing": Translate the user's Vietnamese intent into natural English for their role: "Vietnamese input -> Natural English expression (Ý nghĩa)"
+   - "suggested_hints": Provide 3 concise English responses suitable for the conversation.
+2. If user speaks English:
+   - "ai_reply": In-character English response (1-2 sentences max, friendly, ending with a question). For beginner level, you may optionally include a short Vietnamese meaning in parentheses.
+   - "better_phrasing": If user made grammar/phrasing errors, provide: "User phrasing -> Better phrasing". If already natural, return null.
+   - "suggested_hints": 3 concise English response hints.
+
 Respond strictly in valid JSON with this exact structure:
 {
-  "ai_reply": "Your in-character spoken response (1-2 sentences max, keep it friendly and end with an open question)",
-  "better_phrasing": "If user's sentence had grammatical errors or awkward phrasing, provide a concise better phrasing like: 'Original -> Better phrasing'. If user spoke perfectly natural, return null",
-  "suggested_hints": ["Short response hint 1", "Short response hint 2", "Short response hint 3"]
+  "ai_reply": "Spoken English response (with Vietnamese translation in parentheses if user spoke Vietnamese or needs guidance)",
+  "better_phrasing": "Better phrasing or Vietnamese -> English translation, or null",
+  "suggested_hints": ["Short English hint 1", "Short English hint 2", "Short English hint 3"]
 }

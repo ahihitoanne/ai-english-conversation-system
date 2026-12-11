@@ -1,4 +1,43 @@
-from app.schemas.chat import ChatTurnResponse, EndSessionRequest
-from app.schemas.scenario import ScenarioSchema, VocabularySchema
+from app.schemas.chat import (
+    StartSessionRequest,
+    StartSessionResponse,
+    ChatTurnResponse,
+    CompleteSessionRequest,
+    SessionSummaryResponse,
+    TurnHistoryOut,
+)
+from app.schemas.scenario import (
+    ScenarioSchema,
+    ScenarioCreate,
+    ScenarioUpdate,
+    VocabularySchema,
+    VocabularyCreate,
+)
+from app.schemas.user import (
+    UserRegister,
+    UserLogin,
+    Token,
+    UserOut,
+    UserProfileUpdate,
+    ChangePasswordRequest,
+)
 
-__all__ = ["ChatTurnResponse", "EndSessionRequest", "ScenarioSchema", "VocabularySchema"]
+__all__ = [
+    "StartSessionRequest",
+    "StartSessionResponse",
+    "ChatTurnResponse",
+    "CompleteSessionRequest",
+    "SessionSummaryResponse",
+    "TurnHistoryOut",
+    "ScenarioSchema",
+    "ScenarioCreate",
+    "ScenarioUpdate",
+    "VocabularySchema",
+    "VocabularyCreate",
+    "UserRegister",
+    "UserLogin",
+    "Token",
+    "UserOut",
+    "UserProfileUpdate",
+    "ChangePasswordRequest",
+]

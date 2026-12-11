@@ -8,7 +8,8 @@ class Scenario(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String(255), nullable=False)
-    category = Column(String(100), nullable=False, default="Daily Life") # "Daily Life" or "Professional"
+    category = Column(String(100), nullable=False, default="Daily Life") # "Daily Life", "Professional", "Travel", etc.
+    difficulty_level = Column(String(20), nullable=False, default="B1")   # CEFR: A1, A2, B1, B2, C1
     user_role = Column(String(100), nullable=False)                     # e.g., "Customer"
     ai_role = Column(String(100), nullable=False)                       # e.g., "Barista"
     context_description = Column(Text, nullable=False)
