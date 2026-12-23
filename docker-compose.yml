@@ -1,6 +1,13 @@
 name: vocabtalk
 
 services:
+  languagetool:
+    image: meyay/languagetool:latest
+    ports:
+      - "127.0.0.1:8081:8081"
+    security_opt:
+      - no-new-privileges:true
+
   db:
     image: pgvector/pgvector:pg16
     container_name: vocabtalk_postgres
@@ -46,6 +53,7 @@ services:
         required: false
     environment:
       - DATABASE_URL=postgresql://postgres:postgrespassword@db:5432/vocabtalk
+      - LANGUAGETOOL_URL=http://languagetool:8081
     volumes:
       - ./core_backend/app:/app/core_backend/app
       - ./core_backend/test_sprint1_sprint2.py:/app/core_backend/test_sprint1_sprint2.py

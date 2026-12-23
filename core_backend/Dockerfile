@@ -18,6 +18,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy backend app and ai_engine modules
 COPY core_backend/ /app/core_backend/
+RUN python /app/core_backend/setup_speaker.py
 COPY ai_engine/ /app/ai_engine/
 
 EXPOSE 8000

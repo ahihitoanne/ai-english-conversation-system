@@ -17,7 +17,11 @@ if errorlevel 1 (
     exit /b 1
 )
 
+docker compose up -d languagetool
+if errorlevel 1 echo [WARN] LanguageTool unavailable. Local grammar rules still work.
 echo [2/3] Starting FastAPI Backend + AI Engine locally on port 8000...
+core_backend\.venv\Scripts\python.exe core_backend\setup_speaker.py
+if errorlevel 1 echo [WARN] Speaker filter unavailable.
 start "VocabTalk Backend" cmd /k "core_backend\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir core_backend --reload --port 8000"
 
 echo [3/3] Starting Next.js Frontend locally on port 3000...
