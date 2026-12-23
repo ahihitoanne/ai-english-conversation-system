@@ -1,0 +1,42 @@
+[
+  {
+    "feature": 0,
+    "language": "JavaScript",
+    "code": "// JavaScript SDK\nimport PocketBase from 'pocketbase';\n\nconst pb = new PocketBase('http://127.0.0.1:8090');\n\n...\n\n// list and search for 'example' collection records\nconst list = await pb.collection('example').getList(1, 100, {\n    filter: 'title != \"\" && created > \"2022-08-01\"',\n    sort: '-created,title',\n});\n\n// or fetch a single 'example' collection record\nconst record = await pb.collection('example').getOne('RECORD_ID');\n\n// delete a single 'example' collection record\nawait pb.collection('example').delete('RECORD_ID');\n\n// create a new 'example' collection record\nconst newRecord = await pb.collection('example').create({\n    title: 'Lorem ipsum dolor sit amet',\n});\n\n// subscribe to changes in any record from the 'example' collection\npb.collection('example').subscribe('*', function (e) {\n    console.log(e.record);\n});\n\n// stop listening for changes in the 'example' collection\npb.collection('example').unsubscribe();"
+  },
+  {
+    "feature": 0,
+    "language": "Dart",
+    "code": "// Dart SDK\nimport 'package:pocketbase/pocketbase.dart';\n\nfinal pb = PocketBase('http://127.0.0.1:8090');\n\n...\n\n// list and search for 'example' collection records\nfinal list = await pb.collection('example').getList(\n    page: 1,\n    perPage: 100,\n    filter: 'title != \"\" && created > \"2022-08-01\"',\n    sort: '-created,title',\n);\n\n// or fetch a single 'example' collection record\nfinal record = await pb.collection('example').getOne('RECORD_ID');\n\n// delete a single 'example' collection record\nawait pb.collection('example').delete('RECORD_ID');\n\n// create a new 'example' collection record\nfinal newRecord = await pb.collection('example').create(body: {\n    'title': 'Lorem ipsum dolor sit amet',\n});\n\n// subscribe to changes in any record from the 'example' collection\npb.collection('example').subscribe('*', (e) => print(e.record));\n\n// stop listening for changes in the 'example' collection\npb.collection('example').unsubscribe();"
+  },
+  {
+    "feature": 1,
+    "language": "JavaScript",
+    "code": "// JavaScript SDK\nimport PocketBase from 'pocketbase';\n\nconst pb = new PocketBase('http://127.0.0.1:8090');\n\n...\n\n// sign-up with username/email and password\nawait pb.collection('users').create({\n    email:           'test@example.com',\n    password:        '123456',\n    passwordConfirm: '123456',\n    name:            'John Doe',\n});\n\n// sign-in with username/email and password\nawait pb.collection('users').authWithPassword('test@example.com', '123456');\n\n// sign-in/sign-up with OAuth2 (Google, Facebook, etc.)\nawait pb.collection('users').authWithOAuth2({\n    provider: 'google',\n});\n\n// send verification email\nawait pb.collection('users').requestVerification('test@example.com');\n\n// send password reset email\nawait pb.collection('users').requestPasswordReset('test@example.com');\n\n// send request email change email\nawait pb.collection('users').requestEmailChange('new@example.com');"
+  },
+  {
+    "feature": 1,
+    "language": "Dart",
+    "code": "// Dart SDK\nimport 'package:pocketbase/pocketbase.dart';\n\nfinal pb = PocketBase('http://127.0.0.1:8090');\n\n...\n\n// sign-up with username/email and password\nawait pb.collection('users').create(body: {\n    'email':           'test@example.com',\n    'password':        '123456',\n    'passwordConfirm': '123456',\n    'name':            'John Doe',\n});\n\n// sign-in with username/email and password\nawait pb.collection('users').authWithPassword('test@example.com', '123456');\n\n// sign-in/sign-up with OAuth2 (Google, Facebook, etc.)\nawait pb.collection('users').authWithOAuth2('google', (url) async {\n    // e.g. await launchUrl(url);\n});\n\n// send verification email\nawait pb.collection('users').requestVerification('test@example.com');\n\n// send password reset email\nawait pb.collection('users').requestPasswordReset('test@example.com');\n\n// send request email change email\nawait pb.collection('users').requestEmailChange('new@example.com');"
+  },
+  {
+    "feature": 2,
+    "language": "JavaScript",
+    "code": "// JavaScript SDK\nimport PocketBase from 'pocketbase';\n\nconst pb = new PocketBase('http://127.0.0.1:8090');\n\n...\n\n// create a new record and upload multiple files\n// (FormData as body also works)\nconst record = await pb.collection('example').create({\n    title: 'Hello world!', // regular text field\n    yourFileField: [\n        new File(['example content 1...'], 'file1.txt'),\n        new File(['example content 2...'], 'file2.txt'),\n    ]\n});\n\n// delete all 'yourFileField' files from the record\nawait pb.collection('example').update(record.id, {\n    yourFileField: null,\n});"
+  },
+  {
+    "feature": 2,
+    "language": "Dart",
+    "code": "// Dart SDK\nimport 'package:pocketbase/pocketbase.dart';\nimport 'package:http/http.dart' as http;\n\nfinal pb = PocketBase('http://127.0.0.1:8090');\n\n...\n\n// create a new record and upload multiple files\nfinal record = await pb.collection('example').create(\n    body: {\n        'title': 'Hello world!', // regular text field\n    },\n    files: [\n        http.MultipartFile.fromString(\n            'yourFileField[0]',\n            'example content 1...',\n            filename: 'file1.txt',\n        ),\n        http.MultipartFile.fromString(\n            'yourFileField[1]',\n            'example content 2...',\n            filename: 'file2.txt',\n        ),\n    ],\n);\n\n// delete all 'yourFileField' files from the record\nawait pb.collection('example').update(record.id, body: {\n    'yourFileField': null,\n});"
+  },
+  {
+    "feature": 3,
+    "language": "Go",
+    "code": "// main.go\n\n// intercept requests\napp.OnRecordUpdateRequest().BindFunc(func(e *core.RecordRequestEvent) error {\n    log.Println(e.Record.Id)\n\n    return e.Next()\n})\n\n// intercept system emails\napp.OnMailerRecordVerificationSend().BindFunc(func(\n    e *core.MailerRecordEvent,\n) error {\n    // send custom email\n    return e.MailClient.Send(...)\n})\n\n// register custom routes\napp.OnServe().BindFunc(func(se *core.ServeEvent) error {\n    se.Router.GET(\"/hello\", func(e *core.RequestEvent) error {\n        return e.String(http.StatusOK, \"Hello!\")\n    }).Bind(apis.RequireSuperuserAuth())\n\n    return se.Next()\n})\n\n// jobs scheduling\napp.Cron().MustAdd(\"hello\", \"*/2 * * * *\", func() {\n    // prints \"Hello!\" every 2 minutes\n    log.Println(\"Hello!\")\n})"
+  },
+  {
+    "feature": 3,
+    "language": "JavaScript",
+    "code": "// pb_hooks/main.pb.js\n\n// intercept requests\nonRecordUpdateRequest((e) => {\n    console.log(e.record.id)\n\n    e.next();\n})\n\n// intercept system emails\nonMailerRecordVerificationSend((e) => {\n    // send custom email\n    e.mailClient.send(...)\n})\n\n// register custom routes\nrouterAdd(\n    \"get\",\n    \"/hello\",\n    (e) => {\n        return e.string(200, \"Hello!\")\n    },\n    $apis.requireSuperuserAuth()\n)\n\n// jobs scheduling\ncronAdd(\"hello\", \"*/2 * * * *\", () => {\n    // prints \"Hello!\" every 2 minutes\n    console.log(\"Hello!\")\n})"
+  }
+]

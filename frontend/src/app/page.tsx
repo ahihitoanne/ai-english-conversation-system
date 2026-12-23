@@ -1,6 +1,6 @@
-import { VoiceTestWorkbench } from "@/components/VoiceTestWorkbench";
+import { LearningWorkspace } from "@/features/workspace/LearningWorkspace";
 
 export default function HomePage() {
-  return <VoiceTestWorkbench />;
+  return <LearningWorkspace />;
 }
 

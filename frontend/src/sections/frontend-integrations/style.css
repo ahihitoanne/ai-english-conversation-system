@@ -1,0 +1,94 @@
+@font-face {
+  font-family: "Source Sans Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/pocketbase/source-sans-pro-v18-latin_cyrillic-regular.woff2") format("woff2");
+}
+.frontend-integrations-root {
+  isolation: isolate;
+  color-scheme: light;
+}
+@scope (.frontend-integrations-root) {
+  :where(h1, h2, h3, h4, ul, ol, p, figure) {
+    margin: revert;
+    font-size: revert;
+    font-weight: revert;
+  }
+  :where(img) {
+    max-width: revert;
+  }
+  :where(ul, ol) {
+    padding: revert;
+    list-style: revert;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  :scope,
+  :scope {
+    margin: 0;
+    padding: 0;
+  }
+  :scope {
+    background: #fff;
+    color: #25272d;
+    font-family: "Source Sans Pro", sans-serif, emoji;
+    font-size: 14.5px;
+    line-height: 22px;
+  }
+  .frontend-integrations {
+    width: 100%;
+    padding: 30px 0 60px;
+    text-align: center;
+  }
+  .wrapper {
+    position: relative;
+    width: 1170px;
+    max-width: 100%;
+    padding: 0 15px;
+    margin: 0 auto;
+  }
+  h2 {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 30px;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 28px;
+  }
+  .logos-list {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 80px;
+  }
+  .list-item {
+    display: block;
+    outline: 0;
+    text-decoration: none;
+    transition: filter 0.15s;
+  }
+  .list-item:hover,
+  .list-item:focus-visible {
+    filter: brightness(1.1);
+  }
+  img {
+    max-width: 100%;
+    vertical-align: top;
+    border: 0;
+  }
+  @media (max-width: 820px) {
+    .logos-list {
+      gap: 40px;
+    }
+  }
+  @media (max-width: 450px) {
+    .logos-list {
+      flex-wrap: wrap;
+    }
+  }
+}

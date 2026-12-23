@@ -1,0 +1,284 @@
+@font-face {
+  font-family: Source Sans Pro;
+  src: url("/pocketbase/source-sans-pro-v18-latin_cyrillic-regular.woff2");
+}
+@font-face {
+  font-family: Source Sans Pro;
+  src: url("/pocketbase/source-sans-pro-v18-latin_cyrillic-600.woff2");
+  font-weight: 600;
+}
+@font-face {
+  font-family: Ubuntu Mono;
+  src: url("/pocketbase/ubuntu-mono-v17-cyrillic_latin-regular.woff2");
+}
+@font-face {
+  font-family: remixicon;
+  src: url("/pocketbase/remixicon.woff2");
+}
+.backend-features-and-sdk-root {
+  isolation: isolate;
+  color-scheme: light;
+}
+@scope (.backend-features-and-sdk-root) {
+  :where(h1, h2, h3, h4, ul, ol, p, figure) {
+    margin: revert;
+    font-size: revert;
+    font-weight: revert;
+  }
+  :where(img) {
+    max-width: revert;
+  }
+  :where(ul, ol) {
+    padding: revert;
+    list-style: revert;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  :scope {
+    margin: 0;
+    background: #fff;
+    color: #25272d;
+    font:
+      14.5px/22px "Source Sans Pro",
+      sans-serif;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    cursor: pointer;
+  }
+  main {
+    padding: 42px 15px 30px;
+  }
+  .backend-section {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 28px;
+    margin: 0 0 30px;
+  }
+  .features-section {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+  }
+  .features-tabs {
+    width: 450px;
+    flex-shrink: 0;
+    background: #e8eaee;
+    border-radius: 4px;
+  }
+  .tab-item {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 30px;
+    border-bottom: 1px solid #dfe2e7;
+    background: transparent;
+    transition: background 0.15s;
+    outline: 0;
+    user-select: none;
+  }
+  .tab-item:first-child {
+    border-radius: 4px 4px 0 0;
+  }
+  .tab-item h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 24px;
+    margin: 0 0 15px;
+  }
+  .tab-item i {
+    font-size: 19px;
+    color: #617079;
+    line-height: 25px;
+  }
+  .tab-item p {
+    margin: 0;
+  }
+  .tab-item:hover,
+  .tab-item:focus-visible {
+    background: #dfe2e7;
+  }
+  .tab-item.active,
+  .tab-item:active {
+    background: #d9dde2;
+  }
+  .tab-item.active i {
+    color: inherit;
+  }
+  .tab-item:before {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    margin-top: -12px;
+    border: 12px solid transparent;
+    border-right: 0;
+    border-left-color: #dfe2e7;
+    transform: rotateY(90deg);
+    transform-origin: 0 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.15s,
+      visibility 0.15s,
+      transform 0.15s;
+  }
+  .tab-item.active:before {
+    transform: rotateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+  i {
+    font-family: remixicon;
+    font-style: normal;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  .explore {
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 15px;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 0 0 4px 4px;
+    transition: background 0.15s;
+  }
+  .explore i {
+    font-size: 20px;
+    transition: transform 0.15s;
+  }
+  .explore:hover,
+  .explore:focus-visible {
+    background: #dfe2e7;
+  }
+  .explore:hover i,
+  .explore:focus-visible i {
+    transform: translateX(3px);
+  }
+  .code-preview {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    max-height: 656px;
+    overflow: auto;
+    border-radius: 4px;
+    background: #e8eaee;
+  }
+  .code-preview code {
+    display: block;
+    width: 100%;
+    min-height: 100%;
+    padding: 15px;
+    font:
+      14.5px/1.379 "Ubuntu Mono",
+      monospace;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-radius: 4px;
+  }
+  .sdk-btns {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+  }
+  .sdk-btns button {
+    height: 30px;
+    min-width: 80px;
+    padding: 5px 12px;
+    font-size: 13px;
+    line-height: 13px;
+    font-weight: 600;
+    background: #d9dde2;
+    color: rgba(37, 39, 45, 0.7);
+    transition:
+      color 0.15s,
+      background 0.15s;
+  }
+  .sdk-btns button:first-child {
+    border-radius: 4px 0 0 4px;
+  }
+  .sdk-btns button:last-child {
+    border-radius: 0 4px 4px 0;
+  }
+  .sdk-btns button.selected {
+    background: #25272d;
+    color: #fff;
+  }
+  .sdk-btns button:hover {
+    color: #25272d;
+    background: #dae0e3;
+  }
+  .sdk-btns button.selected:hover {
+    color: #fff;
+    background: #36383e;
+  }
+  .sdk-btns button:focus-visible {
+    outline: 2px solid #617079;
+    outline-offset: 2px;
+  }
+  .token.comment {
+    color: #3c526d;
+  }
+  .token.keyword {
+    color: #a04900;
+  }
+  .token.string {
+    color: #116b00;
+  }
+  .token.number {
+    color: #755f00;
+  }
+  .token.function {
+    color: #7c00aa;
+  }
+  .token.class-name,
+  .token.property {
+    color: #005a8e;
+  }
+  @media (max-width: 820px) {
+    main {
+      padding: 42px 15px 30px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .features-tabs {
+      width: 100%;
+    }
+    .tab-item {
+      padding: 15px 20px;
+      pointer-events: none;
+    }
+    .tab-item.active {
+      background: transparent;
+    }
+    .tab-item:before {
+      display: none;
+    }
+    .code-preview {
+      display: none;
+    }
+  }
+}

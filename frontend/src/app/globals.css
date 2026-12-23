@@ -203,3 +203,65 @@ dialog::backdrop {
   white-space: nowrap !important;
 }
 
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; filter: blur(4px); transform: translateY(12px); }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+}
+
+@keyframes slideRightIn {
+  from { opacity: 0; filter: blur(4px); transform: translateX(18px); }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateX(0px);
+  }
+}
+
+@keyframes testimonialIn {
+  from { opacity: 0; filter: blur(4px); transform: translateY(16px) scale(.96); }
+  to {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px) scale(1);
+  }
+}
+
+dialog.signin-modal[open]:modal {
+  inset: 0;
+  margin: 0;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+.signin-page .bg-primary { background-color: #6d42dc; color: white; }
+.signin-page button.bg-primary:hover { background-color: #5931bd; }
+.signin-page .border-border { border-color: var(--border); }
+.signin-page .bg-secondary { background-color: var(--surface-muted); }
+.signin-page .text-muted-foreground { color: var(--text-muted); }
+body:has(.signin-modal:modal) { overflow: hidden; }
+.signin-page .custom-checkbox { width: 1rem; height: 1rem; accent-color: #7041dc; }
+.signin-page button:disabled { opacity: .6; cursor: wait; }
+@media (prefers-reduced-motion: no-preference) {
+  .signin-page .animate-element { animation: fadeSlideIn .5s ease both; }
+  .signin-page .animate-slide-right { animation: slideRightIn .65s ease both; }
+  .signin-page .animate-testimonial { animation: testimonialIn .55s ease both; }
+  .signin-page .animate-delay-100 { animation-delay: 55ms; }
+  .signin-page .animate-delay-200 { animation-delay: 110ms; }
+  .signin-page .animate-delay-300 { animation-delay: 165ms; }
+  .signin-page .animate-delay-400 { animation-delay: 220ms; }
+  .signin-page .animate-delay-500 { animation-delay: 275ms; }
+  .signin-page .animate-delay-600 { animation-delay: 330ms; }
+  .signin-page .animate-delay-700 { animation-delay: 385ms; }
+  .signin-page .animate-delay-800 { animation-delay: 440ms; }
+  .signin-page .animate-delay-900 { animation-delay: 495ms; }
+  .signin-page .animate-delay-1000 { animation-delay: 550ms; }
+  .signin-page .animate-delay-1200 { animation-delay: 660ms; }
+  .signin-page .animate-delay-1400 { animation-delay: 770ms; }
+}
