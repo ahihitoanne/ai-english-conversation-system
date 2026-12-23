@@ -61,6 +61,6 @@ def init_db():
     check_postgres_connection()
     # Import all models to register with Base.metadata
     from app.models.user import User  # noqa: F401
-    from app.models.scenario import Scenario, Vocabulary  # noqa: F401
+    from app.models.scenario import Scenario, Topic, Vocabulary  # noqa: F401
     from app.models.session import SessionHistory, TurnHistory  # noqa: F401
     Base.metadata.create_all(bind=engine)
