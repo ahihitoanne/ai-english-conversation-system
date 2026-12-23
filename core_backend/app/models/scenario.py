@@ -3,12 +3,22 @@ from sqlalchemy import Column, Integer, String, Text, Boolean, DateTime, Foreign
 from sqlalchemy.orm import relationship
 from app.core.database import Base
 
+class Topic(Base):
+    __tablename__ = "topics"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String(100), unique=True, index=True, nullable=False)
+    description = Column(Text, nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
 class Scenario(Base):
     __tablename__ = "scenarios"
 
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String(255), nullable=False)
-    category = Column(String(100), nullable=False, default="Daily Life") # "Daily Life" or "Professional"
+    category = Column(String(100), nullable=False, default="Daily Life") # "Daily Life", "Professional", "Travel", etc.
+    difficulty_level = Column(String(20), nullable=False, default="B1")   # CEFR: A1, A2, B1, B2, C1
     user_role = Column(String(100), nullable=False)                     # e.g., "Customer"
     ai_role = Column(String(100), nullable=False)                       # e.g., "Barista"
     context_description = Column(Text, nullable=False)

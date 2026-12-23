@@ -212,3 +212,27 @@ Bấm **Đăng nhập** ➡️ Bạn sẽ thấy các bảng dữ liệu `scenar
   cd core_backend
   .venv\Scripts\uvicorn app.main:app --reload --port 8000
   ```
+## Kiểm tra ngữ pháp và luyện nói rảnh tay
+
+### Lọc giọng nói khi dùng mic rảnh tay
+
+Nếu dùng môi trường Python đã tạo từ trước, cập nhật thư viện từ thư mục gốc bằng `core_backend\.venv\Scripts\python.exe -m pip install -r core_backend/requirements.txt`. Với Docker, chọn build lại backend. Lần đầu khởi chạy, `setup_speaker.py` tải [WeSpeaker ResNet34](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models) khoảng 26,5 MB và kiểm tra SHA-256. Các lần sau dùng lại mô hình trên máy.
+
+1. Giữ **Chỉ nhận giọng của tôi** và bật mic. Đọc trọn câu mẫu một mình, cách mic khoảng một gang tay rồi ngừng nói. Đợi AI chào.
+2. Nhờ người khác nói riêng một câu. Kiểm tra app báo bỏ qua, không tạo lượt mới. Sau đó tự nói một câu. Khi mic khó nhận từ ngắn như “Hi”, thử nói “Hello, I'd like some coffee”.
+3. Dừng rảnh tay rồi bật lại để thu mẫu mới. Có thể bỏ chọn bộ lọc nếu muốn dùng chung mic.
+
+Backend nhận âm thanh và dùng WebRTC VAD cùng WeSpeaker để so giọng ngay trên máy chủ dự án. Mẫu giọng ở bộ nhớ tạm của trang khi bật mic, không lưu trong hồ sơ. Chỉ các lượt qua bộ lọc được gửi tới Groq trong chế độ này. Có thể vẫn lọt tiếng nền và giọng nói chồng nhau. Bộ lọc không dùng để xác thực danh tính. Ghi âm từng lượt và tải tệp vẫn dùng bước xác nhận riêng.
+
+### Ngữ pháp và chế độ song ngữ
+
+Chạy `run_services.bat` từ thư mục gốc. Docker tải LanguageTool ở lần đầu. Nếu đã chạy ứng dụng từ trước, có thể khởi động riêng bằng `docker compose up -d languagetool` rồi khởi động lại backend để nạp API mới. Backend trong Docker dùng địa chỉ `http://languagetool:8081`. Khi chạy Python trực tiếp, mặc định là `http://127.0.0.1:8081`.
+
+- **Ghi âm từng lượt** — Chọn **Nhận dạng và xem lại**. Sau khi ngừng sửa 550 ms, văn bản được gửi qua FastAPI đến LanguageTool nội bộ. Chọn gợi ý nếu phù hợp. Nếu dịch vụ đang khởi động, vẫn dùng được sửa nhanh và xác nhận.
+- **Rảnh tay** — Mở phòng luyện, tắt chế độ câu mẫu rồi chọn **Bật mic rảnh tay** trong Chrome trên localhost hoặc HTTPS. Cho phép micro, đợi AI đọc xong và nói khi thấy **Đến lượt bạn nói**. Mỗi lượt tối đa 30 giây. Gợi ý ngữ pháp hiển thị song song, không tự sửa câu đã gửi.
+- **Hướng dẫn song ngữ Anh – Việt** — Bật mặc định. Bạn có thể trả lời bằng tiếng Việt, tiếng Anh hoặc bấm **Nghe câu mẫu**. Ứng dụng gửi sau khoảng 1,8 giây ngừng nói. Sau 8 giây chờ, ứng dụng hỏi bạn còn đó không. Sau tổng cộng 18 giây chờ, ứng dụng đọc câu trả lời mẫu. Thời gian phát lời nhắc không tính vào thời gian chờ. Không gửi lượt trống đến AI. Nếu trình duyệt thiếu giọng đọc tiếng Việt, xem bản dịch trong ngoặc hoặc bổ sung giọng tiếng Việt trên thiết bị rồi mở lại trình duyệt.
+- **Chỉ luyện tiếng Anh** — Bỏ chọn hướng dẫn song ngữ trước khi bật mic để dùng nhận dạng tiếng Anh, tự gửi sau khoảng 1,2 giây và tắt lời nhắc.
+- **Dừng** — Chọn **Dừng rảnh tay** hoặc chuyển thẻ để tắt micro. Sau 30 giây không phát hiện lời nói, ứng dụng cũng dừng. Lượt đã gửi có thể vẫn được lưu. Để lưu báo cáo, kết thúc phiên trong phòng luyện.
+- **Hạn mức** — Rảnh tay gửi âm thanh từng lượt tới Groq và văn bản tới Gemini qua backend. Không bật nếu chỉ muốn luyện với câu mẫu. LanguageTool xử lý văn bản nội bộ, không cần khóa API riêng.
+
+Để kiểm tra dịch vụ ngữ pháp, mở Swagger tại `http://localhost:8000/docs`, gọi `POST /api/v1/grammar/check` với `{"text":"She go to school every day."}`. Kết quả nên gợi ý `goes`. Nếu nhận 503, chạy `docker compose logs --tail 30 languagetool`.

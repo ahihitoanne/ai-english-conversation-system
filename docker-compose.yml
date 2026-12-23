@@ -1,4 +1,13 @@
+name: vocabtalk
+
 services:
+  languagetool:
+    image: meyay/languagetool:latest
+    ports:
+      - "127.0.0.1:8081:8081"
+    security_opt:
+      - no-new-privileges:true
+
   db:
     image: pgvector/pgvector:pg16
     container_name: vocabtalk_postgres
@@ -15,7 +24,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U postgres -d vocabtalk"]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
 
   # Web UI để xem bảng dữ liệu trực quan trong trình duyệt (http://localhost:8080)
   adminer:
@@ -25,11 +34,11 @@ services:
     ports:
       - "8080:8080"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
-  # Backend Container (Dành cho Cách 2: Chạy toàn bộ bằng Docker)
+  # Core Backend + AI Engine Container (http://localhost:8000/docs)
   backend:
-    profiles: ["all", "full"]
     build:
       context: .
       dockerfile: core_backend/Dockerfile
@@ -37,13 +46,30 @@ services:
     restart: always
     ports:
       - "8000:8000"
+    env_file:
+      - path: ./core_backend/.env
+        required: false
+      - path: ./ai_engine/.env
+        required: false
     environment:
       - DATABASE_URL=postgresql://postgres:postgrespassword@db:5432/vocabtalk
-      - GROQ_API_KEY=${GROQ_API_KEY:-gsk_your_groq_api_key_here}
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-your_gemini_api_key_here}
+      - LANGUAGETOOL_URL=http://languagetool:8081
+    volumes:
+      - ./core_backend/app:/app/core_backend/app
+      - ./core_backend/test_sprint1_sprint2.py:/app/core_backend/test_sprint1_sprint2.py
+      - ./core_backend/test_sprint3.py:/app/core_backend/test_sprint3.py
+      - ./core_backend/test_sprint4.py:/app/core_backend/test_sprint4.py
+      - ./core_backend/test_ai_pipeline.py:/app/core_backend/test_ai_pipeline.py
+      - ./ai_engine:/app/ai_engine
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health').read()"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
 
 volumes:
   postgres_data:
