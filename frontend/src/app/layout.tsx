@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "VocabTalk | Kiểm thử Hội thoại AI",
-  description: "Khung frontend tối giản để kiểm thử ghi âm, audio và text với FastAPI VocabTalk.",
+  title: "VocabTalk | Luyện Hội thoại Tiếng Anh Nhập vai với Trợ lý AI",
+  description:
+    "Ứng dụng luyện nói tiếng Anh nhập vai theo ngữ cảnh tích hợp Groq Whisper STT, Google Gemini, Better Phrasing, Báo cáo năng lực và Quản trị nội dung.",
 };
 
 export const viewport: Viewport = {
