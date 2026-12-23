@@ -1,0 +1,264 @@
+.vt-library {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.vt-library h1,
+.vt-lesson h2 {
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+.vt-library form,
+.vt-library nav,
+.vt-lesson > header,
+.vt-lesson summary,
+.vt-task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vt-library form,
+.vt-library nav {
+  flex-wrap: wrap;
+}
+.vt-library form {
+  margin-top: 12px;
+}
+.vt-library form :is(input, select),
+.vt-library nav button {
+  background: white;
+  border: 1px solid #a9b5bc;
+  border-radius: 8px;
+  min-height: 45px;
+  padding: 9px 12px;
+  min-width: 0;
+}
+.vt-library input {
+  flex: 2 1 200px;
+}
+.vt-library select {
+  flex: 1 1 155px;
+}
+.vt-library nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.vt-library nav small {
+  color: var(--text-muted);
+}
+.vt-library nav button[aria-pressed="true"] {
+  background: #d1eff8;
+  border-color: var(--text);
+}
+.vt-lesson {
+  border: 2px solid var(--text);
+  border-radius: 16px;
+  box-shadow: 4px 5px var(--text);
+  overflow: hidden;
+}
+.vt-lesson > header {
+  background: var(--sky);
+  gap: 20px;
+  padding: 20px 28px;
+  border-bottom: 2px solid;
+}
+.vt-lesson > header > span {
+  font-size: 45px;
+  background: #fff1bc;
+  padding: 8px 14px;
+  border: 2px solid;
+  border-radius: 18px;
+  box-shadow: 3px 3px var(--text);
+  transform: rotate(-6deg);
+}
+.vt-lesson > header small {
+  font-weight: 600;
+  font-size: 15px;
+}
+.vt-lesson-body {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  padding: 24px 28px;
+  gap: 28px;
+}
+.vt-lesson-body section:only-child {
+  grid-column: 1 / -1;
+}
+.vt-lesson h3 {
+  font-size: 21px;
+  font-weight: 700;
+}
+.vt-task {
+  width: 100%;
+  margin-top: 12px;
+  text-align: left;
+  font-weight: 600;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.vt-task b {
+  background: var(--text);
+  color: white;
+  text-align: center;
+  width: 28px;
+  line-height: 28px;
+  border-radius: 50%;
+  flex: none;
+}
+.vt-task svg {
+  margin-left: auto;
+  flex: none;
+}
+.vt-task[aria-pressed="true"] {
+  background: #ffedac;
+  border-color: var(--text);
+}
+.vt-library nav button:hover,
+.vt-task:hover,
+.vt-glossary button:hover {
+  box-shadow: 3px 3px var(--text);
+  border-color: var(--text);
+}
+.vt-try {
+  background: #f3f8fa;
+  border-radius: 14px;
+  text-align: center;
+  padding: 18px;
+}
+.vt-try .vt-sample {
+  background: white;
+  margin: 14px auto 8px;
+  font-size: clamp(20px, 2vw, 28px);
+}
+.vt-try p {
+  font-size: 18px;
+}
+.vt-try small {
+  color: var(--text-muted);
+}
+.vt-try .vt-actions {
+  margin: 20px 0 8px;
+}
+.vt-lesson details {
+  padding: 0 28px;
+  border-top: 1px solid var(--border);
+}
+.vt-lesson summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 16px 0;
+}
+.vt-lesson summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 22px;
+}
+.vt-lesson details[open] summary::after {
+  content: "-";
+}
+.vt-lesson details[open] {
+  padding-bottom: 18px;
+}
+.vt-lesson details > p[lang] {
+  margin-block: 14px;
+}
+.vt-glossary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+.vt-glossary button {
+  padding: 14px;
+  background: #eff6fa;
+  text-align: left;
+  border-radius: 10px;
+}
+.vt-glossary svg {
+  display: inline;
+}
+@media (max-width: 830px) {
+  .vt-lesson-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+    gap: 18px;
+  }
+  .vt-lesson > header {
+    padding: 14px;
+    gap: 12px;
+  }
+  .vt-lesson > header > span {
+    font-size: 26px;
+    padding: 6px 9px;
+  }
+  .vt-lesson details {
+    padding-inline: 14px;
+  }
+  .vt-library nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .vt-library nav button {
+    flex-shrink: 0;
+  }
+  .vt-try {
+    padding: 12px;
+  }
+  .vt-task {
+    margin-top: 8px;
+    padding: 9px;
+  }
+}
+@media (max-width: 620px) {
+  .vt-library form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 6px;
+  }
+  .vt-library form input {
+    grid-column: 1;
+  }
+  .vt-library form select {
+    grid-row: 2;
+    font-size: 14px;
+    padding: 6px;
+  }
+  .vt-library form select:nth-of-type(2) {
+    grid-column: 2 / 4;
+  }
+  .vt-library .vt-btn {
+    padding-inline: 10px;
+  }
+}
+
+.vt-app:has(.vt-library) .vt-bar form {
+  display: none;
+}
+.vt-app:has(.vt-library) .vt-brand {
+  margin-right: auto;
+}
+@media (max-width: 620px) {
+  .vt-content:has(.vt-library) {
+    padding-top: 16px;
+  }
+  .vt-library {
+    gap: 14px;
+  }
+  .vt-lesson > header {
+    padding-block: 10px;
+  }
+  .vt-lesson-body {
+    gap: 12px;
+  }
+  .vt-try .vt-sample {
+    margin-top: 6px;
+    padding: 9px;
+  }
+  .vt-try .vt-actions {
+    margin-top: 12px;
+  }
+}
