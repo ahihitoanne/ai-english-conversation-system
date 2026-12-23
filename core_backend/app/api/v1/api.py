@@ -1,7 +1,11 @@
 from fastapi import APIRouter
-from app.api.v1.endpoints import chat, scenarios, auth
+from app.api.v1.endpoints import chat, scenarios, auth, grammar, speaker
+from app.api.v1.endpoints import live
 
 api_router = APIRouter()
+api_router.include_router(live.router, prefix="/chat")
+api_router.include_router(speaker.router, prefix="/speaker", tags=["Speaker filter"])
+api_router.include_router(grammar.router, prefix="/grammar", tags=["Grammar"])
 
 api_router.include_router(auth.router, prefix="/auth", tags=["Authentication & Profile (US01)"])
 api_router.include_router(chat.router, prefix="/chat", tags=["Voice Chat & Sessions (US04, US05)"])

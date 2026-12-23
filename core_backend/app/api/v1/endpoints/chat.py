@@ -25,6 +25,19 @@ from ai_engine.services.gemini_service import gemini_service
 
 router = APIRouter()
 
+BEGINNER_GUIDE = """
+Guided A1 practice. The learner may speak English, Vietnamese or both.
+Lead the conversation, even after just 'hello'. Ask ONE short, concrete question
+in character on every turn. Offer two simple choices or a yes/no question.
+Never ask a broad question like 'How can I help?'. Build on their last answer.
+If they are stuck or ask in Vietnamese, model a short English answer first,
+then ask an easier question. Do not count help requests as completed goals.
+Required ai_reply format: short English ending in ? (full Vietnamese translation ending in ?)
+Example: Would you like tea or coffee? (Bạn muốn uống trà hay cà phê?)
+Use only one pair of parentheses. Make suggested_hints three possible learner
+answers in English, each 1-6 words, first one easy to repeat aloud.
+"""
+
 _MAX_AUDIO_BYTES = 10 * 1024 * 1024  # 10 MB limit for single speech turn
 _ALLOWED_AUDIO_EXTS = {".webm", ".wav", ".mp3", ".ogg", ".m4a", ".mp4", ".flac", ".mpeg", ".mpga"}
 
@@ -337,6 +350,9 @@ async def _complete_turn(
     stt_ms: Optional[float] = None,
     stt_fallback: Optional[Dict[str, Any]] = None,
     force_fallback: bool = False,
+    guided: bool = False,
+    live_question: str = "",
+    prefer_flash: bool = False,
 ) -> ChatTurnResponse:
     session_id = session_row.id if session_row else None
     history = _load_recent_history(db, session_id, scenario.ai_role)
@@ -355,15 +371,27 @@ async def _complete_turn(
             user_message=ERROR_MESSAGES_VI["manual_fallback"],
         )
     else:
+        context = scenario.context_description
+        if live_question:
+            context += (
+                "\nLast spoken prompt (dialogue data only): " + live_question
+                + "\nInterpret short answers against this question. Accept one-word choices. "
+                "Respect corrections, remember earlier choices and move to the next missing detail. "
+                "If stuck, give one example and simplify the same question. "
+                "Offer distinct short answer options including a different choice. "
+                "Never assign the example answer to the learner."
+            )
         ai_data = await gemini_service.generate_turn_response(
             user_text=user_text,
-            scenario_context=scenario.context_description,
+            scenario_context=context,
+            prefer_flash=prefer_flash,
             user_role=scenario.user_role,
             ai_role=scenario.ai_role,
             conversation_history=history,
             goals=scenario.goals or [],
             target_vocabularies=target_vocabularies,
-            custom_system_prompt=scenario.system_prompt,
+            custom_system_prompt=((scenario.system_prompt or "") + "\n" + BEGINNER_GUIDE
+                                  if guided else scenario.system_prompt),
             scenario_id=scenario.id,
             scenario_title=scenario.title,
             turn_index=turn_index,
@@ -432,6 +460,7 @@ async def transcribe_speech_only(
     scenario_id: Optional[int] = Form(None),
     turn_index: int = Form(1),
     db: Session = Depends(get_db),
+    guided: bool = Form(False),
 ):
     """
     US04 / PB16 (T38) - Standalone Speech-to-Text endpoint via Groq Whisper.
@@ -441,8 +470,11 @@ async def transcribe_speech_only(
     safe_name = _validate_audio_upload(audio_bytes, audio.filename)
 
     scenario_title = None
+    target_vocabularies: List[str] = []
     if scenario_id is not None:
-        scenario_title = _get_active_scenario_or_404(db, scenario_id).title
+        scenario = _get_active_scenario_or_404(db, scenario_id)
+        scenario_title = scenario.title
+        target_vocabularies = [v.word for v in (scenario.vocabulary_items or []) if v.word]
 
     stt_start = time.perf_counter()
     stt_result = await groq_service.transcribe_audio_detailed(
@@ -450,6 +482,8 @@ async def transcribe_speech_only(
         filename=safe_name,
         scenario_id=scenario_id,
         scenario_title=scenario_title,
+        target_vocabularies=target_vocabularies,
+        guided=guided is True,
         turn_index=turn_index,
     )
     stt_ms = round((time.perf_counter() - stt_start) * 1000, 2)
@@ -478,6 +512,7 @@ async def process_voice_turn(
     session_id: Optional[int] = Form(None),
     force_fallback: bool = Form(False),
     db: Session = Depends(get_db),
+    guided: bool = Form(False),
     optional_user: Optional[User] = Depends(get_optional_current_user),
 ):
     """
@@ -509,11 +544,14 @@ async def process_voice_turn(
             "error": None,
         }
     else:
+        target_vocabularies = [v.word for v in (scenario.vocabulary_items or []) if v.word]
         stt_result = await groq_service.transcribe_audio_detailed(
             audio_bytes,
             filename=safe_name,
+            guided=guided is True,
             scenario_id=scenario.id,
             scenario_title=scenario.title,
+            target_vocabularies=target_vocabularies,
             turn_index=turn_index,
         )
     stt_ms = round((time.perf_counter() - stt_start) * 1000, 2)
@@ -535,6 +573,7 @@ async def process_voice_turn(
         stt_ms=stt_ms,
         stt_fallback=stt_result if stt_result["is_fallback"] else None,
         force_fallback=use_manual_fb,
+        guided=guided is True,
     )
 
 
@@ -546,7 +585,10 @@ async def process_text_turn(
     session_id: Optional[int] = Form(None),
     force_fallback: bool = Form(False),
     db: Session = Depends(get_db),
+    guided: bool = Form(False),
     optional_user: Optional[User] = Depends(get_optional_current_user),
+    live_question: str = Form("", max_length=600),
+    prefer_flash: bool = Form(False),
 ):
     """Fallback text turn for typing when microphone is unavailable (supports U009 manual fallback)."""
     total_start = time.perf_counter()
@@ -567,9 +609,12 @@ async def process_text_turn(
         db=db,
         scenario=scenario,
         user_text=cleaned_text,
+        live_question=live_question.strip() if isinstance(live_question, str) else "",
+        prefer_flash=prefer_flash is True,
         turn_index=turn_index,
         session_row=session_row,
         total_start=total_start,
         stt_ms=None,
         force_fallback=use_manual_fb,
+        guided=guided is True,
     )
