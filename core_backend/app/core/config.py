@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     
     # API Keys & AI Models
     GROQ_API_KEY: str = ""
+    GROQ_STT_MODEL: str = "whisper-large-v3"
+    LANGUAGETOOL_URL: str = "http://127.0.0.1:8081"
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     GEMINI_FALLBACK_MODELS: str = "gemini-3.8-flash"

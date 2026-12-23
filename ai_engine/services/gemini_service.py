@@ -106,9 +106,11 @@ class GeminiService:
         """Return True when a non-placeholder Gemini client is active."""
         return self.client is not None
 
-    def _candidate_models(self) -> List[str]:
+    def _candidate_models(self, prefer_flash: bool = False) -> List[str]:
         """Return ordered unique model names to try (primary first, then fallbacks)."""
         ordered = [self.model_name] + self.fallback_models
+        if prefer_flash and "gemini-3.8-flash" in ordered:
+            ordered.insert(0, "gemini-3.8-flash")
         return list(dict.fromkeys(m for m in ordered if m))
 
     def _format_history(self, conversation_history: Optional[List[Dict[str, Any]]]) -> str:
@@ -239,6 +241,7 @@ class GeminiService:
         scenario_id: Optional[int] = None,
         scenario_title: Optional[str] = None,
         turn_index: int = 1,
+        prefer_flash: bool = False,
     ) -> Dict[str, Any]:
         """Generate roleplay reply, Better Phrasing, goal progress, and hints in one JSON call."""
         if not self.client:
@@ -274,7 +277,7 @@ class GeminiService:
         last_error_type = "provider_error"
         last_user_message = ERROR_MESSAGES_VI["provider_error"]
 
-        for candidate_model in self._candidate_models():
+        for candidate_model in self._candidate_models(prefer_flash):
             try:
                 response = await asyncio.wait_for(
                     self.client.aio.models.generate_content(
