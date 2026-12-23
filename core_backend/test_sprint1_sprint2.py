@@ -77,7 +77,8 @@ def run_tests():
     print("=" * 70)
 
     # 1. Database Initialization & Seeding
-    print("\n[Step 1] Initializing Database & Auto-Seeding Scenarios...")
+    print("\n[Step 1] Initializing PostgreSQL Database & Auto-Seeding Scenarios...")
+    assert engine.dialect.name == "postgresql", f"Expected PostgreSQL, got {engine.dialect.name}"
     init_db()
     db = SessionLocal()
     seed_default_scenarios(db)

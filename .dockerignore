@@ -1,0 +1,40 @@
+# Git & docs
+.git/
+.gitignore
+README.md
+CONTRIBUTING.md
+SETUP_GUIDE.md
+archive/
+docs/
+screenshots/
+
+# Python virtualenvs & caches
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+
+# Node / Frontend (not needed inside backend image)
+frontend/
+**/node_modules/
+**/.next/
+
+# Secrets & local DB files (injected via docker-compose env_file at runtime)
+**/.env
+**/.env.*
+!core_backend/.env.example
+!ai_engine/.env.example
+*.db
+*.sqlite3
+postgres_data/
+
+# Local report artifacts
+*.docx
+*.html
+*.md
+*.jpg
+*.png
+build_*.py
+generate_*.py
+

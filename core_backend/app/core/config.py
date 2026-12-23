@@ -9,10 +9,8 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     API_V1_PREFIX: str = "/api/v1"
     
-    # Database
+    # PostgreSQL Database (100% PostgreSQL - no SQLite fallback)
     DATABASE_URL: str = "postgresql://postgres:postgrespassword@localhost:5432/vocabtalk"
-    FALLBACK_TO_SQLITE: bool = True
-    SQLITE_URL: str = "sqlite:///./vocabtalk.db"
     
     # API Keys & AI Models
     GROQ_API_KEY: str = ""

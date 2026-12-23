@@ -100,9 +100,28 @@ export function ResultPanel({ turns, onUseHint, onClearHistory }: ResultPanelPro
                 color: latestTurn.response.is_mock ? "var(--danger-text)" : "var(--ok-text)",
               }}
             >
-              {latestTurn.response.is_mock ? "Chế độ Mock (chưa dùng API thật)" : "API Thật (is_mock: false)"}
+              {latestTurn.response.is_fallback
+                ? `Hội thoại mẫu dự phòng (${latestTurn.response.error_type || "fallback"})`
+                : latestTurn.response.is_mock
+                ? "Chế độ Mock (chưa dùng API thật)"
+                : "API Thật (is_mock: false)"}
             </span>
           </div>
+
+          {(latestTurn.response.is_fallback || latestTurn.response.user_message) && (
+            <div
+              role="status"
+              className="rounded-md border p-3 text-xs sm:text-sm"
+              style={{
+                backgroundColor: "var(--danger-bg)",
+                color: "var(--danger-text)",
+                borderColor: "var(--border)",
+              }}
+            >
+              <strong>Thông báo dự phòng:</strong>{" "}
+              {latestTurn.response.user_message || "AI đang tạm gián đoạn, hệ thống đã chuyển sang hội thoại mẫu."}
+            </div>
+          )}
 
           <div className="surface-muted p-3.5 space-y-1">
             <h3 className="text-sm font-semibold">Nội dung bạn nói / gửi (user_text)</h3>
@@ -140,6 +159,23 @@ export function ResultPanel({ turns, onUseHint, onClearHistory }: ResultPanelPro
               </p>
             )}
           </div>
+
+          {(latestTurn.response.goals_achieved?.length ?? 0) > 0 && (
+            <div className="surface-muted p-3.5 space-y-1.5">
+              <h3 className="text-sm font-semibold">Mục tiêu kịch bản đã đạt (goals_achieved)</h3>
+              <div className="flex flex-wrap gap-1.5">
+                {latestTurn.response.goals_achieved?.map((goal) => (
+                  <span
+                    key={goal}
+                    className="rounded-md px-2.5 py-1 text-xs font-medium"
+                    style={{ backgroundColor: "var(--ok-bg)", color: "var(--ok-text)" }}
+                  >
+                    ✓ {goal}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="surface-muted p-3.5 space-y-2">
             <h3 className="text-sm font-semibold">Gợi ý câu trả lời tiếp theo (suggested_hints)</h3>
@@ -213,6 +249,14 @@ export function ResultPanel({ turns, onUseHint, onClearHistory }: ResultPanelPro
                   </th>
                   <td className="py-1.5 font-mono text-xs sm:text-sm">
                     {formatMs(latestTurn.response.total_ms)}
+                  </td>
+                </tr>
+                <tr className="border-b" style={{ borderColor: "var(--border)" }}>
+                  <th scope="row" className="py-1.5 pe-4 text-left font-normal">
+                    Loại lỗi (<code>error_type</code>)
+                  </th>
+                  <td className="py-1.5 font-mono text-xs sm:text-sm">
+                    {latestTurn.response.error_type || "null"}
                   </td>
                 </tr>
                 <tr>

@@ -1,8 +1,12 @@
+import asyncio
 import io
 import os
 from pathlib import Path
+from typing import Any, Dict, Optional
 from dotenv import load_dotenv
 from groq import AsyncGroq
+
+from .fallback_dialogues import ERROR_MESSAGES_VI, classify_ai_error, get_fallback_stt_phrase
 
 # Ensure ai_engine/.env is loaded when running standalone outside FastAPI
 _AI_ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
@@ -43,22 +47,62 @@ class GroqService:
         return self.client is not None
 
     async def transcribe_audio(self, audio_bytes: bytes, filename: str = "audio.wav") -> str:
-        """Transcribe speech audio bytes to English text via Groq Whisper."""
+        """Transcribe speech audio bytes to text in-memory via Groq Whisper (never saves audio to disk)."""
         if not self.client:
-            # Fallback mock for early testing without API key
-            return "Could I please order an iced latte with oat milk?"
+            return get_fallback_stt_phrase(None, None, 1)
 
         file_obj = io.BytesIO(audio_bytes)
         file_obj.name = filename
 
-        transcription = await self.client.audio.transcriptions.create(
-            file=file_obj,
-            model="whisper-large-v3-turbo",
-            temperature=0.0,
-            response_format="text",
+        transcription = await asyncio.wait_for(
+            self.client.audio.transcriptions.create(
+                file=file_obj,
+                model="whisper-large-v3-turbo",
+                temperature=0.0,
+                response_format="text",
+            ),
+            timeout=self.timeout_seconds + 1.0,
         )
         text = transcription if isinstance(transcription, str) else getattr(transcription, "text", str(transcription))
         return text.strip()
+
+    async def transcribe_audio_detailed(
+        self,
+        audio_bytes: bytes,
+        filename: str = "audio.wav",
+        scenario_id: Optional[int] = None,
+        scenario_title: Optional[str] = None,
+        turn_index: int = 1,
+    ) -> Dict[str, Any]:
+        """Transcribe audio in-memory and classify transient STT errors for graceful fallback."""
+        if not self.client:
+            return {
+                "text": get_fallback_stt_phrase(scenario_id, scenario_title, turn_index),
+                "is_fallback": True,
+                "error_type": "unconfigured",
+                "user_message": ERROR_MESSAGES_VI["unconfigured"],
+                "error": "GROQ_API_KEY is not configured",
+            }
+
+        try:
+            text = await self.transcribe_audio(audio_bytes, filename=filename)
+            return {
+                "text": text,
+                "is_fallback": False,
+                "error_type": None,
+                "user_message": None,
+                "error": None,
+            }
+        except Exception as exc:
+            error_type, user_msg = classify_ai_error(exc, provider="Groq STT")
+            print(f"[GroqService] Transcription error ({error_type}): {exc}")
+            return {
+                "text": get_fallback_stt_phrase(scenario_id, scenario_title, turn_index),
+                "is_fallback": True,
+                "error_type": error_type,
+                "user_message": user_msg,
+                "error": f"Groq Whisper STT ({error_type}): {exc}",
+            }
 
 
 groq_service = GroqService()

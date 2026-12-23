@@ -23,11 +23,15 @@ export interface ChatTurnResponse {
   ai_reply: string;
   better_phrasing?: string | null;
   suggested_hints: string[];
+  goals_achieved?: string[];
   is_mock: boolean;
+  is_fallback?: boolean;
   model_used?: string | null;
   stt_ms?: number | null;
   llm_ms?: number | null;
   total_ms?: number | null;
+  error_type?: string | null;
+  user_message?: string | null;
   error_detail?: string | null;
 }
 
@@ -39,6 +43,10 @@ export interface HealthResponse {
 export interface StartSessionResponse {
   session_id: number;
   scenario_id: number;
+  scenario_title?: string | null;
+  initial_ai_message?: string | null;
+  goals?: string[];
+  privacy_notice?: string;
   created_at: string;
 }
 

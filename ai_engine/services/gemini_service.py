@@ -1,13 +1,16 @@
 import asyncio
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+
+from .fallback_dialogues import ERROR_MESSAGES_VI, classify_ai_error, get_fallback_turn
 
 _AI_ROOT = Path(__file__).resolve().parent.parent
 _AI_ENV_PATH = _AI_ROOT / ".env"
@@ -20,24 +23,28 @@ _GEMINI_PLACEHOLDER = "your_gemini_api_key_here"
 _DEFAULT_PROMPT_TEMPLATE = """You are roleplaying as {ai_role} in an English speaking practice app called VocabTalk.
 The user is roleplaying as {user_role}.
 Context: {scenario_context}
-{history_block}
+{goals_block}{vocab_block}{custom_instructions_block}{history_block}
 User just said: "{user_text}"
 
-BILINGUAL SUPPORT RULES:
-1. If user speaks Vietnamese or asks for translation/help in Vietnamese:
-   - "ai_reply": Respond in English as your role, but ALWAYS include the Vietnamese translation right after in parentheses so the learner understands immediately.
+INSTRUCTIONS & BILINGUAL SUPPORT RULES:
+1. Stay strictly in character as {ai_role} and gently guide the user toward uncompleted scenario goals.
+2. Encourage natural use of the scenario's target vocabulary when appropriate.
+3. If user speaks Vietnamese or asks for translation/help in Vietnamese:
+   - "ai_reply": Respond in English as your role, and ALWAYS include the Vietnamese translation right after in parentheses so the learner understands immediately.
    - "better_phrasing": Translate user's Vietnamese intent into natural English for their role: "Vietnamese input -> Natural English expression"
    - "suggested_hints": Provide 3 concise English responses.
-2. If user speaks English:
-   - "ai_reply": In-character English response (1-2 sentences max, friendly, ending with a question).
+4. If user speaks English:
+   - "ai_reply": In-character English response (1-2 sentences max, friendly, ending with an open question).
    - "better_phrasing": If user made grammar/phrasing errors, provide: "User phrasing -> Better phrasing". If natural, return null.
    - "suggested_hints": 3 concise English response hints.
+5. "goals_achieved": Return a JSON array of exact goal strings from the Scenario Goals list above addressed by the user so far ([] if none).
 
 Respond strictly in valid JSON with this exact structure:
 {{
   "ai_reply": "Spoken English response (with Vietnamese translation in parentheses if user spoke Vietnamese or needs guidance)",
   "better_phrasing": "Better phrasing or Vietnamese -> English translation, or null",
-  "suggested_hints": ["Short English hint 1", "Short English hint 2", "Short English hint 3"]
+  "suggested_hints": ["Short English hint 1", "Short English hint 2", "Short English hint 3"],
+  "goals_achieved": []
 }}"""
 
 
@@ -57,7 +64,8 @@ class GeminiTurnSchema(BaseModel):
 
     ai_reply: str
     better_phrasing: Optional[str] = None
-    suggested_hints: List[str]
+    suggested_hints: List[str] = Field(default_factory=list)
+    goals_achieved: List[str] = Field(default_factory=list)
 
 
 class GeminiService:
@@ -125,31 +133,52 @@ class GeminiService:
         user_role: str,
         ai_role: str,
         conversation_history: Optional[List[Dict[str, Any]]] = None,
+        goals: Optional[List[str]] = None,
+        target_vocabularies: Optional[List[str]] = None,
+        custom_system_prompt: Optional[str] = None,
     ) -> str:
         history_block = self._format_history(conversation_history)
-        if _PROMPT_PATH.exists():
-            base = _PROMPT_PATH.read_text(encoding="utf-8")
-            prompt = (
-                base.replace("{ai_role}", ai_role)
-                .replace("{user_role}", user_role)
-                .replace("{scenario_context}", scenario_context)
-                .replace("{user_text}", user_text)
-            )
-            if history_block:
-                prompt = prompt.replace(f'User just said: "{user_text}"', f'{history_block}User just said: "{user_text}"')
-            return prompt
-
-        return _DEFAULT_PROMPT_TEMPLATE.format(
-            ai_role=ai_role,
-            user_role=user_role,
-            scenario_context=scenario_context,
-            history_block=history_block,
-            user_text=user_text,
+        goals_block = (
+            "\nScenario Goals:\n" + "\n".join(f"- {g}" for g in goals if g) + "\n"
+            if goals
+            else ""
         )
+        vocab_block = (
+            "\nTarget Vocabulary: " + ", ".join(v for v in target_vocabularies if v) + "\n"
+            if target_vocabularies
+            else ""
+        )
+        custom_instructions_block = (
+            f"\nAdditional Scenario Instructions: {custom_system_prompt.strip()}\n"
+            if custom_system_prompt and custom_system_prompt.strip()
+            else ""
+        )
+
+        template = (
+            _PROMPT_PATH.read_text(encoding="utf-8")
+            if _PROMPT_PATH.exists()
+            else _DEFAULT_PROMPT_TEMPLATE.replace("{{", "{").replace("}}", "}")
+        )
+        replacements = {
+            "{ai_role}": ai_role,
+            "{user_role}": user_role,
+            "{scenario_context}": scenario_context,
+            "{goals_block}": goals_block,
+            "{vocab_block}": vocab_block,
+            "{custom_instructions_block}": custom_instructions_block,
+            "{history_block}": history_block,
+            "{user_text}": user_text,
+        }
+        pattern = re.compile("|".join(re.escape(k) for k in replacements))
+        return pattern.sub(lambda m: replacements[m.group(0)], template)
 
     @staticmethod
     def _parse_json_payload(raw_text: str) -> Dict[str, Any]:
-        cleaned = raw_text.strip()
+        """Parse and validate LLM JSON output, recovering cleanly from fences or stray text."""
+        cleaned = (raw_text or "").strip()
+        if not cleaned:
+            raise ValueError("Malformed JSON: empty response from Gemini")
+
         if cleaned.startswith("```"):
             lines = cleaned.splitlines()
             if lines and lines[0].startswith("```"):
@@ -158,14 +187,43 @@ class GeminiService:
                 lines = lines[:-1]
             cleaned = "\n".join(lines).strip()
 
-        parsed = json.loads(cleaned)
-        hints = parsed.get("suggested_hints") or []
-        if not isinstance(hints, list):
-            hints = [str(hints)]
+        parsed: Any = None
+        try:
+            parsed = json.loads(cleaned)
+        except json.JSONDecodeError:
+            # Extract outermost JSON object in case model included surrounding explanation text
+            match = re.search(r"\{[\s\S]*\}", cleaned)
+            if not match:
+                raise ValueError("Malformed JSON: no JSON object found in response")
+            parsed = json.loads(match.group(0))
+
+        if not isinstance(parsed, dict):
+            raise ValueError("Malformed JSON: root payload must be a JSON object")
+
+        raw_hints = parsed.get("suggested_hints") or []
+        if not isinstance(raw_hints, list):
+            raw_hints = [str(raw_hints)]
+        hints = [str(item).strip() for item in raw_hints if str(item).strip()][:3]
+
+        raw_goals = parsed.get("goals_achieved") or []
+        if not isinstance(raw_goals, list):
+            raw_goals = [str(raw_goals)]
+        goals_achieved = [str(item).strip() for item in raw_goals if str(item).strip()]
+
+        validated = GeminiTurnSchema(
+            ai_reply=str(parsed.get("ai_reply") or "").strip(),
+            better_phrasing=parsed.get("better_phrasing"),
+            suggested_hints=hints,
+            goals_achieved=goals_achieved,
+        )
+        if not validated.ai_reply:
+            raise ValueError("Malformed JSON: ai_reply is empty")
+
         return {
-            "ai_reply": str(parsed.get("ai_reply") or "").strip(),
-            "better_phrasing": parsed.get("better_phrasing"),
-            "suggested_hints": [str(item) for item in hints[:3]],
+            "ai_reply": validated.ai_reply,
+            "better_phrasing": validated.better_phrasing,
+            "suggested_hints": validated.suggested_hints,
+            "goals_achieved": validated.goals_achieved,
         }
 
     async def generate_turn_response(
@@ -175,21 +233,26 @@ class GeminiService:
         user_role: str,
         ai_role: str,
         conversation_history: Optional[List[Dict[str, Any]]] = None,
+        goals: Optional[List[str]] = None,
+        target_vocabularies: Optional[List[str]] = None,
+        custom_system_prompt: Optional[str] = None,
+        scenario_id: Optional[int] = None,
+        scenario_title: Optional[str] = None,
+        turn_index: int = 1,
     ) -> Dict[str, Any]:
-        """Generate roleplay reply, Better Phrasing, and reply hints in one JSON call."""
+        """Generate roleplay reply, Better Phrasing, goal progress, and hints in one JSON call."""
         if not self.client:
-            return {
-                "ai_reply": "Certainly! Would you like that hot or iced, and what size would you prefer?",
-                "better_phrasing": f"Your phrase: '{user_text}' -> More natural: 'Could I get an iced latte, please?'",
-                "suggested_hints": [
-                    "I'd like it iced, medium size please.",
-                    "Hot with less sweet, thank you.",
-                    "How much is a large one?",
-                ],
-                "is_mock": True,
-                "model_used": "mock",
-                "error": None,
-            }
+            return get_fallback_turn(
+                user_text=user_text,
+                scenario_id=scenario_id,
+                scenario_title=scenario_title,
+                ai_role=ai_role,
+                turn_index=turn_index,
+                goals=goals,
+                error_type="unconfigured",
+                user_message=ERROR_MESSAGES_VI["unconfigured"],
+                error_detail=None,
+            )
 
         prompt = self._build_prompt(
             user_text=user_text,
@@ -197,6 +260,9 @@ class GeminiService:
             user_role=user_role,
             ai_role=ai_role,
             conversation_history=conversation_history,
+            goals=goals,
+            target_vocabularies=target_vocabularies,
+            custom_system_prompt=custom_system_prompt,
         )
         config = types.GenerateContentConfig(
             response_mime_type="application/json",
@@ -205,6 +271,9 @@ class GeminiService:
         )
 
         errors: List[str] = []
+        last_error_type = "provider_error"
+        last_user_message = ERROR_MESSAGES_VI["provider_error"]
+
         for candidate_model in self._candidate_models():
             try:
                 response = await asyncio.wait_for(
@@ -217,22 +286,29 @@ class GeminiService:
                 )
                 data = self._parse_json_payload(response.text or "")
                 data["is_mock"] = False
+                data["is_fallback"] = False
                 data["model_used"] = candidate_model
+                data["error_type"] = None
+                data["user_message"] = None
                 data["error"] = None
                 return data
-            except Exception as e:
-                err_msg = f"{candidate_model}: {e}"
+            except Exception as exc:
+                last_error_type, last_user_message = classify_ai_error(exc, provider="Gemini LLM")
+                err_msg = f"{candidate_model} [{last_error_type}]: {exc}"
                 print(f"[GeminiService] Generation error ({err_msg})")
                 errors.append(err_msg)
 
-        return {
-            "ai_reply": "I see! Could you tell me a little bit more about what you have in mind?",
-            "better_phrasing": None,
-            "suggested_hints": ["Yes, of course.", "Let me explain.", "Could you repeat that?"],
-            "is_mock": True,
-            "model_used": "mock-fallback",
-            "error": "; ".join(errors),
-        }
+        return get_fallback_turn(
+            user_text=user_text,
+            scenario_id=scenario_id,
+            scenario_title=scenario_title,
+            ai_role=ai_role,
+            turn_index=turn_index,
+            goals=goals,
+            error_type=last_error_type,
+            user_message=last_user_message,
+            error_detail="; ".join(errors),
+        )
 
 
 gemini_service = GeminiService()

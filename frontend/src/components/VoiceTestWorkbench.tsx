@@ -257,7 +257,8 @@ export function VoiceTestWorkbench() {
       const created = await createSession(selectedScenarioId);
       setSessionIdInput(String(created.session_id));
       setTurnIndexInput("1");
-      setStatusMessage(`Đã tạo session mới #${created.session_id} trong PostgreSQL.`);
+      const intro = created.initial_ai_message ? ` · AI mở đầu: "${created.initial_ai_message}"` : "";
+      setStatusMessage(`Đã tạo session mới #${created.session_id}${intro}`);
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : String(error));
     } finally {
@@ -307,6 +308,14 @@ export function VoiceTestWorkbench() {
             <h2 id="input-heading" className="text-lg font-semibold">
               2. Gửi lượt nói / văn bản tới AI
             </h2>
+
+            <div
+              role="note"
+              className="rounded-md border px-3 py-2 text-xs"
+              style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}
+            >
+              <strong>Lưu ý quyền riêng tư:</strong> Hệ thống chỉ lưu nội dung dạng văn bản (không lưu tệp ghi âm). Vui lòng không đọc hoặc nhập thông tin cá nhân nhạy cảm (SĐT, CCCD, mật khẩu).
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">

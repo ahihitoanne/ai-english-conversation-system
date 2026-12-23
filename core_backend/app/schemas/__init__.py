@@ -1,6 +1,7 @@
 from app.schemas.chat import (
     StartSessionRequest,
     StartSessionResponse,
+    STTResponse,
     ChatTurnResponse,
     CompleteSessionRequest,
     SessionSummaryResponse,
@@ -25,6 +26,7 @@ from app.schemas.user import (
 __all__ = [
     "StartSessionRequest",
     "StartSessionResponse",
+    "STTResponse",
     "ChatTurnResponse",
     "CompleteSessionRequest",
     "SessionSummaryResponse",

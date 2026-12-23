@@ -21,8 +21,7 @@ from app.api.v1.endpoints.scenarios import seed_default_scenarios
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    db_type = "PostgreSQL" if "postgres" in str(engine.url) else "SQLite"
-    print(f"[Startup] Initializing {db_type} tables...")
+    print("[Startup] Connecting to PostgreSQL and initializing tables...")
     try:
         init_db()
         from app.core.database import SessionLocal
@@ -31,15 +30,16 @@ async def lifespan(app: FastAPI):
             seed_default_scenarios(db)
         finally:
             db.close()
-        print(f"[Startup] {db_type} database initialized and seeded successfully!")
+        print("[Startup] PostgreSQL database initialized and seeded successfully!")
     except Exception as e:
-        print(f"[Startup Warning] Database initialization issue: {e}")
+        print(f"[Startup Error] PostgreSQL initialization failed: {e}")
+        raise
     yield
     print("[Shutdown] Cleaning up connections...")
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="Backend API for VocabTalk - AI Hands-free Voice English Practice (Sprint 1 & Sprint 2)",
+    description="Backend API for VocabTalk - AI Hands-free Voice English Practice (Sprint 1, 2 & 3)",
     version="1.0.0",
     lifespan=lifespan
 )
@@ -56,21 +56,19 @@ app.include_router(api_router, prefix=settings.API_V1_PREFIX)
 
 @app.get("/")
 def root():
-    db_type = "PostgreSQL" if "postgres" in str(engine.url) else "SQLite"
     return {
         "app": settings.APP_NAME,
         "status": "online",
         "docs_url": "/docs",
-        "database": db_type,
-        "sprint_status": "Sprint 1 & Sprint 2 Completed"
+        "database": "PostgreSQL",
+        "sprint_status": "Sprint 1, 2 & 3 Active"
     }
 
 @app.get("/health")
 def health_check(db: Session = Depends(get_db)):
     try:
         db.execute(text("SELECT 1"))
-        db_type = "PostgreSQL" if "postgres" in str(engine.url) else "SQLite"
-        db_status = f"connected ({db_type})"
+        db_status = "connected (PostgreSQL)"
     except Exception as e:
         db_status = f"unreachable: {str(e)}"
     return {"status": "healthy", "database": db_status}
