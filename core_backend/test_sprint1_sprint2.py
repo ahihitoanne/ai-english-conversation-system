@@ -218,6 +218,7 @@ def run_tests():
         turn_index=1,
         session_id=session_id,
         db=db,
+        optional_user=updated_user,
     ))
     print("  -> Turn 1 Output:")
     print(f"     * User Transcript : {turn_res.user_text}")
@@ -259,7 +260,7 @@ def run_tests():
     print(f"  -> User streak count successfully updated to: {updated_user.streak_count} day(s)")
 
     # History retrieval
-    history = get_session_history(session_id, db)
+    history = get_session_history(session_id, db, updated_user)
     assert len(history) == 1
     print(f"  -> Session history retrieval: {len(history)} turn(s) retrieved.")
 

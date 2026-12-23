@@ -50,6 +50,7 @@ services:
       - ./core_backend/app:/app/core_backend/app
       - ./core_backend/test_sprint1_sprint2.py:/app/core_backend/test_sprint1_sprint2.py
       - ./core_backend/test_sprint3.py:/app/core_backend/test_sprint3.py
+      - ./core_backend/test_sprint4.py:/app/core_backend/test_sprint4.py
       - ./core_backend/test_ai_pipeline.py:/app/core_backend/test_ai_pipeline.py
       - ./ai_engine:/app/ai_engine
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000

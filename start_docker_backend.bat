@@ -32,6 +32,7 @@ echo   - Health Check             : http://localhost:8000/health
 echo   - Adminer [Xem DB Postgres]: http://localhost:8080
 echo.
 echo   * Xem log realtime   : docker logs -f vocabtalk_backend
+echo   * Chay test Sprint 4 : docker exec -it vocabtalk_backend python /app/core_backend/test_sprint4.py
 echo   * Chay test Sprint 3 : docker exec -it vocabtalk_backend python /app/core_backend/test_sprint3.py
 echo   * Chay test Sprint1-2: docker exec -it vocabtalk_backend python /app/core_backend/test_sprint1_sprint2.py
 echo.
