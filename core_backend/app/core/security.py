@@ -3,7 +3,7 @@ import hashlib
 import hmac
 import json
 import secrets
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional
 from app.core.config import settings
 
@@ -88,7 +88,7 @@ def create_access_token(
 ) -> str:
     """Generate a standard JWT access token."""
     to_encode = data.copy()
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
     if expires_delta:
         expire = now + expires_delta
     else:
@@ -138,7 +138,7 @@ def decode_access_token(token: str) -> Optional[Dict[str, Any]]:
 
         payload = json.loads(_b64url_decode(part2).decode("utf-8"))
         exp = payload.get("exp")
-        if exp and datetime.utcnow().timestamp() > exp:
+        if exp and datetime.now(timezone.utc).timestamp() > exp:
             return None # Expired token
 
         return payload
