@@ -153,3 +153,11 @@ def change_password(
     db.commit()
     return {"message": "Password updated successfully"}
 
+
+@router.post("/logout")
+def logout(current_user: User = Depends(get_current_user)):
+    """
+    US01 / U003 - Acknowledge authenticated session sign-out so client clears stored JWT state.
+    """
+    return {"message": "Logged out successfully", "user_id": current_user.id}
+

@@ -7,7 +7,7 @@ EMAIL_REGEX = re.compile(r"^[\w\.\+\-]+@[\w\.\-]+\.[a-zA-Z]{2,}$")
 
 class UserRegister(BaseModel):
     email: str = Field(..., description="Valid email address")
-    password: str = Field(..., min_length=6, description="Password at least 6 characters")
+    password: str = Field(..., min_length=8, description="Password at least 8 characters")
     full_name: Optional[str] = None
     level: Optional[str] = Field("B1", description="CEFR English Level: A1, A2, B1, B2, C1")
 
@@ -57,4 +57,4 @@ class UserProfileUpdate(BaseModel):
 
 class ChangePasswordRequest(BaseModel):
     current_password: str
-    new_password: str = Field(..., min_length=6)
+    new_password: str = Field(..., min_length=8, description="New password at least 8 characters")

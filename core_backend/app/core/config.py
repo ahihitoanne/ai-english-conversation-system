@@ -19,10 +19,10 @@ class Settings(BaseSettings):
     GEMINI_FALLBACK_MODELS: str = "gemini-3.8-flash"
     AI_TIMEOUT_SECONDS: float = 10.0
     
-    # Security & JWT (US01)
+    # Security & JWT (US01 - PA02 U002/AC3: 60 minutes)
     SECRET_KEY: str = "vocabtalk_dev_secret_key_123456789_super_secure_key"
     ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440 # 24 hours
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 # 60 minutes (3600s) per PA02 specification
     
     # CORS
     ALLOWED_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
