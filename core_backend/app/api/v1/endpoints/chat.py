@@ -14,10 +14,12 @@ from app.schemas.chat import (
     StartSessionRequest,
     StartSessionResponse,
     CompleteSessionRequest,
+    CorrectedTurnItem,
     SessionSummaryResponse,
     TurnHistoryOut,
 )
 from app.api.deps import get_optional_current_user, get_current_user
+from ai_engine.services.fallback_dialogues import ERROR_MESSAGES_VI, get_fallback_stt_phrase, get_fallback_turn
 from ai_engine.services.groq_service import groq_service
 from ai_engine.services.gemini_service import gemini_service
 
@@ -25,6 +27,92 @@ router = APIRouter()
 
 _MAX_AUDIO_BYTES = 10 * 1024 * 1024  # 10 MB limit for single speech turn
 _ALLOWED_AUDIO_EXTS = {".webm", ".wav", ".mp3", ".ogg", ".m4a", ".mp4", ".flac", ".mpeg", ".mpga"}
+
+
+def _resolve_auth_user(optional_user: Any) -> Optional[User]:
+    return optional_user if isinstance(optional_user, User) else None
+
+
+def _assert_session_access(session_row: Optional[SessionHistory], optional_user: Any) -> None:
+    """Enforce session ownership when a session belongs to a specific learner account."""
+    if session_row is None or session_row.user_id is None:
+        return
+    auth_user = _resolve_auth_user(optional_user)
+    if auth_user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Phiên luyện tập này thuộc về một tài khoản. Vui lòng đăng nhập để tiếp tục.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    if auth_user.id != session_row.user_id and not (auth_user.is_admin or auth_user.role == "admin"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Bạn không có quyền truy cập phiên luyện tập của người dùng khác.",
+        )
+
+
+def _detect_vocab_used_in_turns(scenario: Optional[Scenario], turns: List[TurnHistory]) -> List[str]:
+    if not scenario or not scenario.vocabulary_items or not turns:
+        return []
+    combined_text = " ".join((t.user_text or "").lower() for t in turns)
+    detected: List[str] = []
+    for item in scenario.vocabulary_items:
+        w = (item.word or "").strip()
+        if w and w.lower() in combined_text and w not in detected:
+            detected.append(w)
+    return detected
+
+
+def _build_session_summary(db: Session, session_row: SessionHistory) -> SessionSummaryResponse:
+    scenario = (
+        db.query(Scenario).filter(Scenario.id == session_row.scenario_id).first()
+        if session_row.scenario_id
+        else None
+    )
+    turns = (
+        db.query(TurnHistory)
+        .filter(TurnHistory.session_id == session_row.id)
+        .order_by(TurnHistory.turn_index.asc())
+        .all()
+    )
+    corrected = [
+        CorrectedTurnItem(
+            turn_index=t.turn_index,
+            user_text=t.user_text,
+            better_phrasing=t.better_phrasing,
+            ai_reply=t.ai_reply,
+        )
+        for t in turns
+        if t.better_phrasing and t.better_phrasing.strip()
+    ]
+    goals_list = (scenario.goals or []) if scenario else []
+    goals_total = len(goals_list)
+    effective_turns = session_row.turn_count or len(turns)
+    goals_achieved_count = (
+        min(goals_total, round((session_row.completion_rate or 0.0) / 100.0 * goals_total))
+        if goals_total > 0
+        else 0
+    )
+    return SessionSummaryResponse(
+        session_id=session_row.id,
+        scenario_id=session_row.scenario_id,
+        scenario_title=scenario.title if scenario else None,
+        user_id=session_row.user_id,
+        status=session_row.status,
+        duration_seconds=session_row.duration_seconds or 0,
+        turn_count=effective_turns,
+        completion_rate=session_row.completion_rate or 0.0,
+        vocabulary_score=session_row.vocabulary_score or 0.0,
+        grammar_score=session_row.grammar_score or 0.0,
+        fluency_score=session_row.fluency_score or 0.0,
+        feedback_summary=session_row.feedback_summary,
+        target_vocab_used=session_row.target_vocab_used or [],
+        goals_total=goals_total,
+        goals_achieved_count=goals_achieved_count,
+        corrected_turns=corrected,
+        created_at=session_row.created_at,
+        completed_at=session_row.completed_at,
+    )
 
 
 def _get_active_scenario_or_404(db: Session, scenario_id: int) -> Scenario:
@@ -83,7 +171,8 @@ def start_session(
     and return scenario opening line, goals, and privacy notice (PB19, PB21).
     """
     scenario = _get_active_scenario_or_404(db, payload.scenario_id)
-    user_id = payload.user_id or (optional_user.id if optional_user else None)
+    auth_user = _resolve_auth_user(optional_user)
+    user_id = (auth_user.id if auth_user else None) or payload.user_id
     session_row = SessionHistory(scenario_id=payload.scenario_id, user_id=user_id)
     db.add(session_row)
     db.commit()
@@ -113,9 +202,26 @@ def complete_session(
     session_row = db.query(SessionHistory).filter(SessionHistory.id == session_id).first()
     if not session_row:
         raise HTTPException(status_code=404, detail=f"Session {session_id} not found")
+    _assert_session_access(session_row, optional_user)
 
-    turn_count = session_row.turn_count or db.query(TurnHistory).filter(TurnHistory.session_id == session_id).count()
-    vocab_count = len(payload.target_vocab_used)
+    was_already_completed = session_row.status == "completed"
+    turns = (
+        db.query(TurnHistory)
+        .filter(TurnHistory.session_id == session_id)
+        .order_by(TurnHistory.turn_index.asc())
+        .all()
+    )
+    scenario = (
+        db.query(Scenario).filter(Scenario.id == session_row.scenario_id).first()
+        if session_row.scenario_id
+        else None
+    )
+
+    turn_count = session_row.turn_count or len(turns)
+    explicit_vocab = [w.strip() for w in (payload.target_vocab_used or []) if w and w.strip()]
+    vocab_used = list(dict.fromkeys(explicit_vocab)) if explicit_vocab else _detect_vocab_used_in_turns(scenario, turns)
+    vocab_count = len(vocab_used)
+    corrected_count = sum(1 for t in turns if t.better_phrasing and t.better_phrasing.strip())
 
     # Compute realistic CEFR performance indicators
     vocab_score = min(100.0, round(vocab_count * 20.0 + 40.0, 1))
@@ -124,22 +230,27 @@ def complete_session(
     completion_rate = min(100.0, round(turn_count / 5.0 * 100.0, 1)) if turn_count else 0.0
 
     session_row.status = "completed"
-    session_row.duration_seconds = payload.duration_seconds
+    if payload.duration_seconds or not session_row.duration_seconds:
+        session_row.duration_seconds = payload.duration_seconds
     session_row.turn_count = turn_count
     session_row.completion_rate = completion_rate
     session_row.vocabulary_score = vocab_score
     session_row.grammar_score = grammar_score
     session_row.fluency_score = fluency_score
-    session_row.target_vocab_used = payload.target_vocab_used
+    session_row.target_vocab_used = vocab_used
     session_row.feedback_summary = payload.feedback_summary or (
-        f"Hoàn thành xuất sắc phiên luyện tập với {turn_count} lượt hội thoại. "
-        f"Đã áp dụng thành công {vocab_count} từ vựng mục tiêu."
+        f"Hoàn thành phiên luyện tập với {turn_count} lượt hội thoại, "
+        f"áp dụng {vocab_count} từ vựng mục tiêu và nhận {corrected_count} gợi ý Better Phrasing."
     )
-    session_row.completed_at = datetime.utcnow()
+    if not session_row.completed_at:
+        session_row.completed_at = datetime.utcnow()
 
-    # Update streak count if session is tied to a user
-    target_user_id = session_row.user_id or (optional_user.id if optional_user else None)
-    if target_user_id:
+    # Update streak count once when transitioning to completed
+    auth_user = _resolve_auth_user(optional_user)
+    target_user_id = session_row.user_id or (auth_user.id if auth_user else None)
+    if target_user_id and session_row.user_id is None:
+        session_row.user_id = target_user_id
+    if target_user_id and not was_already_completed:
         user = db.query(User).filter(User.id == target_user_id).first()
         if user:
             user.streak_count = (user.streak_count or 0) + 1
@@ -147,21 +258,7 @@ def complete_session(
 
     db.commit()
     db.refresh(session_row)
-    return session_row
-
-
-@router.get("/sessions/{session_id}/history", response_model=List[TurnHistoryOut])
-def get_session_history(session_id: int, db: Session = Depends(get_db)):
-    """
-    US05 - Retrieve turn-by-turn transcript and evaluation history for a session.
-    """
-    turns = (
-        db.query(TurnHistory)
-        .filter(TurnHistory.session_id == session_id)
-        .order_by(TurnHistory.turn_index.asc())
-        .all()
-    )
-    return turns
+    return _build_session_summary(db, session_row)
 
 
 @router.get("/sessions/my-sessions", response_model=List[SessionSummaryResponse])
@@ -170,7 +267,7 @@ def get_user_sessions(
     db: Session = Depends(get_db)
 ):
     """
-    US05 - Retrieve list of past practice sessions for current user.
+    US05 / PB25 - Retrieve list of past practice sessions for current user (newest first).
     """
     sessions = (
         db.query(SessionHistory)
@@ -178,7 +275,44 @@ def get_user_sessions(
         .order_by(SessionHistory.created_at.desc())
         .all()
     )
-    return sessions
+    return [_build_session_summary(db, s) for s in sessions]
+
+
+@router.get("/sessions/{session_id}", response_model=SessionSummaryResponse)
+def get_session_summary(
+    session_id: int,
+    db: Session = Depends(get_db),
+    optional_user: Optional[User] = Depends(get_optional_current_user),
+):
+    """
+    US05 / PB24 & PB25 - Retrieve session summary metrics and corrected turns by session ID.
+    """
+    session_row = db.query(SessionHistory).filter(SessionHistory.id == session_id).first()
+    if not session_row:
+        raise HTTPException(status_code=404, detail=f"Session {session_id} not found")
+    _assert_session_access(session_row, optional_user)
+    return _build_session_summary(db, session_row)
+
+
+@router.get("/sessions/{session_id}/history", response_model=List[TurnHistoryOut])
+def get_session_history(
+    session_id: int,
+    db: Session = Depends(get_db),
+    optional_user: Optional[User] = Depends(get_optional_current_user),
+):
+    """
+    US05 / PB25 - Retrieve turn-by-turn transcript and evaluation history for a session.
+    """
+    session_row = db.query(SessionHistory).filter(SessionHistory.id == session_id).first()
+    if session_row:
+        _assert_session_access(session_row, optional_user)
+    turns = (
+        db.query(TurnHistory)
+        .filter(TurnHistory.session_id == session_id)
+        .order_by(TurnHistory.turn_index.asc())
+        .all()
+    )
+    return turns
 
 
 def _load_recent_history(db: Session, session_id: Optional[int], ai_role: str) -> List[Dict[str, Any]]:
@@ -202,25 +336,38 @@ async def _complete_turn(
     total_start: float,
     stt_ms: Optional[float] = None,
     stt_fallback: Optional[Dict[str, Any]] = None,
+    force_fallback: bool = False,
 ) -> ChatTurnResponse:
     session_id = session_row.id if session_row else None
     history = _load_recent_history(db, session_id, scenario.ai_role)
     target_vocabularies = [v.word for v in (scenario.vocabulary_items or []) if v.word]
 
     llm_start = time.perf_counter()
-    ai_data = await gemini_service.generate_turn_response(
-        user_text=user_text,
-        scenario_context=scenario.context_description,
-        user_role=scenario.user_role,
-        ai_role=scenario.ai_role,
-        conversation_history=history,
-        goals=scenario.goals or [],
-        target_vocabularies=target_vocabularies,
-        custom_system_prompt=scenario.system_prompt,
-        scenario_id=scenario.id,
-        scenario_title=scenario.title,
-        turn_index=turn_index,
-    )
+    if force_fallback:
+        ai_data = get_fallback_turn(
+            user_text=user_text,
+            scenario_id=scenario.id,
+            scenario_title=scenario.title,
+            ai_role=scenario.ai_role,
+            turn_index=turn_index,
+            goals=scenario.goals or [],
+            error_type="manual_fallback",
+            user_message=ERROR_MESSAGES_VI["manual_fallback"],
+        )
+    else:
+        ai_data = await gemini_service.generate_turn_response(
+            user_text=user_text,
+            scenario_context=scenario.context_description,
+            user_role=scenario.user_role,
+            ai_role=scenario.ai_role,
+            conversation_history=history,
+            goals=scenario.goals or [],
+            target_vocabularies=target_vocabularies,
+            custom_system_prompt=scenario.system_prompt,
+            scenario_id=scenario.id,
+            scenario_title=scenario.title,
+            turn_index=turn_index,
+        )
     llm_ms = round((time.perf_counter() - llm_start) * 1000, 2)
 
     total_ms = round((time.perf_counter() - total_start) * 1000, 2)
@@ -329,30 +476,46 @@ async def process_voice_turn(
     scenario_id: int = Form(...),
     turn_index: int = Form(1),
     session_id: Optional[int] = Form(None),
+    force_fallback: bool = Form(False),
     db: Session = Depends(get_db),
+    optional_user: Optional[User] = Depends(get_optional_current_user),
 ):
     """
-    US04 - Core Voice AI Pipeline (Sprint 3 resilient edition):
+    US04 - Core Voice AI Pipeline (Sprint 3 & Sprint 4 edition):
     1. Validate Audio in memory without persisting to disk (PB16)
     2. Transcribe speech via Groq Whisper with classified error fallback (PB20)
-    3. Generate dialogue, Better Phrasing, goal tracking & hints via Gemini (PB17)
-    4. Save text-only turn to Database and return latency + diagnostic metrics (PB19)
+    3. Generate dialogue, Better Phrasing + explanation, goal tracking & hints via Gemini (PB17, PB22, PB23)
+    4. Save text-only turn to Database with session ownership check (PB19, U009)
     """
     total_start = time.perf_counter()
     scenario = _get_active_scenario_or_404(db, scenario_id)
     session_row = _get_session_or_404(db, session_id)
+    _assert_session_access(session_row, optional_user)
+    auth_user = _resolve_auth_user(optional_user)
+    if session_row is not None and session_row.user_id is None and auth_user is not None:
+        session_row.user_id = auth_user.id
 
     audio_bytes = await audio.read()
     safe_name = _validate_audio_upload(audio_bytes, audio.filename)
+    use_manual_fb = force_fallback if isinstance(force_fallback, bool) else False
 
     stt_start = time.perf_counter()
-    stt_result = await groq_service.transcribe_audio_detailed(
-        audio_bytes,
-        filename=safe_name,
-        scenario_id=scenario.id,
-        scenario_title=scenario.title,
-        turn_index=turn_index,
-    )
+    if use_manual_fb:
+        stt_result = {
+            "text": get_fallback_stt_phrase(scenario.id, scenario.title, turn_index),
+            "is_fallback": True,
+            "error_type": "manual_fallback",
+            "user_message": ERROR_MESSAGES_VI["manual_fallback"],
+            "error": None,
+        }
+    else:
+        stt_result = await groq_service.transcribe_audio_detailed(
+            audio_bytes,
+            filename=safe_name,
+            scenario_id=scenario.id,
+            scenario_title=scenario.title,
+            turn_index=turn_index,
+        )
     stt_ms = round((time.perf_counter() - stt_start) * 1000, 2)
 
     user_text = stt_result["text"]
@@ -371,6 +534,7 @@ async def process_voice_turn(
         total_start=total_start,
         stt_ms=stt_ms,
         stt_fallback=stt_result if stt_result["is_fallback"] else None,
+        force_fallback=use_manual_fb,
     )
 
 
@@ -380,9 +544,11 @@ async def process_text_turn(
     scenario_id: int = Form(...),
     turn_index: int = Form(1),
     session_id: Optional[int] = Form(None),
+    force_fallback: bool = Form(False),
     db: Session = Depends(get_db),
+    optional_user: Optional[User] = Depends(get_optional_current_user),
 ):
-    """Fallback text turn for typing when microphone is unavailable."""
+    """Fallback text turn for typing when microphone is unavailable (supports U009 manual fallback)."""
     total_start = time.perf_counter()
     cleaned_text = user_text.strip()
     if not cleaned_text:
@@ -390,6 +556,12 @@ async def process_text_turn(
 
     scenario = _get_active_scenario_or_404(db, scenario_id)
     session_row = _get_session_or_404(db, session_id)
+    _assert_session_access(session_row, optional_user)
+    auth_user = _resolve_auth_user(optional_user)
+    if session_row is not None and session_row.user_id is None and auth_user is not None:
+        session_row.user_id = auth_user.id
+
+    use_manual_fb = force_fallback if isinstance(force_fallback, bool) else False
 
     return await _complete_turn(
         db=db,
@@ -399,4 +571,5 @@ async def process_text_turn(
         session_row=session_row,
         total_start=total_start,
         stt_ms=None,
+        force_fallback=use_manual_fb,
     )

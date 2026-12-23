@@ -29,6 +29,9 @@ ERROR_MESSAGES_VI: Dict[str, str] = {
         "Dịch vụ AI đang tạm thời gián đoạn. "
         "Hệ thống đã tự động chuyển sang hội thoại mẫu dự phòng."
     ),
+    "manual_fallback": (
+        "Đang sử dụng chế độ Hội thoại mẫu dự phòng theo lựa chọn của học viên."
+    ),
 }
 
 
@@ -213,7 +216,10 @@ def get_fallback_turn(
         script = _SCENARIO_FALLBACK_SCRIPTS[key]
         chosen = script[min(safe_turn_idx, len(script) - 1)]
         ai_reply = chosen["ai_reply"]
-        better_phrasing = f"Input: '{user_text}' -> Gợi ý: '{chosen['better_phrasing']}'"
+        better_phrasing = (
+            f"Input: '{user_text}' -> Gợi ý: '{chosen['better_phrasing']}' "
+            "(Giải thích: Mẫu câu lịch sự, tự nhiên theo đúng ngữ cảnh giao tiếp)"
+        )
         hints = list(chosen["suggested_hints"])
     else:
         next_goal = goals[0] if goals else "tiếp tục đoạn hội thoại"

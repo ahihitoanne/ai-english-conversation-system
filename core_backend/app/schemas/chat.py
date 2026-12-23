@@ -59,11 +59,19 @@ class CompleteSessionRequest(BaseModel):
     target_vocab_used: List[str] = Field(default_factory=list)
 
 
+class CorrectedTurnItem(BaseModel):
+    turn_index: int
+    user_text: str
+    better_phrasing: str
+    ai_reply: str
+
+
 class SessionSummaryResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True, populate_by_name=True)
 
     session_id: int = Field(..., validation_alias=AliasChoices("session_id", "id"))
     scenario_id: Optional[int] = None
+    scenario_title: Optional[str] = None
     user_id: Optional[int] = None
     status: str
     duration_seconds: int
@@ -74,6 +82,10 @@ class SessionSummaryResponse(BaseModel):
     fluency_score: float
     feedback_summary: Optional[str] = None
     target_vocab_used: List[str] = Field(default_factory=list)
+    goals_total: int = 0
+    goals_achieved_count: int = 0
+    corrected_turns: List[CorrectedTurnItem] = Field(default_factory=list)
+    created_at: Optional[datetime] = None
     completed_at: Optional[datetime] = None
 
 

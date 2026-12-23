@@ -39,7 +39,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title=settings.APP_NAME,
-    description="Backend API for VocabTalk - AI Hands-free Voice English Practice (Sprint 1, 2 & 3)",
+    description="Backend API for VocabTalk - AI Hands-free Voice English Practice (Sprint 1, 2, 3 & 4)",
     version="1.0.0",
     lifespan=lifespan
 )
@@ -61,7 +61,7 @@ def root():
         "status": "online",
         "docs_url": "/docs",
         "database": "PostgreSQL",
-        "sprint_status": "Sprint 1, 2 & 3 Active"
+        "sprint_status": "Sprint 1, 2, 3 & 4 Active"
     }
 
 @app.get("/health")
