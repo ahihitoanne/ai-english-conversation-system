@@ -89,7 +89,7 @@ export function Navigation({ settings, view, navigate, user, auth, logout, hasRe
       <nav className="vt-route-bar" aria-label="Khu vực học tập">
         {link("home", "Hôm nay", Home)}
         {link("library", "Thư viện", Library)}
-        {link("dictionary", "Từ điển", BookOpen)}
+        {link("dictionary", "Từ vựng", BookOpen)}
         {link("practice", "Luyện nói", AudioLines)}
         {link("history", "Lịch sử", History)}
         {hasReport && link("report", "Báo cáo", ChartColumn)}
@@ -113,7 +113,7 @@ export function Navigation({ settings, view, navigate, user, auth, logout, hasRe
           {link("library", "Thư viện", Library)}
           {link("practice", "Phòng luyện", AudioLines)}
           {hasReport && link("report", "Báo cáo", ChartColumn)}
-          {link("dictionary", "Từ điển", BookOpen)}
+          {link("dictionary", "Từ vựng & Từ điển", BookOpen)}
           {link("history", "Lịch sử học", History)}
           {link("profile", "Hồ sơ cá nhân", UserRound)}
           {user && (user.is_admin || user.role === "admin") && link("admin", "Quản trị", ShieldCheck)}

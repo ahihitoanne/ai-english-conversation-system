@@ -10,7 +10,7 @@ import { SessionReportView } from "@/features/learning/SessionReportView";
 
 import { Navigation } from "./Navigation";
 import { HomePage } from "../home/HomePage";
-import { Dictionary } from "../library/Dictionary";
+import { VocabularyBank } from "../library/VocabularyBank";
 import { ToastHost } from "./ToastProvider";
 import { ConfirmDialogHost } from "./ConfirmDialog";
 import "./theme.css";
@@ -80,8 +80,7 @@ export function LearningWorkspace() {
         {(activeView === "library" || activeView === "lesson") &&
           <ScenarioLibraryView key={currentUser?.id ?? "guest"} workspace={workspace}/>}
         {activeView === "dictionary" && <main className="vt-library">
-          <h1>Từ điển tiếng Anh</h1>
-          <Dictionary open={id => setActiveView("lesson", id)} />
+          <VocabularyBank open={id => setActiveView("lesson", id)} userId={currentUser?.id} />
         </main>}
         {activeView === "report" && !latestSummary && <div className="vt-brief">
           <h2>Chưa mở báo cáo</h2>
