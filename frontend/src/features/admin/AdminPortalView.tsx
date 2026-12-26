@@ -17,6 +17,7 @@ import {
   updateScenarioVocabulary,
 } from "@/lib/api";
 import type { CefrLevel, Scenario, TopicItem, UserProfile, VocabularyItem } from "@/types/chat";
+import { toast } from "../workspace/ToastProvider";
 
 interface AdminPortalViewProps {
   currentUser: UserProfile | null;
@@ -199,6 +200,7 @@ export function AdminPortalView({
           system_prompt: scSystemPrompt.trim() || null,
         });
         setBannerSuccess(`Đã cập nhật kịch bản "${scTitle.trim()}" thành công!`);
+        toast.success("Đã cập nhật kịch bản", scTitle.trim());
       } else {
         await createAdminScenario({
           title: scTitle.trim(),
@@ -212,12 +214,15 @@ export function AdminPortalView({
           system_prompt: scSystemPrompt.trim() || null,
         });
         setBannerSuccess(`Đã thêm kịch bản mới "${scTitle.trim()}" thành công!`);
+        toast.success("Đã thêm kịch bản mới", scTitle.trim());
       }
       closeScenarioModal();
       await loadAdminData();
       onCatalogMutated();
     } catch (err) {
-      setBannerError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setBannerError(msg);
+      toast.error("Lưu kịch bản thất bại", msg);
     } finally {
       setSavingScenario(false);
     }
@@ -235,10 +240,13 @@ export function AdminPortalView({
         try {
           await softDeleteAdminScenario(sc.id);
           setBannerSuccess(`Đã chuyển kịch bản "${sc.title}" sang trạng thái Đã ẩn.`);
+          toast.info("Đã ẩn kịch bản", sc.title);
           await loadAdminData();
           onCatalogMutated();
         } catch (err) {
-          setBannerError(err instanceof Error ? err.message : String(err));
+          const msg = err instanceof Error ? err.message : String(err);
+          setBannerError(msg);
+          toast.error("Ẩn kịch bản thất bại", msg);
         }
       },
     });
@@ -250,10 +258,13 @@ export function AdminPortalView({
     try {
       await restoreAdminScenario(sc.id);
       setBannerSuccess(`Đã khôi phục hiển thị cho kịch bản "${sc.title}".`);
+      toast.success("Đã khôi phục kịch bản", sc.title);
       await loadAdminData();
       onCatalogMutated();
     } catch (err) {
-      setBannerError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setBannerError(msg);
+      toast.error("Khôi phục kịch bản thất bại", msg);
     }
   };
 
@@ -273,12 +284,14 @@ export function AdminPortalView({
           description: topicDesc.trim() || null,
         });
         setBannerSuccess(`Đã cập nhật chủ đề "${topicName.trim()}"!`);
+        toast.success("Đã cập nhật chủ đề", topicName.trim());
       } else {
         await createAdminTopic({
           name: topicName.trim(),
           description: topicDesc.trim() || null,
         });
         setBannerSuccess(`Đã tạo chủ đề "${topicName.trim()}"!`);
+        toast.success("Đã tạo chủ đề mới", topicName.trim());
       }
       setEditingTopic(null);
       setTopicName("");
@@ -286,7 +299,9 @@ export function AdminPortalView({
       await loadAdminData();
       onCatalogMutated();
     } catch (err) {
-      setBannerError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setBannerError(msg);
+      toast.error("Lưu chủ đề thất bại", msg);
     } finally {
       setSavingTopic(false);
     }
@@ -306,10 +321,13 @@ export function AdminPortalView({
         try {
           await deleteAdminTopic(topic.id);
           setBannerSuccess(`Đã xóa chủ đề "${topic.name}".`);
+          toast.success("Đã xóa chủ đề", topic.name);
           await loadAdminData();
           onCatalogMutated();
         } catch (err) {
-          setBannerError(err instanceof Error ? err.message : String(err));
+          const msg = err instanceof Error ? err.message : String(err);
+          setBannerError(msg);
+          toast.error("Không thể xóa chủ đề", msg);
         }
       },
     });
@@ -339,6 +357,7 @@ export function AdminPortalView({
           example_sentence: vExample.trim() || null,
         });
         setBannerSuccess(`Đã cập nhật từ vựng "${vWord.trim()}".`);
+        toast.success("Đã cập nhật từ vựng", vWord.trim());
       } else {
         await addScenarioVocabulary(selectedVocabScenario.id, {
           word: vWord.trim(),
@@ -347,6 +366,7 @@ export function AdminPortalView({
           example_sentence: vExample.trim() || null,
         });
         setBannerSuccess(`Đã thêm từ vựng "${vWord.trim()}" vào kịch bản "${selectedVocabScenario.title}".`);
+        toast.success("Đã thêm từ vựng mới", `${vWord.trim()} → ${selectedVocabScenario.title}`);
       }
       setEditingVocab(null);
       setVWord("");
@@ -356,7 +376,9 @@ export function AdminPortalView({
       await loadAdminData();
       onCatalogMutated();
     } catch (err) {
-      setBannerError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setBannerError(msg);
+      toast.error("Lưu từ vựng thất bại", msg);
     } finally {
       setSavingVocab(false);
     }
@@ -376,10 +398,13 @@ export function AdminPortalView({
         try {
           await deleteScenarioVocabulary(selectedVocabScenario.id, targetVocabId);
           setBannerSuccess(`Đã xóa từ vựng "${vocab.word}".`);
+          toast.success("Đã xóa từ vựng", vocab.word);
           await loadAdminData();
           onCatalogMutated();
         } catch (err) {
-          setBannerError(err instanceof Error ? err.message : String(err));
+          const msg = err instanceof Error ? err.message : String(err);
+          setBannerError(msg);
+          toast.error("Xóa từ vựng thất bại", msg);
         }
       },
     });
