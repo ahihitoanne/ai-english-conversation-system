@@ -11,6 +11,7 @@ import { SessionReportView } from "@/features/learning/SessionReportView";
 import { Navigation } from "./Navigation";
 import { HomePage } from "../home/HomePage";
 import { VocabularyBank } from "../library/VocabularyBank";
+import { ToeicHubView } from "../toeic/ToeicHubView";
 import { ToastHost } from "./ToastProvider";
 import { ConfirmDialogHost } from "./ConfirmDialog";
 import "./theme.css";
@@ -81,6 +82,13 @@ export function LearningWorkspace() {
           <ScenarioLibraryView key={currentUser?.id ?? "guest"} workspace={workspace}/>}
         {activeView === "dictionary" && <main className="vt-library">
           <VocabularyBank open={id => setActiveView("lesson", id)} userId={currentUser?.id} />
+        </main>}
+        {activeView === "toeic" && <main className="vt-library">
+          <ToeicHubView
+            userId={currentUser?.id}
+            onStartScenario={(sc, live) => handleStartPracticeFromLibrary(sc, live)}
+            onOpenLesson={(id) => setActiveView("lesson", id)}
+          />
         </main>}
         {activeView === "report" && !latestSummary && <div className="vt-brief">
           <h2>Chưa mở báo cáo</h2>

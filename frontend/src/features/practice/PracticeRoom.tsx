@@ -314,7 +314,25 @@ export function PracticeRoom({ workspace }: { workspace: Workspace }) {
   return (
     <main className="vt-practice-shell">
       <div className="vt-session-strip">
-        <strong>{activeScenario ? vi(activeScenario.title) : "Luyện nói"}</strong>
+        <strong>
+          {activeScenario ? vi(activeScenario.title) : "Luyện nói"}
+          {activeScenario?.toeic_part && (
+            <span
+              style={{
+                marginLeft: 8,
+                fontSize: 12,
+                fontWeight: 800,
+                padding: "2px 8px",
+                borderRadius: 999,
+                background: "#1e293b",
+                color: "#fde68a",
+                verticalAlign: "middle",
+              }}
+            >
+              TOEIC · {activeScenario.toeic_part}
+            </span>
+          )}
+        </strong>
         <SessionTimer from={workspace.sessionStartedAt}/>
         <span>{turns.length} lượt · {usedVocabWords.length}/{activeScenario?.vocabulary_items.length ?? 0} từ</span>
         <button className="vt-btn" aria-pressed={manualFallbackMode} disabled={isSubmitting || isCompleting || recorder.status==="recording"}

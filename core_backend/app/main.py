@@ -31,6 +31,8 @@ async def lifespan(app: FastAPI):
             install_vocab_columns(conn)
             from app.models.lexicon import install_lexicon_tables
             install_lexicon_tables(conn)
+            from app.toeic_data import install_toeic_columns
+            install_toeic_columns(conn)
         from app.core.database import SessionLocal
         db = SessionLocal()
         try:
@@ -39,6 +41,10 @@ async def lifespan(app: FastAPI):
             upgrade(db)
             from app.vocab_taxonomy import sync_vocab_taxonomy
             sync_vocab_taxonomy(db)
+            from app.models.lexicon import LexiconEntry
+            if db.query(LexiconEntry).filter(LexiconEntry.is_toeic_core == True).count() == 0 and db.query(LexiconEntry).count() > 0:
+                from app.toeic_data import sync_toeic_system
+                sync_toeic_system(db)
             db.commit()
         finally:
             db.close()

@@ -25,6 +25,9 @@ class Scenario(Base):
     initial_ai_message = Column(Text, nullable=False)
     goals = Column(JSON, nullable=True)                                 # List of checklists/goals
     system_prompt = Column(Text, nullable=True)                         # Custom prompt instructions for AI
+    toeic_topic = Column(String(60), nullable=True, index=True)
+    toeic_part = Column(String(40), nullable=True)
+    toeic_band = Column(String(16), nullable=True)
     is_active = Column(Boolean, default=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
@@ -50,6 +53,10 @@ class Vocabulary(Base):
     ipa = Column(String(150), nullable=True)
     meaning_vi = Column(String(255), nullable=False)
     example_sentence = Column(Text, nullable=True)
+    pos = Column(String(20), nullable=True, index=True)
+    word_kind = Column(String(20), nullable=True)
+    subtopic = Column(String(120), nullable=True, index=True)
+    topic_group = Column(String(60), nullable=True, index=True)
 
     # Relationship
     scenario = relationship("Scenario", back_populates="vocabulary_items")
