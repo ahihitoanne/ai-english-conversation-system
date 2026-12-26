@@ -25,6 +25,10 @@ class VocabularySchema(BaseModel):
     ipa: Optional[str] = None
     meaning_vi: str
     example_sentence: Optional[str] = None
+    pos: Optional[str] = None
+    word_kind: Optional[str] = None
+    subtopic: Optional[str] = None
+    topic_group: Optional[str] = None
 
 
 class VocabularyCreate(BaseModel):
@@ -75,6 +79,9 @@ class ScenarioSchema(BaseModel):
     initial_ai_message: str
     goals: List[str] = Field(default_factory=list)
     system_prompt: Optional[str] = None
+    toeic_topic: Optional[str] = None
+    toeic_part: Optional[str] = None
+    toeic_band: Optional[str] = None
     is_active: bool = True
     vocabulary_items: List[VocabularySchema] = Field(default_factory=list)
 

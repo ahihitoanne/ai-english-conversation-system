@@ -129,7 +129,7 @@ export function useWorkspace() {
     function restoreView() {
       const request = ++requested;
       const [, page, id] = window.location.hash.split("/");
-      const allowed = ["home","library","dictionary","practice","history","profile","admin","lesson","report"];
+      const allowed = ["home","library","dictionary","toeic","practice","history","profile","admin","lesson","report"];
       const target = allowed.includes(page) ? page as ActiveView : "home";
       if (target === "lesson") setLessonId(Number(id));
       if (target === "report" && getStoredToken() && Number.isSafeInteger(Number(id)) && Number(id)>0) {

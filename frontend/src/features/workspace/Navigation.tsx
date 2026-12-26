@@ -1,5 +1,5 @@
 import {
-  AudioLines, LogOut, Menu, Search, X, Home, Library, History, ChartColumn,
+  AudioLines, Award, LogOut, Menu, Search, X, Home, Library, History, ChartColumn,
   BookOpen, ShieldCheck, UserRound, UserPlus, LogIn, type LucideIcon,
 } from "lucide-react";
 import { useRef, useState } from "react";
@@ -7,7 +7,7 @@ import { PracticeSettings } from "./PracticeSettings";
 import type { Workspace } from "./useWorkspace";
 import type { UserProfile } from "@/types/chat";
 
-export type ActiveView = "home" | "lesson" | "dictionary" | "profile" | "library" | "practice" | "report" | "history" | "admin";
+export type ActiveView = "home" | "lesson" | "dictionary" | "toeic" | "profile" | "library" | "practice" | "report" | "history" | "admin";
 
 interface Props {
   settings: Workspace;
@@ -90,6 +90,7 @@ export function Navigation({ settings, view, navigate, user, auth, logout, hasRe
         {link("home", "Hôm nay", Home)}
         {link("library", "Thư viện", Library)}
         {link("dictionary", "Từ vựng", BookOpen)}
+        {link("toeic", "TOEIC", Award)}
         {link("practice", "Luyện nói", AudioLines)}
         {link("history", "Lịch sử", History)}
         {hasReport && link("report", "Báo cáo", ChartColumn)}
@@ -114,6 +115,7 @@ export function Navigation({ settings, view, navigate, user, auth, logout, hasRe
           {link("practice", "Phòng luyện", AudioLines)}
           {hasReport && link("report", "Báo cáo", ChartColumn)}
           {link("dictionary", "Từ vựng & Từ điển", BookOpen)}
+          {link("toeic", "Ôn thi TOEIC", Award)}
           {link("history", "Lịch sử học", History)}
           {link("profile", "Hồ sơ cá nhân", UserRound)}
           {user && (user.is_admin || user.role === "admin") && link("admin", "Quản trị", ShieldCheck)}

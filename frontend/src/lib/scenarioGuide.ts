@@ -1,9 +1,11 @@
 import type { Scenario } from "@/types/chat";
 import extensionLabels from "./extensionLabels.json";
 import lessonCues from "./lessonCues.json";
+import toeicLabels from "./toeicLabels.json";
 
 const labels: Record<string, string> = {
   ...extensionLabels,
+  ...toeicLabels,
   "Daily Life": "Đời sống",
   Professional: "Công việc",
   Travel: "Du lịch",

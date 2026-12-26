@@ -51,6 +51,9 @@ export interface Scenario {
   initial_ai_message: string;
   goals: string[];
   system_prompt?: string | null;
+  toeic_topic?: string | null;
+  toeic_part?: string | null;
+  toeic_band?: string | null;
   is_active?: boolean;
   vocabulary_items: VocabularyItem[];
 }
