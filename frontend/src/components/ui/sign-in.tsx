@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { AudioLines, Eye, EyeOff, X } from 'lucide-react';
+import { EmailSuggestions } from './email-suggestions';
 
 // --- HELPER COMPONENTS (ICONS) ---
 
@@ -35,6 +36,7 @@ interface SignInPageProps {
   testimonials?: Testimonial[];
   onSignIn?: (event: React.FormEvent<HTMLFormElement>) => void;
   onGoogleSignIn?: () => void;
+  googleButton?: React.ReactNode;
   onResetPassword?: () => void;
   onCreateAccount?: () => void;
 }
@@ -68,10 +70,12 @@ export const SignInPage: React.FC<SignInPageProps> = ({
   testimonials = [],
   onSignIn,
   onGoogleSignIn,
+  googleButton,
   onResetPassword,
   onCreateAccount,
 }) => {
   const [showPassword, setShowPassword] = useState(false);
+  const [identifier, setIdentifier] = useState("");
 
   return (
     <div className="signin-page min-h-[100dvh] flex flex-col md:flex-row bg-background text-foreground w-full">
@@ -89,10 +93,11 @@ export const SignInPage: React.FC<SignInPageProps> = ({
 
             <form className="space-y-5" onSubmit={onSignIn}>
               <div className="animate-element animate-delay-300">
-                <label htmlFor="signin-email" className="block mb-2 text-sm font-medium">Email</label>
+                <label htmlFor="signin-email" className="block mb-2 text-sm font-medium">Tên đăng nhập hoặc Email</label>
                 <GlassInputWrapper>
-                  <input id="signin-email" required autoComplete="email" name="email" type="email" placeholder="ban@example.com" className="w-full bg-transparent text-sm p-4 rounded-2xl focus:outline-none" />
+                  <input id="signin-email" required autoComplete="username" name="email" type="text" spellCheck={false} value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="vd: toan123 hoặc ban@example.com" className="w-full bg-transparent text-sm p-4 rounded-2xl focus:outline-none" />
                 </GlassInputWrapper>
+                <EmailSuggestions value={identifier} onSelect={setIdentifier} />
               </div>
 
               <div className="animate-element animate-delay-400">
@@ -121,16 +126,18 @@ export const SignInPage: React.FC<SignInPageProps> = ({
               </button>
             </form>
 
-            {onGoogleSignIn && <>
+            {(googleButton || onGoogleSignIn) && <>
             <div className="animate-element animate-delay-700 relative flex items-center justify-center">
               <span className="w-full border-t border-border"></span>
               <span className="px-4 text-sm text-muted-foreground bg-background absolute">Hoặc</span>
             </div>
 
-            <button onClick={onGoogleSignIn} className="animate-element animate-delay-800 w-full flex items-center justify-center gap-3 border border-border rounded-2xl py-4 hover:bg-secondary transition-colors">
+            {googleButton ?? (
+              <button onClick={onGoogleSignIn} className="animate-element animate-delay-800 w-full flex items-center justify-center gap-3 border border-border rounded-2xl py-4 hover:bg-secondary transition-colors">
                 <GoogleIcon />
                 Tiếp tục với Google
-            </button>
+              </button>
+            )}
 
             </>}
             {demo}

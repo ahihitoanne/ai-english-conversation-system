@@ -4,9 +4,10 @@ from typing import Optional
 from pydantic import BaseModel, Field, field_validator
 
 EMAIL_REGEX = re.compile(r"^[\w\.\+\-]+@[\w\.\-]+\.[a-zA-Z]{2,}$")
+USERNAME_REGEX = re.compile(r"^[a-zA-Z0-9._-]{3,50}$")
 
 class UserRegister(BaseModel):
-    email: str = Field(..., description="Valid email address")
+    email: str = Field(..., description="Username (3-50 chars) or valid email address")
     password: str = Field(..., min_length=8, description="Password at least 8 characters")
     full_name: Optional[str] = None
     level: Optional[str] = Field("B1", description="CEFR English Level: A1, A2, B1, B2, C1")
@@ -15,8 +16,8 @@ class UserRegister(BaseModel):
     @classmethod
     def validate_email(cls, v: str) -> str:
         clean = v.strip().lower()
-        if not EMAIL_REGEX.match(clean):
-            raise ValueError("Invalid email address format")
+        if not (EMAIL_REGEX.match(clean) or USERNAME_REGEX.match(clean)):
+            raise ValueError("Enter a valid username (3-50 chars) or email address")
         return clean
 
 class UserLogin(BaseModel):
