@@ -199,10 +199,15 @@ export function useWorkspace() {
 
   const usedVocabWords = useMemo(() => {
     if (!activeScenario?.vocabulary_items?.length || turns.length === 0) return [];
-    const combined = turns.map((t) => t.response.user_text.toLowerCase()).join(" ");
+    const normalize = (text: string) => text.toLowerCase().replace(/[\s-]+/g, " ");
+    const transcripts = turns.map((t) => normalize(t.response.user_text));
     return activeScenario.vocabulary_items
       .map((v) => v.word)
-      .filter((w) => w && combined.includes(w.toLowerCase()));
+      .filter((w) => {
+        const escaped = normalize(w.trim()).replace(/[.*+?^$()|[\]{}\\]/g, "\\$&");
+        const pattern = new RegExp("(?<![\\p{L}\\p{N}_])" + escaped + "(?![\\p{L}\\p{N}_])", "u");
+        return escaped && transcripts.some((t) => pattern.test(t));
+      });
   }, [activeScenario, turns]);
 
   const handleLogout = async () => {
