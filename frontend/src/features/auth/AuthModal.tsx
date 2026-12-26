@@ -7,9 +7,10 @@ import {
   validateIdentifier,
   validatePasswordPA02,
 } from "@/components/ui/sign-up";
+import { GoogleSignInButton } from "./GoogleSignInButton";
 import { toast } from "../workspace/ToastProvider";
 import { useEffect, useRef, useState } from "react";
-import { fetchCurrentUser, loginUser, registerUser, setStoredToken } from "@/lib/api";
+import { fetchCurrentUser, googleAuthUser, loginUser, registerUser, setStoredToken } from "@/lib/api";
 import type { CefrLevel, UserProfile } from "@/types/chat";
 
 interface AuthModalProps {
@@ -124,6 +125,34 @@ export function AuthModal({
     }
   };
 
+  const handleGoogleCredential = async (credential: string) => {
+    setErrorMsg(null);
+    setIsSubmitting(true);
+    try {
+      const tokenRes = await googleAuthUser({
+        credential,
+        level: mode === "register" ? level : "B1",
+      });
+      setStoredToken(tokenRes.access_token, true);
+      const profile = await fetchCurrentUser();
+      setPassword("");
+      setConfirmPassword("");
+      onAuthenticated(profile);
+      toast.success(
+        "Đăng nhập Google thành công!",
+        `Chào mừng ${profile.full_name || profile.email}.`,
+      );
+      onClose();
+    } catch (err) {
+      setStoredToken(null);
+      const message = err instanceof Error ? err.message : String(err);
+      setErrorMsg(message);
+      toast.error("Đăng nhập Google thất bại", message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <dialog
       ref={dialogRef}
@@ -137,6 +166,14 @@ export function AuthModal({
           onClose={onClose}
           error={errorMsg}
           busy={isSubmitting}
+          googleButton={
+            <GoogleSignInButton
+              mode="login"
+              disabled={isSubmitting}
+              onCredential={handleGoogleCredential}
+              onError={setErrorMsg}
+            />
+          }
           onCreateAccount={() => {
             setErrorMsg(null);
             setPassword("");
@@ -212,6 +249,14 @@ export function AuthModal({
             setConfirmPassword("");
             setMode("login");
           }}
+          googleButton={
+            <GoogleSignInButton
+              mode="register"
+              disabled={isSubmitting}
+              onCredential={handleGoogleCredential}
+              onError={setErrorMsg}
+            />
+          }
         />
       )}
     </dialog>

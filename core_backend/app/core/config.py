@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     GEMINI_FALLBACK_MODELS: str = "gemini-3.8-flash"
     AI_TIMEOUT_SECONDS: float = 10.0
     
+    # Google OAuth 2.0 (Google Identity Services)
+    GOOGLE_CLIENT_ID: str = ""
+
     # Security & JWT (US01 - PA02 U002/AC3: 60 minutes)
     SECRET_KEY: str = "vocabtalk_dev_secret_key_123456789_super_secure_key"
     ALGORITHM: str = "HS256"

@@ -56,6 +56,10 @@ class UserProfileUpdate(BaseModel):
     full_name: Optional[str] = None
     level: Optional[str] = None
 
+class GoogleAuthRequest(BaseModel):
+    credential: str = Field(..., min_length=20, description="Google Identity Services ID token (JWT)")
+    level: Optional[str] = Field("B1", description="CEFR English Level for newly created accounts")
+
 class ChangePasswordRequest(BaseModel):
     current_password: str
     new_password: str = Field(..., min_length=8, description="New password at least 8 characters")
