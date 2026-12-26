@@ -1,10 +1,12 @@
 "use client";
 
 import { parseBetterPhrasing } from "@/lib/feedback";
-import type { SessionSummary } from "@/types/chat";
+import { vi } from "@/lib/scenarioGuide";
+import type { Scenario, SessionSummary } from "@/types/chat";
 
 interface SessionReportViewProps {
   summary: SessionSummary;
+  lesson?: Scenario;
   streakCount?: number;
   onRetryScenario: () => void;
   onBackToLibrary: () => void;
@@ -95,8 +97,9 @@ export function SessionReportView({
   streakCount,
   onRetryScenario,
   onBackToLibrary,
-  onViewHistory,
+  onViewHistory, lesson,
 }: SessionReportViewProps) {
+  const review = lesson?.vocabulary_items.filter(item => !summary.target_vocab_used.includes(item.word)) ?? [];
   const metrics = [
     {
       label: "Mức độ hoàn thành mục tiêu",
@@ -139,7 +142,7 @@ export function SessionReportView({
               HOÀN THÀNH PHIÊN LUYỆN TẬP #{summary.session_id}
             </span>
             <h2 id="report-heading" className="text-xl sm:text-2xl font-bold">
-              Báo cáo Tổng kết: {summary.scenario_title || `Kịch bản #${summary.scenario_id ?? "—"}`}
+              {summary.scenario_title ? vi(summary.scenario_title) : `Kịch bản #${summary.scenario_id ?? "—"}`}
             </h2>
           </div>
 
@@ -155,12 +158,13 @@ export function SessionReportView({
                 className="rounded-md px-3 py-2"
                 style={{ backgroundColor: "var(--ok-bg)", color: "var(--ok-text)" }}
               >
-                🔥 Chuỗi Streak: {streakCount} phiên
+                🔥 Đã luyện {streakCount} phiên
               </span>
             )}
           </div>
         </div>
 
+        <p className="vt-brief">Điểm từ vựng dựa trên lời thoại đã ghi nhận. Các chỉ số hoàn thành, ngữ pháp và độ trôi chảy là ước tính theo số lượt và góp ý trong phiên.</p>
         <div className="grid gap-6 lg:grid-cols-12 items-center">
           <div className="lg:col-span-5 surface-muted p-4">
             <RadarDiamondSvg
@@ -202,7 +206,7 @@ export function SessionReportView({
         </div>
 
         <div className="surface-muted p-4 space-y-2">
-          <h3 className="text-sm font-bold">Nhận xét tổng hợp từ AI Mentor</h3>
+          <h3 className="text-sm font-bold">Tổng kết buổi luyện</h3>
           <p className="text-sm">
             {summary.feedback_summary ||
               "Bạn đã hoàn thành phiên luyện hội thoại. Hãy xem lại bảng đối chiếu Better Phrasing bên dưới để ghi nhớ các mẫu câu tự nhiên."}
@@ -226,6 +230,11 @@ export function SessionReportView({
           )}
         </div>
 
+        {lesson && <section className="vt-brief">
+          <h3 className="font-bold">{review.length ? "Từ nên thử ở lần luyện tiếp theo" : "Bạn đã dùng đủ từ mục tiêu"}</h3>
+          {review.slice(0,3).map(v => <p key={v.id ?? v.word}><strong>{v.word}</strong> · {v.meaning_vi} {v.example_sentence && <em>— {v.example_sentence}</em>}</p>)}
+          {!review.length && <p>Hãy luyện lại với cách diễn đạt khác hoặc chọn tình huống tiếp theo.</p>}
+        </section>}
         <div className="space-y-2.5">
           <h3 id="report-corrections-caption" className="text-base font-bold">
             Các câu nói được góp ý Better Phrasing ({summary.corrected_turns.length})

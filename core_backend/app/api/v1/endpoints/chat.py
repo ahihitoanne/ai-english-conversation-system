@@ -1,3 +1,4 @@
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -67,11 +68,13 @@ def _assert_session_access(session_row: Optional[SessionHistory], optional_user:
 def _detect_vocab_used_in_turns(scenario: Optional[Scenario], turns: List[TurnHistory]) -> List[str]:
     if not scenario or not scenario.vocabulary_items or not turns:
         return []
-    combined_text = " ".join((t.user_text or "").lower() for t in turns)
+    transcripts = [re.sub(r"[\s-]+", " ", (t.user_text or "").casefold()) for t in turns]
     detected: List[str] = []
     for item in scenario.vocabulary_items:
         w = (item.word or "").strip()
-        if w and w.lower() in combined_text and w not in detected:
+        target = re.sub(r"[\s-]+", " ", w.casefold())
+        pattern = re.compile(r"(?<!\w)" + re.escape(target) + r"(?!\w)")
+        if w and any(pattern.search(t) for t in transcripts) and w not in detected:
             detected.append(w)
     return detected
 
@@ -231,13 +234,13 @@ def complete_session(
     )
 
     turn_count = session_row.turn_count or len(turns)
-    explicit_vocab = [w.strip() for w in (payload.target_vocab_used or []) if w and w.strip()]
-    vocab_used = list(dict.fromkeys(explicit_vocab)) if explicit_vocab else _detect_vocab_used_in_turns(scenario, turns)
+    vocab_used = _detect_vocab_used_in_turns(scenario, turns)
     vocab_count = len(vocab_used)
     corrected_count = sum(1 for t in turns if t.better_phrasing and t.better_phrasing.strip())
 
     # Compute realistic CEFR performance indicators
-    vocab_score = min(100.0, round(vocab_count * 20.0 + 40.0, 1))
+    targets = {v.word.strip() for v in scenario.vocabulary_items if v.word.strip()} if scenario else set()
+    vocab_score = round(100 * vocab_count / len(targets), 1) if targets else 0.0
     grammar_score = min(100.0, round(70.0 + min(turn_count, 5) * 5.0, 1))
     fluency_score = min(100.0, round(75.0 + min(turn_count, 5) * 4.0, 1))
     completion_rate = min(100.0, round(turn_count / 5.0 * 100.0, 1)) if turn_count else 0.0
