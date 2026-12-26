@@ -30,6 +30,8 @@ import type {
 import type { VoiceDraft } from "../practice/TranscriptReview";
 import type { LiveSession } from "../practice/LiveConversation";
 import type { ActiveView } from "./Navigation";
+import { toast } from "./ToastProvider";
+import { confirmDialog } from "./ConfirmDialog";
 
 function parseOptionalPositiveInt(raw: string): { valid: boolean; value: number | null } {
   const trimmed = raw.trim();
@@ -159,6 +161,7 @@ export function useWorkspace() {
     } catch {
       setStoredToken(null);
       setCurrentUser(null);
+      toast.warning("Phiên đăng nhập đã hết hạn", "Vui lòng đăng nhập lại để tiếp tục.");
     }
   }, []);
 
@@ -240,7 +243,16 @@ export function useWorkspace() {
   }, [activeScenario, turns]);
 
   const handleLogout = async () => {
-    if (!window.confirm(sessionIdInput ? "Bạn còn phiên chưa tổng kết. Đăng xuất và rời phiên này?" : "Đăng xuất khỏi VocabTalk?")) return;
+    const ok = await confirmDialog({
+      title: "Đăng xuất khỏi VocabTalk?",
+      description: sessionIdInput
+        ? "Bạn vẫn còn phiên luyện nói chưa tổng kết báo cáo. Bạn có chắc muốn đăng xuất và rời phiên này?"
+        : "Phiên đăng nhập hiện tại sẽ kết thúc. Bạn có thể đăng nhập lại bất cứ lúc nào.",
+      confirmText: "Đăng xuất",
+      cancelText: "Ở lại",
+      tone: "danger",
+    });
+    if (!ok) return;
     await logoutUser();
     speakerProfileRef.current = null;
     setLive(null);
@@ -254,11 +266,21 @@ export function useWorkspace() {
     setTurns([]);
     setTextInput("");
     setActiveView("home");
+    toast.info("Đã đăng xuất", "Bạn đã đăng xuất khỏi tài khoản an toàn.");
   };
 
   const handleStartPracticeFromLibrary = async (scenario: Scenario, handsFree = false) => {
     if (isSubmitting || isCompleting) return;
-    if (sessionIdInput && !window.confirm("Bắt đầu bài mới? Phiên đang luyện sẽ chưa có báo cáo.")) return;
+    if (sessionIdInput) {
+      const ok = await confirmDialog({
+        title: "Bắt đầu bài luyện mới?",
+        description: "Phiên đang luyện hiện tại chưa được tổng kết báo cáo. Bạn có muốn chuyển sang bài mới không?",
+        confirmText: "Bắt đầu bài mới",
+        cancelText: "Tiếp tục bài cũ",
+        tone: "warning",
+      });
+      if (!ok) return;
+    }
     setDraft(null);
     recorder.clearRecording();
     setSelectedFile(null);
@@ -296,8 +318,11 @@ export function useWorkspace() {
       setStatusMessage(
         `Đã khởi tạo phiên #${created.session_id} cho kịch bản "${scenario.title}".`,
       );
+      toast.success("Đã mở phòng luyện", `Phiên #${created.session_id} · ${scenario.title}`);
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : String(error));
+      const msg = error instanceof Error ? error.message : String(error);
+      setSubmitError(msg);
+      toast.error("Không thể khởi tạo phiên luyện", msg);
     } finally {
       setIsSubmitting(false);
     }
@@ -353,6 +378,14 @@ export function useWorkspace() {
     setTurns((prev) => [entry, ...prev]);
     setTurnIndexInput(String(turnIndex + 1));
     setStatusMessage(`Đã nhận phản hồi cho lượt ${turnIndex}. AI trả lời: ${response.ai_reply}`);
+    if (response.is_fallback) {
+      toast.warning(
+        `Lượt #${turnIndex} dùng hội thoại mẫu`,
+        response.user_message || "Dịch vụ AI tạm gián đoạn.",
+      );
+    } else {
+      toast.success(`Đã nhận phản hồi AI (lượt #${turnIndex})`);
+    }
   };
 
   const ensureSyncedSession = async (
@@ -414,7 +447,9 @@ export function useWorkspace() {
         onTurn: (index, response) => recordTurnResult("mic", index, params.scenarioId, response),
       });
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Không tạo được phiên.");
+      const msg = err instanceof Error ? err.message : "Không tạo được phiên.";
+      setSubmitError(msg);
+      toast.error("Không bật được mic luyện nói", msg);
     } finally {
       setIsSubmitting(false);
     }
@@ -497,7 +532,9 @@ export function useWorkspace() {
       recordTurnResult("text", synced.turnIndex, params.scenarioId, response);
       setTextInput("");
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : String(error));
+      const msg = error instanceof Error ? error.message : String(error);
+      setSubmitError(msg);
+      toast.error("Gửi câu thoại thất bại", msg);
     } finally {
       setIsSubmitting(false);
     }
@@ -522,7 +559,15 @@ export function useWorkspace() {
   };
 
   const handleCompleteSession = async () => {
-    if (isCompleting || isSubmitting || !window.confirm("Kết thúc buổi luyện và xem báo cáo?")) return;
+    if (isCompleting || isSubmitting) return;
+    const ok = await confirmDialog({
+      title: "Kết thúc buổi luyện?",
+      description: "Hệ thống sẽ tổng kết điểm, mục tiêu đã đạt và hiển thị báo cáo chi tiết cho phiên học này.",
+      confirmText: "Xem báo cáo",
+      cancelText: "Luyện tiếp",
+      tone: "success",
+    });
+    if (!ok) return;
     setLive(null);
     setSubmitError(null);
     const parsedSession = parseOptionalPositiveInt(sessionIdInput);
@@ -557,8 +602,11 @@ export function useWorkspace() {
       setDraft(null);
       setTextInput("");
       setActiveView("report", summary.session_id);
+      toast.success("Đã tổng kết phiên học!", `Báo cáo phiên #${parsedSession.value} đã sẵn sàng.`);
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : String(error));
+      const msg = error instanceof Error ? error.message : String(error);
+      setSubmitError(msg);
+      toast.error("Không thể kết thúc phiên", msg);
     } finally {
       setIsCompleting(false);
     }

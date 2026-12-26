@@ -8,6 +8,7 @@ import {
   fetchSessionHistory,
   updateUserProfile,
 } from "@/lib/api";
+import { toast } from "../workspace/ToastProvider";
 import { parseBetterPhrasing } from "@/lib/feedback";
 import type { CefrLevel, SessionSummary, TurnHistoryItem, UserProfile } from "@/types/chat";
 
@@ -164,8 +165,11 @@ export function HistoryAndProfileView({
       });
       onUserUpdated(updated);
       setProfileStatus("Đã cập nhật hồ sơ cá nhân thành công!");
+      toast.success("Cập nhật hồ sơ thành công!", `${updated.full_name} · Trình độ ${updated.level}`);
     } catch (err) {
-      setProfileError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setProfileError(msg);
+      toast.error("Cập nhật hồ sơ thất bại", msg);
     } finally {
       setSavingProfile(false);
     }
@@ -192,8 +196,11 @@ export function HistoryAndProfileView({
       setCurrentPassword("");
       setNewPassword("");
       setPwdStatus("Đổi mật khẩu thành công!");
+      toast.success("Đổi mật khẩu thành công!", "Hãy sử dụng mật khẩu mới cho lần đăng nhập sau.");
     } catch (err) {
-      setPwdError(err instanceof Error ? err.message : String(err));
+      const msg = err instanceof Error ? err.message : String(err);
+      setPwdError(msg);
+      toast.error("Đổi mật khẩu thất bại", msg);
     } finally {
       setSavingPwd(false);
     }

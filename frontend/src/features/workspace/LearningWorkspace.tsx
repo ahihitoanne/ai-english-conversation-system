@@ -11,6 +11,8 @@ import { SessionReportView } from "@/features/learning/SessionReportView";
 import { Navigation } from "./Navigation";
 import { HomePage } from "../home/HomePage";
 import { Dictionary } from "../library/Dictionary";
+import { ToastHost } from "./ToastProvider";
+import { ConfirmDialogHost } from "./ConfirmDialog";
 import "./theme.css";
 import "./routes.css";
 
@@ -164,6 +166,8 @@ export function LearningWorkspace() {
           setCurrentUser(user);
         }}
       />
+      <ToastHost />
+      <ConfirmDialogHost />
     </div>
   );
 }

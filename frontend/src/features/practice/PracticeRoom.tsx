@@ -10,6 +10,7 @@ import { LiveConversation } from "@/features/practice/LiveConversation";
 import { ResultPanel } from "@/features/practice/ResultPanel";
 import { PracticeProgress } from "../practice/PracticeProgress";
 import { ScenarioSelector } from "@/features/practice/ScenarioSelector";
+import { confirmDialog } from "../workspace/ConfirmDialog";
 
 function formatTimer(ms: number): string {
   const totalSeconds = Math.floor(ms / 1000);
@@ -453,10 +454,19 @@ export function PracticeRoom({ workspace }: { workspace: Workspace }) {
             selectedId={selectedScenarioId}
             isLoading={scenariosLoading}
             loadError={scenariosError}
-            onSelect={(id) => {
+            onSelect={async (id) => {
               closeModal(scenarioDialogRef);
               if (id === selectedScenarioId) return;
-              if (sessionIdInput && !window.confirm("Đổi bài và rời phiên chưa tổng kết?")) return;
+              if (sessionIdInput) {
+                const ok = await confirmDialog({
+                  title: "Đổi bài luyện khác?",
+                  description: "Phiên hiện tại chưa được tổng kết báo cáo. Bạn có chắc muốn đổi bài và rời phiên này?",
+                  confirmText: "Đổi bài",
+                  cancelText: "Ở lại",
+                  tone: "warning",
+                });
+                if (!ok) return;
+              }
               setDraft(null);
               recorder.clearRecording();
               setSelectedFile(null);
