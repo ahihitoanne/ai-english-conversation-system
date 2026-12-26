@@ -206,18 +206,20 @@ export function useWorkspace() {
   }, [activeScenario, turns]);
 
   const handleLogout = async () => {
+    if (!window.confirm(sessionIdInput ? "Bạn còn phiên chưa tổng kết. Đăng xuất và rời phiên này?" : "Đăng xuất khỏi VocabTalk?")) return;
     await logoutUser();
     speakerProfileRef.current = null;
     setLive(null);
     setDraft(null);
     setCurrentUser(null);
+    recorder.clearRecording();
+    setSelectedFile(null);
     setLatestSummary(null);
     setSessionIdInput("");
     setSessionStartedAt(null);
     setTurns([]);
-    if (activeView === "admin" || activeView === "report") {
-      setActiveView("library");
-    }
+    setTextInput("");
+    setActiveView("home");
   };
 
   const handleStartPracticeFromLibrary = async (scenario: Scenario, handsFree = false) => {
