@@ -27,12 +27,18 @@ async def lifespan(app: FastAPI):
         from app.lexicon import install
         with engine.begin() as conn:
             install(conn)
+            from app.vocab_taxonomy import install_vocab_columns
+            install_vocab_columns(conn)
+            from app.models.lexicon import install_lexicon_tables
+            install_lexicon_tables(conn)
         from app.core.database import SessionLocal
         db = SessionLocal()
         try:
             seed_default_scenarios(db)
             from app.catalog_upgrade import upgrade
             upgrade(db)
+            from app.vocab_taxonomy import sync_vocab_taxonomy
+            sync_vocab_taxonomy(db)
             db.commit()
         finally:
             db.close()
