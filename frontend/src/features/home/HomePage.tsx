@@ -1,7 +1,9 @@
 import { vi } from "@/lib/scenarioGuide";
-import { useState } from "react";
+import { getApiBaseUrl, requestJson } from "@/lib/api/client";
+import type { Workspace } from "../workspace/useWorkspace";
+import { useState, useEffect } from "react";
 import {
-  ArrowRight,
+  Library, ArrowRight,
   ChevronDown,
   Sprout, Bike, Compass, Rocket, Trophy,
   Coffee,
@@ -23,6 +25,7 @@ import { Gopher } from "@/sections/hero-and-navigation/App";
 import "@/sections/hero-and-navigation/style.css";
 
 interface Props {
+  workspace: Workspace;
   scenarios: Scenario[];
   loading: boolean;
   error: string | null;
@@ -80,6 +83,7 @@ const features = [
 ];
 
 export function HomePage({
+  workspace: w,
   scenarios,
   loading,
   error,
@@ -91,25 +95,42 @@ export function HomePage({
 }: Props) {
   const [id, setId] = useState<number>();
   const [selectedLevel, setSelectedLevel] = useState<string>("ALL");
+  const [practiced, setPracticed] = useState<number[] | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    if (w.currentUser) requestJson<number[]>(getApiBaseUrl()+"/chat/practiced",{signal:controller.signal})
+      .then(setPracticed).catch(() => setPracticed(null));
+    return () => controller.abort();
+  }, [w.currentUser?.id]);
+  const done = new Set(practiced);
   const [feature, setFeature] = useState(0);
   const filteredScenarios =
     selectedLevel === "ALL"
       ? scenarios
       : scenarios.filter((s) => s.difficulty_level === selectedLevel);
   const selected =
-    filteredScenarios.find((s) => s.id === id) ?? filteredScenarios[0];
+    filteredScenarios.find((s) => s.id === id)
+    ?? filteredScenarios.find(s => s.difficulty_level === (w.currentUser?.level || "A1") && !done.has(s.id))
+    ?? filteredScenarios.find(s => !done.has(s.id)) ?? filteredScenarios[0];
   const demo = features[feature];
 
   return (
     <main className="vt-home">
       <section className="vt-sky">
         <div className="vt-hero-head">
-          <h1>Luyện nói <strong>cùng AI</strong></h1>
-          <ol className="vt-steps">
-            <li>Chọn trình độ &amp; bài</li>
-            <li>Nghe mẫu</li>
-            <li>{live ? "Bật mic và nói" : "Luyện từng lượt"}</li>
-          </ol>
+          <h1>{w.currentUser ? "Hôm nay bạn luyện gì?" : "Luyện nói cùng AI"}</h1>
+          <div className="vt-today">
+            <button onClick={() => byLevel(selectedLevel === "ALL" ? "" : selectedLevel)}>
+              <Library size={20}/><span><strong>Chọn tình huống</strong>{scenarios.length} bài · {new Set(scenarios.map(s=>s.category)).size} chủ đề</span>
+            </button>
+            <button disabled={!selected && !w.sessionIdInput} onClick={() => w.sessionIdInput ? navigate("practice") : selected && w.setActiveView("lesson",selected.id)}>
+              <AudioLines size={20}/><span><strong>{w.sessionIdInput ? "Tiếp tục luyện" : "Chuẩn bị bài gợi ý"}</strong>{vi((w.sessionIdInput ? w.activeScenario : selected)?.title || "…")}</span>
+            </button>
+            <button onClick={() => navigate(w.latestSummary ? "report" : "history")}>
+              <History size={20}/><span><strong>{w.latestSummary ? "Báo cáo vừa xem" : "Xem tiến độ"}</strong>
+                {practiced ? "Đã luyện " + scenarios.filter(s=>done.has(s.id)).length + "/" + scenarios.length + " bài" : "Lịch sử và góp ý"}</span>
+            </button>
+          </div>
         </div>
         <div className="vt-levels vt-levels-top" aria-label="Chọn trình độ">
           <div className="vt-levels-grid">
@@ -208,7 +229,7 @@ export function HomePage({
                   </div>
                   <div className="vt-pane-left-inner">
                     <div className="vt-title">
-                      <AudioLines size={19} /> Phòng luyện nói
+                      <AudioLines size={19} /> Luyện nhanh
                     </div>
                     <aside aria-label="Chọn bài">
                       {filteredScenarios.map((s) => {
@@ -232,8 +253,8 @@ export function HomePage({
                 </div>
                 <div className="vt-pane-right">
                   <div className="vt-title">
-                    <button onClick={() => navigate("library")}>
-                      Thư viện <ArrowRight size={16} />
+                    <button onClick={() => w.setActiveView("lesson",selected.id)}>
+                      Xem chi tiết bài <ArrowRight size={16} />
                     </button>
                   </div>
                   <ConversationPreview

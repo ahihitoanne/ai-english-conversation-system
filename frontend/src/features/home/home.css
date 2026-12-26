@@ -595,7 +595,7 @@
   .vt-steps { margin-bottom: 22px; }
   .vt-dialogue > div { max-width: 100%; }
   .vt-sample { padding: 12px; }
-  .vt-levels button:last-child { grid-column: 1 / -1; }
+  .vt-levels-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 370px) {
   .vt-steps { gap: 7px; font-size: 13px; }

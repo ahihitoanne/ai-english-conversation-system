@@ -12,6 +12,8 @@ import { parseBetterPhrasing } from "@/lib/feedback";
 import type { CefrLevel, SessionSummary, TurnHistoryItem, UserProfile } from "@/types/chat";
 
 interface HistoryAndProfileViewProps {
+  subTab: "history" | "profile";
+  setSubTab: (page: "history" | "profile") => void;
   currentUser: UserProfile | null;
   onRequireLogin: () => void;
   onUserUpdated: (user: UserProfile) => void;
@@ -44,12 +46,13 @@ function formatDuration(seconds: number): string {
 }
 
 export function HistoryAndProfileView({
+  subTab, setSubTab,
   currentUser,
   onRequireLogin,
   onUserUpdated,
   onOpenReport,
 }: HistoryAndProfileViewProps) {
-  const [subTab, setSubTab] = useState<"history" | "profile">("history");
+
 
   // History state
   const [sessions, setSessions] = useState<SessionSummary[]>([]);
@@ -177,7 +180,7 @@ export function HistoryAndProfileView({
       return;
     }
     if (newPassword.length < 8) {
-      setPwdError("Mật khẩu mới phải có tối thiểu 8 ký tự (chuẩn PA02).");
+      setPwdError("Mật khẩu mới phải có tối thiểu 8 ký tự.");
       return;
     }
     setSavingPwd(true);
@@ -199,9 +202,9 @@ export function HistoryAndProfileView({
   if (!currentUser) {
     return (
       <section className="surface-card p-6 sm:p-8 text-center space-y-4">
-        <h2 className="text-xl font-bold">Lịch sử học tập &amp; Hồ sơ cá nhân</h2>
+        <h2 className="text-xl font-bold">{subTab === "history" ? "Lịch sử luyện nói" : "Hồ sơ cá nhân"}</h2>
         <p className="text-sm max-w-xl mx-auto" style={{ color: "var(--text-muted)" }}>
-          Theo đặc tả PA02 (U004, U011), chức năng lưu trữ và xem lại lịch sử luyện tập cá nhân yêu cầu bạn đăng nhập vào tài khoản học viên.
+          Đăng nhập để xem lại hội thoại, theo dõi các buổi luyện và cập nhật hồ sơ.
         </p>
         <button
           type="button"
@@ -241,10 +244,10 @@ export function HistoryAndProfileView({
       <section className="surface-card p-4 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold">Lịch sử học tập &amp; Hồ sơ cá nhân</h2>
+            <h2 className="text-xl font-bold">{subTab === "history" ? "Lịch sử luyện nói" : "Hồ sơ cá nhân"}</h2>
             <p className="text-xs sm:text-sm" style={{ color: "var(--text-muted)" }}>
               Tài khoản: <strong>{currentUser.email}</strong> · Trình độ{" "}
-              <strong>{currentUser.level}</strong> · Chuỗi Streak:{" "}
+              <strong>{currentUser.level}</strong> · Đã luyện{" "}
               <strong>🔥 {currentUser.streak_count} phiên</strong>
             </p>
           </div>
@@ -413,7 +416,7 @@ export function HistoryAndProfileView({
                               </button>
                               <button
                                 type="button"
-                                onClick={() => onOpenReport(s)}
+                                disabled={s.status !== "completed"} title={s.status === "completed" ? "Xem báo cáo" : "Phiên chưa kết thúc"} onClick={() => onOpenReport(s)}
                                 className="rounded-md px-2.5 py-1.5 text-xs font-semibold"
                                 style={{ backgroundColor: "var(--accent)", color: "var(--accent-contrast)" }}
                               >
@@ -467,7 +470,7 @@ export function HistoryAndProfileView({
               className="surface-muted p-4 sm:p-5 space-y-4"
             >
               <h3 id="profile-form-heading" className="text-base font-bold">
-                Thông tin Hồ sơ cá nhân (U004)
+                Thông tin cá nhân
               </h3>
 
               <div className="space-y-1">

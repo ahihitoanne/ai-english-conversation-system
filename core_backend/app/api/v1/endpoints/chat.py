@@ -277,6 +277,14 @@ def complete_session(
     return _build_session_summary(db, session_row)
 
 
+@router.get("/practiced", response_model=List[int])
+def practiced(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    return [row[0] for row in db.query(SessionHistory.scenario_id).filter(
+        SessionHistory.user_id == current_user.id, SessionHistory.status == "completed",
+        SessionHistory.turn_count > 0, SessionHistory.scenario_id.isnot(None)
+    ).distinct()]
+
+
 @router.get("/sessions/my-sessions", response_model=List[SessionSummaryResponse])
 def get_user_sessions(
     current_user: User = Depends(get_current_user),

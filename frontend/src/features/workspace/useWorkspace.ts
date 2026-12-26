@@ -1,6 +1,6 @@
 "use client";
 
-import { matchesScenario } from "@/lib/scenarioGuide";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   completeSession,
@@ -41,7 +41,7 @@ function parseOptionalPositiveInt(raw: string): { valid: boolean; value: number 
 }
 
 export function useWorkspace() {
-  const [activeView, setActiveView] = useState<ActiveView>("home");
+  const [activeView, showView] = useState<ActiveView>("home");
 
   // Auth state (US01)
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
@@ -53,6 +53,7 @@ export function useWorkspace() {
   const [healthError, setHealthError] = useState<string | null>(null);
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [topics, setTopics] = useState<TopicItem[]>([]);
+  const [libraryPage, setLibraryPage] = useState(1);
   const [libraryFilters, setLibraryFilters] = useState({
     category: "",
     difficulty: "",
@@ -112,6 +113,42 @@ export function useWorkspace() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const recorder = useAudioRecorder();
+  const [lessonId, setLessonId] = useState<number | null>(null);
+  const setActiveView = (view: ActiveView, id?: number) => {
+    if (view === "lesson") setLessonId(id ?? null);
+    const key = view === "report" ? (currentUser ? id ?? latestSummary?.session_id : undefined) : id;
+    const url = "#/" + view + (key ? "/" + key : "");
+    if (window.location.hash !== url) window.history.pushState(null, "", url);
+    showView(view);
+    window.scrollTo(0, 0);
+  };
+  useEffect(() => {
+    let requested = 0;
+    function restoreView() {
+      const request = ++requested;
+      const [, page, id] = window.location.hash.split("/");
+      const allowed = ["home","library","dictionary","practice","history","profile","admin","lesson","report"];
+      const target = allowed.includes(page) ? page as ActiveView : "home";
+      if (target === "lesson") setLessonId(Number(id));
+      if (target === "report" && getStoredToken() && Number.isSafeInteger(Number(id)) && Number(id)>0) {
+        setLatestSummary(null);
+        fetchSessionSummary(Number(id)).then(summary => {
+          if (request === requested && window.location.hash === "#/report/"+id && summary.user_id && summary.status === "completed")
+            setLatestSummary(summary);
+        }).catch(() => {});
+      }
+      showView(target);
+      window.scrollTo(0, 0);
+    }
+    restoreView();
+    window.addEventListener("popstate", restoreView);
+    return () => { requested++; window.removeEventListener("popstate", restoreView); };
+  }, []);
+  useEffect(() => {
+    if (activeView === "practice") return;
+    setLive(null);
+    if (recorder.status === "recording") recorder.stopRecording();
+  }, [activeView, live, recorder.status, recorder.stopRecording]);
 
   const restoreAuthSession = useCallback(async () => {
     const token = getStoredToken();
@@ -128,9 +165,8 @@ export function useWorkspace() {
   // Ignore responses from earlier searches when filters change quickly.
   const catalogRequest = useRef(0);
   const loadBackendData = useCallback(
-    async (overrideFilters?: { category: string; difficulty: string; search: string }) => {
+    async () => {
       const request = ++catalogRequest.current;
-      const activeFilters = overrideFilters ?? libraryFilters;
       setScenariosLoading(true);
       setScenariosError(null);
       setHealthError(null);
@@ -138,16 +174,11 @@ export function useWorkspace() {
       try {
         const [healthRes, catalog, topicList] = await Promise.all([
           fetchHealth(),
-          fetchScenarios({
-            category: activeFilters.category || undefined,
-            difficulty: activeFilters.difficulty || undefined,
-          }),
+          fetchScenarios(),
           fetchTopics().catch(() => []),
         ]);
         if (request !== catalogRequest.current) return;
-        const scenarioList = activeFilters.search
-          ? catalog.filter((item) => matchesScenario(item, activeFilters.search))
-          : catalog;
+        const scenarioList = catalog;
         setHealth(healthRes);
         setScenarios(scenarioList);
         setTopics(topicList);
@@ -168,7 +199,7 @@ export function useWorkspace() {
         if (request === catalogRequest.current) setScenariosLoading(false);
       }
     },
-    [libraryFilters],
+    [],
   );
 
   useEffect(() => {
@@ -521,7 +552,11 @@ export function useWorkspace() {
         const refreshedUser = await fetchCurrentUser().catch(() => currentUser);
         setCurrentUser(refreshedUser);
       }
-      setActiveView("report");
+      setTurns([]);
+      setTurnIndexInput("1");
+      setDraft(null);
+      setTextInput("");
+      setActiveView("report", summary.session_id);
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : String(error));
     } finally {
@@ -532,6 +567,8 @@ export function useWorkspace() {
   const isAdmin = Boolean(currentUser && (currentUser.is_admin || currentUser.role === "admin"));
 
   const navigate = (view: ActiveView) => {
+    if (view === "practice" && activeView === "lesson" && lessonId && !sessionIdInput) setSelectedScenarioId(lessonId);
+    if (view === "home") setLibraryPage(1);
     if (view === "home") setLibraryFilters({ category: "", difficulty: "", search: "" });
     setActiveView(view);
     window.scrollTo(0, 0);
@@ -539,6 +576,7 @@ export function useWorkspace() {
 
   return {
     activeView,
+    lessonId,
     setActiveView,
     currentUser,
     setCurrentUser,
@@ -551,6 +589,7 @@ export function useWorkspace() {
     scenarios,
     topics,
     libraryFilters,
+    libraryPage, setLibraryPage,
     setLibraryFilters,
     selectedScenarioId,
     setSelectedScenarioId,
