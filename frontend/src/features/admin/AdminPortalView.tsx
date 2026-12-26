@@ -1,4 +1,5 @@
 "use client";
+import { SupportEditor } from "../library/LessonSupport";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -80,6 +81,13 @@ export function AdminPortalView({
     onConfirm: () => Promise<void>;
   } | null>(null);
 
+  const [order, setOrder] = useState("level");
+  const [page, setPage] = useState(1);
+  const pages = Math.max(1, Math.ceil(adminScenarios.length / 10));
+  const current = Math.min(page, pages);
+  const sorted = [...adminScenarios].sort((a,b) => order === "title" ? a.title.localeCompare(b.title)
+    : order === "latest" ? b.id-a.id : (a.difficulty_level ?? "").localeCompare(b.difficulty_level ?? "") || a.id-b.id);
+  useEffect(() => { setPage(1); },[searchQuery,statusFilter,order]);
   const loadAdminData = useCallback(async () => {
     if (!isAdmin) return;
     setIsLoading(true);
@@ -219,7 +227,7 @@ export function AdminPortalView({
     openConfirm({
       title: `Ẩn kịch bản "${sc.title}"?`,
       description:
-        "Theo quy tắc xóa mềm PA02 (U012), kịch bản sẽ chuyển sang trạng thái 'Đã ẩn' (không hiển thị ở thư viện học viên), nhưng lịch sử các phiên đã học vẫn được bảo toàn nguyên vẹn.",
+        "Kịch bản sẽ chuyển sang trạng thái 'Đã ẩn' (không hiển thị ở thư viện học viên), nhưng lịch sử các phiên đã học vẫn được bảo toàn nguyên vẹn.",
       confirmLabel: "Xác nhận Ẩn kịch bản",
       onConfirm: async () => {
         setBannerError(null);
@@ -289,7 +297,7 @@ export function AdminPortalView({
       title: `Xóa chủ đề "${topic.name}"?`,
       description:
         topic.scenario_count > 0
-          ? `Chủ đề này hiện có ${topic.scenario_count} kịch bản liên kết (kể cả đã ẩn). Hệ thống sẽ kiểm tra ràng buộc U013 khi thực hiện.`
+          ? `Chủ đề này hiện có ${topic.scenario_count} kịch bản liên kết (kể cả đã ẩn). Hãy chuyển các bài sang chủ đề khác trước khi xóa.`
           : "Chủ đề này chưa chứa kịch bản nào và sẽ được xóa khỏi hệ thống.",
       confirmLabel: "Thực hiện xóa chủ đề",
       onConfirm: async () => {
@@ -360,7 +368,7 @@ export function AdminPortalView({
     openConfirm({
       title: `Xóa hẳn từ vựng "${vocab.word}"?`,
       description:
-        "Theo quy tắc U014 (PA02), từ vựng mẫu không bị lịch sử phiên học tham chiếu khóa ngoại nên sẽ được xóa hẳn sau khi xác nhận.",
+        "Từ này sẽ được xóa khỏi bài học sau khi xác nhận.",
       confirmLabel: "Xóa từ vựng",
       onConfirm: async () => {
         setBannerError(null);
@@ -388,7 +396,7 @@ export function AdminPortalView({
         </span>
         <h2 className="text-xl font-bold">Cổng Quản trị Nội dung VocabTalk (Admin Portal)</h2>
         <p className="text-sm max-w-xl mx-auto" style={{ color: "var(--text-muted)" }}>
-          Chỉ tài khoản có vai trò <strong>Quản trị viên (Admin)</strong> mới được phép thêm, sửa, ẩn/khôi phục kịch bản, chủ đề và ngân hàng từ vựng (US06 / PB26–PB27).
+          Chỉ tài khoản có vai trò <strong>Quản trị viên (Admin)</strong> mới được phép thêm, sửa, ẩn/khôi phục kịch bản, chủ đề và ngân hàng từ vựng.
         </p>
         <button
           type="button"
@@ -407,9 +415,9 @@ export function AdminPortalView({
       <section className="surface-card p-4 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold">Cổng Quản trị Nội dung (Admin Portal — MH07 &amp; MH08)</h2>
+            <h2 className="text-xl font-bold">Quản trị nội dung</h2>
             <p className="text-xs sm:text-sm" style={{ color: "var(--text-muted)" }}>
-              Quản lý kịch bản (xóa mềm bảo toàn lịch sử), chủ đề (ràng buộc U013) và bộ từ vựng theo tình huống.
+              Quản lý kịch bản (xóa mềm bảo toàn lịch sử), chủ đề và bộ từ vựng theo tình huống.
             </p>
           </div>
 
@@ -447,7 +455,7 @@ export function AdminPortalView({
               onClick={() => setAdminTab("vocab")}
               className="tab-btn tap-target px-4 py-2 text-sm font-semibold"
             >
-              Ngân hàng Từ vựng
+              Từ vựng & hội thoại mẫu
             </button>
           </div>
         </div>
@@ -533,6 +541,14 @@ export function AdminPortalView({
               </button>
             </div>
 
+            <div className="vt-pager">
+              <select aria-label="Sắp xếp kịch bản" value={order} onChange={e => setOrder(e.target.value)}>
+                <option value="level">Theo trình độ</option><option value="title">Theo tiêu đề</option><option value="latest">Mới nhất</option>
+              </select>
+              <button className="vt-btn" disabled={current===1} onClick={() => setPage(current-1)}>Trước</button>
+              <span>{current}/{pages}</span>
+              <button className="vt-btn" disabled={current===pages} onClick={() => setPage(current+1)}>Sau</button>
+            </div>
             <div
               className="table-wrapper"
               tabIndex={0}
@@ -563,7 +579,7 @@ export function AdminPortalView({
                   </tr>
                 </thead>
                 <tbody>
-                  {adminScenarios.map((sc) => (
+                  {sorted.slice((current-1)*10,current*10).map((sc) => (
                     <tr key={sc.id}>
                       <th
                         scope="row"
@@ -657,7 +673,7 @@ export function AdminPortalView({
               className="lg:col-span-4 surface-muted p-4 space-y-3"
             >
               <h3 id="topic-form-heading" className="text-base font-bold">
-                {editingTopic ? `Sửa chủ đề #${editingTopic.id}` : "Thêm Chủ đề mới (U013)"}
+                {editingTopic ? `Sửa chủ đề #${editingTopic.id}` : "Thêm Chủ đề mới"}
               </h3>
 
               <div className="space-y-1">
@@ -803,7 +819,7 @@ export function AdminPortalView({
           <div className="space-y-4">
             <div className="max-w-md space-y-1">
               <label htmlFor="admin-vocab-scenario" className="block text-sm font-medium">
-                Chọn kịch bản để quản lý từ vựng
+                Chọn bài để quản lý từ vựng và mẫu câu
               </label>
               <select
                 id="admin-vocab-scenario"
@@ -826,6 +842,7 @@ export function AdminPortalView({
               </select>
             </div>
 
+            {adminTab === "vocab" && selectedVocabScenario && <SupportEditor key={selectedVocabScenario.id} scenario={selectedVocabScenario}/>}
             {selectedVocabScenario && (
               <div className="grid gap-6 lg:grid-cols-12 items-start">
                 <form
@@ -834,7 +851,7 @@ export function AdminPortalView({
                   className="lg:col-span-4 surface-muted p-4 space-y-3"
                 >
                   <h3 id="vocab-form-heading" className="text-base font-bold">
-                    {editingVocab ? `Sửa từ "${editingVocab.word}"` : "Thêm Từ vựng mới (PB27)"}
+                    {editingVocab ? `Sửa từ "${editingVocab.word}"` : "Thêm Từ vựng mới"}
                   </h3>
 
                   <div className="space-y-1">

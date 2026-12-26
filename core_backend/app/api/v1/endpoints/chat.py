@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, UploadFile, File, Form, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
-from app.models.scenario import Scenario
+from app.models.scenario import Scenario, LessonSupport
 from app.models.session import SessionHistory, TurnHistory
 from app.models.user import User
 from app.schemas.chat import (
@@ -399,6 +399,12 @@ async def _complete_turn(
             scenario_title=scenario.title,
             turn_index=turn_index,
         )
+    if force_fallback or ai_data.get("is_fallback"):
+        support = db.get(LessonSupport, scenario.id)
+        if support and support.dialogue:
+            line = support.dialogue[(turn_index - 1) % len(support.dialogue)]
+            ai_data.update(ai_reply=line["reply"], suggested_hints=[line["hint"]],
+                           better_phrasing=None, goals_achieved=[], is_fallback=True, is_mock=True)
     llm_ms = round((time.perf_counter() - llm_start) * 1000, 2)
 
     total_ms = round((time.perf_counter() - total_start) * 1000, 2)
