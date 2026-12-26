@@ -3,6 +3,19 @@ from typing import List, Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 
+class DialogueLine(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    reply: str = Field(min_length=1, max_length=500)
+    hint: str = Field(min_length=1, max_length=500)
+
+
+class LessonSupportSchema(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    dialogue: List[DialogueLine] = Field(default_factory=list, max_length=30)
+    phrases: List[DialogueLine] = Field(default_factory=list, max_length=30)
+    challenge: str = Field(default="", max_length=500)
+
+
 class VocabularySchema(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

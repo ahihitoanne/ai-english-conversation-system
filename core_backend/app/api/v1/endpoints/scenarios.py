@@ -4,7 +4,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func, or_
 from app.core.database import get_db
 from app.core.security import get_password_hash
-from app.models.scenario import Scenario, Topic, Vocabulary
+from app.models.scenario import Scenario, Topic, Vocabulary, LessonSupport
+from app.schemas.scenario import LessonSupportSchema
 from app.models.user import User
 from app.schemas.scenario import (
     ScenarioSchema,
@@ -119,6 +120,29 @@ def get_scenario_by_id(scenario_id: int, db: Session = Depends(get_db)):
     if not scenario:
         raise HTTPException(status_code=404, detail="Scenario not found")
     return scenario
+
+
+@router.get("/{scenario_id}/support", response_model=LessonSupportSchema)
+def lesson_support(scenario_id: int, db: Session = Depends(get_db)):
+    get_scenario_by_id(scenario_id, db)
+    return db.get(LessonSupport, scenario_id) or LessonSupportSchema()
+
+
+@router.get("/{scenario_id}/support/admin", response_model=LessonSupportSchema)
+def support_for_admin(scenario_id: int, db: Session = Depends(get_db), admin=Depends(get_current_active_admin)):
+    if not db.get(Scenario, scenario_id):
+        raise HTTPException(404, "Scenario not found")
+    return db.get(LessonSupport, scenario_id) or LessonSupportSchema()
+
+
+@router.put("/{scenario_id}/support", response_model=LessonSupportSchema)
+def update_support(scenario_id: int, payload: LessonSupportSchema, db: Session = Depends(get_db),
+                   admin=Depends(get_current_active_admin)):
+    if not db.get(Scenario, scenario_id):
+        raise HTTPException(404, "Scenario not found")
+    db.merge(LessonSupport(scenario_id=scenario_id, **payload.model_dump()))
+    db.commit()
+    return payload
 
 
 @router.get("/{scenario_id}/vocabularies", response_model=List[VocabularySchema])

@@ -33,6 +33,14 @@ class Scenario(Base):
     sessions = relationship("SessionHistory", back_populates="scenario")
 
 
+class LessonSupport(Base):
+    __tablename__ = "lesson_support"
+    scenario_id = Column(Integer, ForeignKey("scenarios.id", ondelete="CASCADE"), primary_key=True)
+    dialogue = Column(JSON, nullable=False, default=list)
+    phrases = Column(JSON, nullable=False, default=list)
+    challenge = Column(Text, nullable=False, default="")
+
+
 class Vocabulary(Base):
     __tablename__ = "vocabulary"
 
