@@ -1,0 +1,630 @@
+{
+  "topics": [
+    {
+      "name": "Daily Life",
+      "description": "Everyday communication at cafes, restaurants, markets, and with friends."
+    },
+    {
+      "name": "Travel",
+      "description": "Airports, hotels, trains, directions, and international travel situations."
+    },
+    {
+      "name": "Shopping",
+      "description": "Buying groceries, clothes, fresh produce, and handling returns or warranties."
+    },
+    {
+      "name": "Academic",
+      "description": "University classrooms, library help, group projects, thesis advising, and debates."
+    },
+    {
+      "name": "Healthcare",
+      "description": "Pharmacies, doctor visits, medical test results, and healthcare compliance."
+    },
+    {
+      "name": "Professional",
+      "description": "Interviews, standups, salary negotiation, vendor contracts, pitches, and outages."
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Ordering Fast Food",
+      "category": "Daily Life",
+      "difficulty_level": "A1",
+      "user_role": "Customer",
+      "ai_role": "Cashier",
+      "context_description": "You are ordering a quick burger combo at a fast food counter, choosing a drink, and paying for your meal.",
+      "initial_ai_message": "Hi there! Welcome to QuickBite. Would you like to order a combo or just a burger?",
+      "goals": [
+        "Order a burger or meal combo",
+        "Choose a side dish and drink",
+        "Say whether you will eat here or take away",
+        "Ask for the total price and pay"
+      ],
+      "system_prompt": "Use very simple A1 sentences and offer clear choices.",
+      "vocabulary_items": [
+        { "word": "combo", "ipa": "/ˈkɒmboʊ/", "meaning_vi": "phần ăn kết hợp", "example_sentence": "I would like a chicken burger combo, please." },
+        { "word": "fries", "ipa": "/fraɪz/", "meaning_vi": "khoai tây chiên", "example_sentence": "Can I get medium fries with that?" },
+        { "word": "soft drink", "ipa": "/sɒft drɪŋk/", "meaning_vi": "nước ngọt", "example_sentence": "What kind of soft drink do you have?" },
+        { "word": "for here", "ipa": "/fɔːr hɪər/", "meaning_vi": "ăn tại quán", "example_sentence": "Is this order for here or to go?" },
+        { "word": "ketchup", "ipa": "/ˈketʃʌp/", "meaning_vi": "tương cà", "example_sentence": "Could I have two packets of ketchup?" },
+        { "word": "total", "ipa": "/ˈtoʊtl/", "meaning_vi": "tổng tiền", "example_sentence": "What is the total price, please?" }
+      ]
+    },
+    {
+      "title": "Asking for Street Directions",
+      "category": "Travel",
+      "difficulty_level": "A1",
+      "user_role": "Tourist",
+      "ai_role": "Local Resident",
+      "context_description": "You are lost in a new city and asking a friendly local how to walk to the nearest train station.",
+      "initial_ai_message": "Hello! You look a bit lost. Can I help you find a place?",
+      "goals": [
+        "Ask politely how to get to the train station",
+        "Confirm which way to turn",
+        "Ask how long it takes on foot",
+        "Thank the local resident"
+      ],
+      "system_prompt": "Speak slowly using basic A1 direction words like left, right, and straight.",
+      "vocabulary_items": [
+        { "word": "turn left", "ipa": "/tɜːrn left/", "meaning_vi": "rẽ trái", "example_sentence": "Go straight and turn left at the bank." },
+        { "word": "go straight", "ipa": "/ɡoʊ streɪt/", "meaning_vi": "đi thẳng", "example_sentence": "Just go straight for two blocks." },
+        { "word": "traffic light", "ipa": "/ˈtræfɪk laɪt/", "meaning_vi": "đèn giao thông", "example_sentence": "Cross the street at the next traffic light." },
+        { "word": "corner", "ipa": "/ˈkɔːrnər/", "meaning_vi": "góc đường", "example_sentence": "The station is just around the corner." },
+        { "word": "on foot", "ipa": "/ɒn fʊt/", "meaning_vi": "đi bộ", "example_sentence": "It takes ten minutes on foot." },
+        { "word": "nearest", "ipa": "/ˈnɪərɪst/", "meaning_vi": "gần nhất", "example_sentence": "Where is the nearest bus stop?" }
+      ]
+    },
+    {
+      "title": "Introducing Yourself to a New Classmate",
+      "category": "Academic",
+      "difficulty_level": "A1",
+      "user_role": "New Student",
+      "ai_role": "Classmate",
+      "context_description": "It is your first day in an English class and you are chatting with the student sitting next to you.",
+      "initial_ai_message": "Hi! I am Linh. Is this your first day in this class?",
+      "goals": [
+        "Say your name and where you are from",
+        "Mention your major or job",
+        "Ask your classmate a friendly question",
+        "Share one hobby you enjoy"
+      ],
+      "system_prompt": "Keep questions short, warm, and easy for A1 beginners.",
+      "vocabulary_items": [
+        { "word": "classmate", "ipa": "/ˈklæsmeɪt/", "meaning_vi": "bạn cùng lớp", "example_sentence": "Nice to meet you, my new classmate." },
+        { "word": "hometown", "ipa": "/ˈhoʊmtaʊn/", "meaning_vi": "quê quán", "example_sentence": "My hometown is Da Nang." },
+        { "word": "major", "ipa": "/ˈmeɪdʒər/", "meaning_vi": "chuyên ngành", "example_sentence": "My major is Computer Science." },
+        { "word": "hobby", "ipa": "/ˈhɒbi/", "meaning_vi": "sở thích", "example_sentence": "My favorite hobby is listening to music." },
+        { "word": "first day", "ipa": "/fɜːrst deɪ/", "meaning_vi": "ngày đầu tiên", "example_sentence": "Today is my first day at university." },
+        { "word": "nice to meet you", "ipa": "/naɪs tuː miːt juː/", "meaning_vi": "rất vui được gặp bạn", "example_sentence": "It is really nice to meet you!" }
+      ]
+    },
+    {
+      "title": "Buying Fresh Fruit at a Market",
+      "category": "Shopping",
+      "difficulty_level": "A1",
+      "user_role": "Shopper",
+      "ai_role": "Market Vendor",
+      "context_description": "You are buying apples, bananas, and mangoes at a neighborhood fruit stall.",
+      "initial_ai_message": "Good morning! I have fresh apples, bananas, and sweet mangoes today. What would you like?",
+      "goals": [
+        "Ask for a type of fruit and its quantity",
+        "Ask how much one kilogram costs",
+        "Check if the fruit is fresh and sweet",
+        "Pay and say goodbye"
+      ],
+      "system_prompt": "Use simple A1 shopping vocabulary with clear prices and weights.",
+      "vocabulary_items": [
+        { "word": "fresh", "ipa": "/freʃ/", "meaning_vi": "tươi ngon", "example_sentence": "Are these mangoes fresh today?" },
+        { "word": "kilo", "ipa": "/ˈkiːloʊ/", "meaning_vi": "cân (kilôgam)", "example_sentence": "I would like one kilo of red apples." },
+        { "word": "sweet", "ipa": "/swiːt/", "meaning_vi": "ngọt", "example_sentence": "Yes, these bananas are very sweet." },
+        { "word": "ripe", "ipa": "/raɪp/", "meaning_vi": "chín", "example_sentence": "Please choose two ripe mangoes for me." },
+        { "word": "bag", "ipa": "/bæɡ/", "meaning_vi": "túi đựng", "example_sentence": "Can you put them in one bag?" },
+        { "word": "change", "ipa": "/tʃeɪndʒ/", "meaning_vi": "tiền thối lại", "example_sentence": "Here is your change, thank you!" }
+      ]
+    },
+    {
+      "title": "Booking a Simple Restaurant Table",
+      "category": "Daily Life",
+      "difficulty_level": "A1",
+      "user_role": "Guest",
+      "ai_role": "Host",
+      "context_description": "You walk into a cozy family restaurant and ask for a table for dinner with your friends.",
+      "initial_ai_message": "Good evening! Welcome to Sunny Kitchen. A table for how many people?",
+      "goals": [
+        "Say how many people are in your group",
+        "Ask for a table inside or near the window",
+        "Ask to see the menu",
+        "Order a glass of water while waiting"
+      ],
+      "system_prompt": "Respond kindly with simple A1 restaurant phrases.",
+      "vocabulary_items": [
+        { "word": "table for two", "ipa": "/ˈteɪbl fɔːr tuː/", "meaning_vi": "bàn cho hai người", "example_sentence": "A table for two, please." },
+        { "word": "window seat", "ipa": "/ˈwɪndoʊ siːt/", "meaning_vi": "chỗ ngồi gần cửa sổ", "example_sentence": "Do you have a window seat?" },
+        { "word": "menu", "ipa": "/ˈmenjuː/", "meaning_vi": "thực đơn", "example_sentence": "Could we see the menu, please?" },
+        { "word": "water", "ipa": "/ˈwɔːtər/", "meaning_vi": "nước lọc", "example_sentence": "I would like a glass of cold water." },
+        { "word": "wait", "ipa": "/weɪt/", "meaning_vi": "chờ đợi", "example_sentence": "We can wait five minutes for a table." },
+        { "word": "tonight", "ipa": "/təˈnaɪt/", "meaning_vi": "tối nay", "example_sentence": "Are you open late tonight?" }
+      ]
+    },
+    {
+      "title": "Checking In at a Hotel",
+      "category": "Travel",
+      "difficulty_level": "A2",
+      "user_role": "Guest",
+      "ai_role": "Hotel Receptionist",
+      "context_description": "You arrive at your hotel after a long journey and check in for a two-night stay.",
+      "initial_ai_message": "Good afternoon! Welcome to Harbor View Hotel. Do you have a reservation with us?",
+      "goals": [
+        "Give your reservation name and duration of stay",
+        "Confirm room type and breakfast inclusion",
+        "Ask for the Wi-Fi password",
+        "Ask what time check-out is"
+      ],
+      "system_prompt": "Use polite A2 hotel receptionist English and confirm booking details clearly.",
+      "vocabulary_items": [
+        { "word": "reservation", "ipa": "/ˌrezərˈveɪʃn/", "meaning_vi": "đặt phòng trước", "example_sentence": "I have a reservation under the name Minh." },
+        { "word": "key card", "ipa": "/kiː kɑːrd/", "meaning_vi": "thẻ phòng", "example_sentence": "Here is your key card for room 405." },
+        { "word": "breakfast", "ipa": "/ˈbrekfəst/", "meaning_vi": "bữa sáng", "example_sentence": "Is breakfast included in the room price?" },
+        { "word": "check-out", "ipa": "/ˈtʃek aʊt/", "meaning_vi": "trả phòng", "example_sentence": "What time is check-out tomorrow?" },
+        { "word": "elevator", "ipa": "/ˈelɪveɪtər/", "meaning_vi": "thang máy", "example_sentence": "The elevator is right next to the lobby." },
+        { "word": "deposit", "ipa": "/dɪˈpɒzɪt/", "meaning_vi": "tiền đặt cọc", "example_sentence": "Do I need to leave a small deposit?" }
+      ]
+    },
+    {
+      "title": "Buying Groceries at a Supermarket",
+      "category": "Shopping",
+      "difficulty_level": "A2",
+      "user_role": "Customer",
+      "ai_role": "Store Clerk",
+      "context_description": "You are shopping for ingredients to cook dinner and need help finding items and paying at checkout.",
+      "initial_ai_message": "Hi! Are you finding everything okay in our store today?",
+      "goals": [
+        "Ask which aisle has pasta or cooking oil",
+        "Check the expiry date or ask about organic options",
+        "Ask if there is any promotion today",
+        "Choose a reusable bag and pay at checkout"
+      ],
+      "system_prompt": "Use natural A2 everyday English suitable for a supermarket clerk.",
+      "vocabulary_items": [
+        { "word": "aisle", "ipa": "/aɪl/", "meaning_vi": "lối đi giữa kệ hàng", "example_sentence": "You can find pasta in aisle four." },
+        { "word": "expiry date", "ipa": "/ɪkˈspaɪəri deɪt/", "meaning_vi": "hạn sử dụng", "example_sentence": "Always check the expiry date on milk." },
+        { "word": "organic", "ipa": "/ɔːrˈɡænɪk/", "meaning_vi": "hữu cơ", "example_sentence": "Do you sell organic vegetables here?" },
+        { "word": "basket", "ipa": "/ˈbæskɪt/", "meaning_vi": "giỏ mua hàng", "example_sentence": "I only need a small shopping basket." },
+        { "word": "reusable bag", "ipa": "/riːˈjuːzəbl bæɡ/", "meaning_vi": "túi tái sử dụng", "example_sentence": "I brought my own reusable bag today." },
+        { "word": "checkout", "ipa": "/ˈtʃekaʊt/", "meaning_vi": "quầy thanh toán", "example_sentence": "Which checkout accepts mobile payments?" }
+      ]
+    },
+    {
+      "title": "Visiting a Pharmacy for Cold Medicine",
+      "category": "Healthcare",
+      "difficulty_level": "A2",
+      "user_role": "Customer",
+      "ai_role": "Pharmacist",
+      "context_description": "You have a mild cold and sore throat and ask the pharmacist for safe medicine and instructions.",
+      "initial_ai_message": "Hello! How can I help you today? Do you have any cold or flu symptoms?",
+      "goals": [
+        "Describe simple symptoms such as cough or sore throat",
+        "Mention if you have any drug allergies",
+        "Ask how often to take the medicine",
+        "Ask whether it makes you sleepy"
+      ],
+      "system_prompt": "Give clear, simple A2 pharmacy advice and always ask about allergies before recommending OTC items.",
+      "vocabulary_items": [
+        { "word": "sore throat", "ipa": "/sɔːr θroʊt/", "meaning_vi": "đau họng", "example_sentence": "I have had a sore throat since yesterday." },
+        { "word": "allergy", "ipa": "/ˈælərdʒi/", "meaning_vi": "dị ứng", "example_sentence": "I do not have any medicine allergies." },
+        { "word": "dosage", "ipa": "/ˈdoʊsɪdʒ/", "meaning_vi": "liều lượng", "example_sentence": "What is the correct dosage for adults?" },
+        { "word": "tablet", "ipa": "/ˈtæblət/", "meaning_vi": "viên thuốc nén", "example_sentence": "Take one tablet after each meal." },
+        { "word": "drowsy", "ipa": "/ˈdraʊzi/", "meaning_vi": "buồn ngủ", "example_sentence": "Will this syrup make me feel drowsy?" },
+        { "word": "after meals", "ipa": "/ˈæftər miːlz/", "meaning_vi": "sau bữa ăn", "example_sentence": "Please take this medicine after meals." }
+      ]
+    },
+    {
+      "title": "Making a Weekend Plan with a Friend",
+      "category": "Daily Life",
+      "difficulty_level": "A2",
+      "user_role": "Friend",
+      "ai_role": "Close Friend",
+      "context_description": "You and your friend are deciding when and where to meet this Saturday for food and a movie.",
+      "initial_ai_message": "Hey! Are you free this Saturday? I was thinking we could hang out and catch a movie!",
+      "goals": [
+        "Agree on a time that works for both of you",
+        "Suggest an activity or restaurant",
+        "Confirm the exact meeting spot",
+        "Offer to buy the tickets or snacks"
+      ],
+      "system_prompt": "Be cheerful and casual using friendly A2 conversational English.",
+      "vocabulary_items": [
+        { "word": "free", "ipa": "/friː/", "meaning_vi": "rảnh rỗi", "example_sentence": "I am free on Saturday afternoon." },
+        { "word": "hang out", "ipa": "/hæŋ aʊt/", "meaning_vi": "đi chơi cùng nhau", "example_sentence": "Let us hang out at the park this weekend." },
+        { "word": "movie theater", "ipa": "/ˈmuːvi ˈθiːətər/", "meaning_vi": "rạp chiếu phim", "example_sentence": "Shall we meet in front of the movie theater?" },
+        { "word": "pick up", "ipa": "/pɪk ʌp/", "meaning_vi": "đón ai đó", "example_sentence": "I can pick you up at six o'clock." },
+        { "word": "book tickets", "ipa": "/bʊk ˈtɪkɪts/", "meaning_vi": "đặt vé", "example_sentence": "Let me book the tickets online tonight." },
+        { "word": "sounds great", "ipa": "/saʊndz ɡreɪt/", "meaning_vi": "nghe tuyệt đấy", "example_sentence": "Dinner at seven? Sounds great!" }
+      ]
+    },
+    {
+      "title": "Asking a Librarian for a Book",
+      "category": "Academic",
+      "difficulty_level": "A2",
+      "user_role": "Student",
+      "ai_role": "Librarian",
+      "context_description": "You need a textbook for your software engineering class and want to borrow it from the university library.",
+      "initial_ai_message": "Hello! Welcome to the campus library. Are you looking for a specific book today?",
+      "goals": [
+        "Give the topic or title of the book you need",
+        "Ask where the section is located",
+        "Ask how long you can borrow the book",
+        "Ask if you can renew it online"
+      ],
+      "system_prompt": "Keep instructions clear, polite, and tailored to A2 university students.",
+      "vocabulary_items": [
+        { "word": "borrow", "ipa": "/ˈbɒroʊ/", "meaning_vi": "mượn", "example_sentence": "Can I borrow this book for two weeks?" },
+        { "word": "student ID", "ipa": "/ˈstjuːdnt aɪˈdiː/", "meaning_vi": "thẻ sinh viên", "example_sentence": "Please show your student ID card." },
+        { "word": "shelf", "ipa": "/ʃelf/", "meaning_vi": "kệ sách", "example_sentence": "It is on the third shelf on your left." },
+        { "word": "due date", "ipa": "/duː deɪt/", "meaning_vi": "hạn trả sách", "example_sentence": "The due date is next Friday." },
+        { "word": "renew", "ipa": "/rɪˈnjuː/", "meaning_vi": "gia hạn", "example_sentence": "You can renew your loan online." },
+        { "word": "late fee", "ipa": "/leɪt fiː/", "meaning_vi": "phí trả trễ", "example_sentence": "Is there a late fee if I return it late?" }
+      ]
+    },
+    {
+      "title": "Returning a Defective Product",
+      "category": "Shopping",
+      "difficulty_level": "B1",
+      "user_role": "Customer",
+      "ai_role": "Customer Service Representative",
+      "context_description": "You bought wireless headphones last week, but the left earbud stopped working. You want a refund or replacement.",
+      "initial_ai_message": "Hello, welcome to our customer support desk. How may I assist you with your purchase today?",
+      "goals": [
+        "Explain clearly what defect the product has",
+        "Show proof of purchase or state when you bought it",
+        "Request either a replacement or a full refund",
+        "Confirm how long the warranty or refund takes"
+      ],
+      "system_prompt": "Stay polite, empathetic, and ask for receipt and defect details at a B1 level.",
+      "vocabulary_items": [
+        { "word": "defective", "ipa": "/dɪˈfektɪv/", "meaning_vi": "bị lỗi / hỏng", "example_sentence": "The left earbud seems defective out of the box." },
+        { "word": "receipt", "ipa": "/rɪˈsiːt/", "meaning_vi": "hóa đơn mua hàng", "example_sentence": "Here is my original receipt from last Tuesday." },
+        { "word": "refund", "ipa": "/ˈriːfʌnd/", "meaning_vi": "hoàn tiền", "example_sentence": "Would you prefer a refund or an exchange?" },
+        { "word": "replacement", "ipa": "/rɪˈpleɪsmənt/", "meaning_vi": "sản phẩm thay thế", "example_sentence": "I would like a new replacement unit, please." },
+        { "word": "warranty", "ipa": "/ˈwɒrənti/", "meaning_vi": "bảo hành", "example_sentence": "These headphones have a one-year warranty." },
+        { "word": "exchange", "ipa": "/ɪksˈtʃeɪndʒ/", "meaning_vi": "đổi hàng", "example_sentence": "Can I exchange this for the same model?" }
+      ]
+    },
+    {
+      "title": "Describing Symptoms to a Doctor",
+      "category": "Healthcare",
+      "difficulty_level": "B1",
+      "user_role": "Patient",
+      "ai_role": "General Practitioner",
+      "context_description": "You visit a campus clinic because you have had a fever, headache, and fatigue for three days.",
+      "initial_ai_message": "Good morning, please have a seat. What symptoms have brought you to the clinic today?",
+      "goals": [
+        "Describe your symptoms and when they started",
+        "Rate your pain or fever level",
+        "Mention any medicine you already took",
+        "Ask about recovery time and follow-up advice"
+      ],
+      "system_prompt": "Act as a calm, caring doctor asking structured B1 medical history questions.",
+      "vocabulary_items": [
+        { "word": "symptom", "ipa": "/ˈsɪmptəm/", "meaning_vi": "triệu chứng", "example_sentence": "My main symptoms are fever and dizziness." },
+        { "word": "fatigue", "ipa": "/fəˈtiːɡ/", "meaning_vi": "mệt mỏi kéo dài", "example_sentence": "I have been experiencing severe fatigue all week." },
+        { "word": "prescription", "ipa": "/prɪˈskrɪpʃn/", "meaning_vi": "đơn thuốc", "example_sentence": "I will write you a prescription for three days." },
+        { "word": "temperature", "ipa": "/ˈtemprətʃər/", "meaning_vi": "nhiệt độ cơ thể", "example_sentence": "My temperature reached 38.5 degrees last night." },
+        { "word": "painkiller", "ipa": "/ˈpeɪnkɪlər/", "meaning_vi": "thuốc giảm đau", "example_sentence": "I took a mild painkiller this morning." },
+        { "word": "follow-up", "ipa": "/ˈfɒloʊ ʌp/", "meaning_vi": "tái khám", "example_sentence": "Should I come back for a follow-up visit?" }
+      ]
+    },
+    {
+      "title": "Booking a Train Ticket and Changing Seats",
+      "category": "Travel",
+      "difficulty_level": "B1",
+      "user_role": "Traveler",
+      "ai_role": "Ticket Agent",
+      "context_description": "You are booking a round-trip train ticket to Hue and asking about changing departure times if plans shift.",
+      "initial_ai_message": "Good morning! Where are you traveling today, and would you like a one-way or round-trip ticket?",
+      "goals": [
+        "State your destination and travel dates",
+        "Choose between a sleeper berth or soft seat",
+        "Ask about the ticket cancellation or change policy",
+        "Confirm the platform number and boarding time"
+      ],
+      "system_prompt": "Keep the conversation realistic and informative at a B1 travel English level.",
+      "vocabulary_items": [
+        { "word": "round-trip", "ipa": "/ˌraʊnd ˈtrɪp/", "meaning_vi": "vé khứ hồi", "example_sentence": "I need a round-trip ticket leaving on Friday." },
+        { "word": "platform", "ipa": "/ˈplætfɔːrm/", "meaning_vi": "sân ga", "example_sentence": "The morning train departs from platform two." },
+        { "word": "departure", "ipa": "/dɪˈpɑːrtʃər/", "meaning_vi": "giờ khởi hành", "example_sentence": "Is there an earlier departure available?" },
+        { "word": "reschedule", "ipa": "/ˌriːˈskedʒuːl/", "meaning_vi": "đổi lịch trình", "example_sentence": "Can I reschedule my seat without a high fee?" },
+        { "word": "cabin", "ipa": "/ˈkæbɪn/", "meaning_vi": "khoang tàu", "example_sentence": "We prefer a quiet four-berth cabin." },
+        { "word": "refund policy", "ipa": "/ˈriːfʌnd ˈpɒləsi/", "meaning_vi": "chính sách hoàn vé", "example_sentence": "Could you explain the refund policy briefly?" }
+      ]
+    },
+    {
+      "title": "Discussing a Group Project Assignment",
+      "category": "Academic",
+      "difficulty_level": "B1",
+      "user_role": "Team Member",
+      "ai_role": "Project Partner",
+      "context_description": "You and your classmate are dividing tasks and agreeing on a timeline for next week's software engineering presentation.",
+      "initial_ai_message": "Hey! Our presentation is due next Wednesday. How should we split up the slides and the demo?",
+      "goals": [
+        "Propose which section you will take ownership of",
+        "Agree on a realistic internal deadline",
+        "Suggest a quick rehearsal before presentation day",
+        "Clarify how to share and combine the files"
+      ],
+      "system_prompt": "Engage naturally as a collaborative university teammate at a B1 level.",
+      "vocabulary_items": [
+        { "word": "delegate", "ipa": "/ˈdelɪɡeɪt/", "meaning_vi": "phân công công việc", "example_sentence": "Let us delegate each section clearly today." },
+        { "word": "milestone", "ipa": "/ˈmaɪlstoʊn/", "meaning_vi": "cột mốc tiến độ", "example_sentence": "Finishing the draft by Sunday is our first milestone." },
+        { "word": "rehearsal", "ipa": "/rɪˈhɜːrsl/", "meaning_vi": "buổi tập dượt", "example_sentence": "We should schedule a short rehearsal on Tuesday." },
+        { "word": "slide deck", "ipa": "/slaɪd dek/", "meaning_vi": "bộ slide thuyết trình", "example_sentence": "I will share the slide deck link in our chat." },
+        { "word": "contribution", "ipa": "/ˌkɒntrɪˈbjuːʃn/", "meaning_vi": "phần đóng góp", "example_sentence": "Everyone's contribution should be balanced." },
+        { "word": "feedback", "ipa": "/ˈfiːdbæk/", "meaning_vi": "góp ý / phản hồi", "example_sentence": "Feel free to leave feedback on my draft tonight." }
+      ]
+    },
+    {
+      "title": "Negotiating a Job Offer and Salary",
+      "category": "Professional",
+      "difficulty_level": "B2",
+      "user_role": "Candidate",
+      "ai_role": "HR Manager",
+      "context_description": "You received a junior software engineer offer and want to politely negotiate the base salary, remote days, and onboarding timeline.",
+      "initial_ai_message": "Congratulations again! We are excited to offer you the Junior Engineer role at $1,200 per month. What are your thoughts on the package?",
+      "goals": [
+        "Express genuine enthusiasm for the role first",
+        "Propose a higher salary backed by your skills or market range",
+        "Discuss hybrid work or learning budget benefits",
+        "Confirm the final timeline to sign the offer"
+      ],
+      "system_prompt": "Respond professionally like an experienced HR manager who negotiates firmly but fairly at a B2 level.",
+      "vocabulary_items": [
+        { "word": "compensation", "ipa": "/ˌkɒmpenˈseɪʃn/", "meaning_vi": "mức đãi ngộ / thù lao", "example_sentence": "I would like to discuss the total compensation package." },
+        { "word": "base salary", "ipa": "/beɪs ˈsæləri/", "meaning_vi": "lương cơ bản", "example_sentence": "Is there any flexibility in the base salary?" },
+        { "word": "hybrid work", "ipa": "/ˈhaɪbrɪd wɜːrk/", "meaning_vi": "làm việc kết hợp (tại văn phòng & từ xa)", "example_sentence": "Does the team support hybrid work twice a week?" },
+        { "word": "probation", "ipa": "/prəˈbeɪʃn/", "meaning_vi": "thời gian thử việc", "example_sentence": "Will my salary be reviewed after the probation period?" },
+        { "word": "benefit", "ipa": "/ˈbenɪfɪt/", "meaning_vi": "phúc lợi", "example_sentence": "Healthcare and training allowance are important benefits." },
+        { "word": "counteroffer", "ipa": "/ˈkaʊntərˌɒfər/", "meaning_vi": "đề xuất ngược lại", "example_sentence": "Let me share your counteroffer with the hiring manager." }
+      ]
+    },
+    {
+      "title": "Reporting a Production Bug to Stakeholders",
+      "category": "Professional",
+      "difficulty_level": "B2",
+      "user_role": "Software Engineer",
+      "ai_role": "Product Manager",
+      "context_description": "A critical payment timeout bug appeared in production after last night's deployment. You must brief the Product Manager calmly.",
+      "initial_ai_message": "Hey, customer support just escalated ten checkout failures. Can you explain what is going on and how serious it is?",
+      "goals": [
+        "Summarize the root cause clearly without excessive jargon",
+        "Estimate how many users are impacted",
+        "Propose a short-term workaround or rollback plan",
+        "Give a realistic timeline for the permanent fix"
+      ],
+      "system_prompt": "Act like a sharp Product Manager asking about customer impact, ETA, and mitigation steps at a B2 level.",
+      "vocabulary_items": [
+        { "word": "root cause", "ipa": "/ruːt kɔːz/", "meaning_vi": "nguyên nhân gốc rễ", "example_sentence": "We traced the root cause to a misconfigured timeout." },
+        { "word": "rollback", "ipa": "/ˈroʊlbæk/", "meaning_vi": "quay lui phiên bản trước", "example_sentence": "Initiating a rollback will restore checkout immediately." },
+        { "word": "workaround", "ipa": "/ˈwɜːrkəraʊnd/", "meaning_vi": "giải pháp tạm thời", "example_sentence": "Our short-term workaround retries failed requests once." },
+        { "word": "impact", "ipa": "/ˈɪmpækt/", "meaning_vi": "mức độ ảnh hưởng", "example_sentence": "The impact is limited to mobile payments on iOS." },
+        { "word": "hotfix", "ipa": "/ˈhɒtfɪks/", "meaning_vi": "bản vá khẩn cấp", "example_sentence": "We will deploy a verified hotfix within two hours." },
+        { "word": "post-mortem", "ipa": "/ˌpoʊst ˈmɔːrtəm/", "meaning_vi": "báo cáo rút kinh nghiệm sau sự cố", "example_sentence": "Let us schedule a blameless post-mortem tomorrow." }
+      ]
+    },
+    {
+      "title": "Handling a Delayed Flight Complaint",
+      "category": "Travel",
+      "difficulty_level": "B2",
+      "user_role": "Passenger",
+      "ai_role": "Airline Supervisor",
+      "context_description": "Your connecting flight has been delayed for five hours, causing you to miss an important business conference.",
+      "initial_ai_message": "I understand your frustration with the delay on Flight VN214. What can I look into for you right now?",
+      "goals": [
+        "Explain calmly how the delay affects your connection",
+        "Request rebooking on the next available flight",
+        "Ask about meal vouchers or hotel accommodation",
+        "Request written confirmation for travel insurance"
+      ],
+      "system_prompt": "Respond empathetically yet realistically as an airline supervisor following policy at a B2 level.",
+      "vocabulary_items": [
+        { "word": "connecting flight", "ipa": "/kəˈnektɪŋ flaɪt/", "meaning_vi": "chuyến bay nối chuyến", "example_sentence": "I am going to miss my connecting flight to Seoul." },
+        { "word": "rebooking", "ipa": "/ˌriːˈbʊkɪŋ/", "meaning_vi": "đặt lại chuyến bay", "example_sentence": "Could you check rebooking options on a partner airline?" },
+        { "word": "voucher", "ipa": "/ˈvaʊtʃər/", "meaning_vi": "phiếu đổi dịch vụ / ăn uống", "example_sentence": "Am I eligible for a dinner voucher during the wait?" },
+        { "word": "accommodation", "ipa": "/əˌkɒməˈdeɪʃn/", "meaning_vi": "chỗ ở qua đêm", "example_sentence": "The airline provides hotel accommodation for overnight delays." },
+        { "word": "compensation", "ipa": "/ˌkɒmpenˈseɪʃn/", "meaning_vi": "bồi thường", "example_sentence": "What compensation applies to a five-hour delay?" },
+        { "word": "itinerary", "ipa": "/aɪˈtɪnərəri/", "meaning_vi": "lịch trình chuyến đi", "example_sentence": "Please email me the updated itinerary right away." }
+      ]
+    },
+    {
+      "title": "Explaining Your Thesis Proposal to an Advisor",
+      "category": "Academic",
+      "difficulty_level": "B2",
+      "user_role": "Final-Year Student",
+      "ai_role": "Thesis Advisor",
+      "context_description": "You are defending the scope and evaluation methodology of your AI-assisted language learning thesis before your advisor.",
+      "initial_ai_message": "Welcome back! I read your draft proposal. Could you walk me through your core research problem and why your approach improves on existing apps?",
+      "goals": [
+        "State the research gap and project objective concisely",
+        "Justify your choice of architecture or dataset",
+        "Explain how you will measure evaluation metrics",
+        "Address a concern about limited timeline or resources"
+      ],
+      "system_prompt": "Ask thoughtful academic probing questions about methodology, scope, and feasibility at a B2 level.",
+      "vocabulary_items": [
+        { "word": "research gap", "ipa": "/rɪˈsɜːrtʃ ɡæp/", "meaning_vi": "khoảng trống nghiên cứu", "example_sentence": "Our thesis addresses the research gap in affordable voice tutors." },
+        { "word": "methodology", "ipa": "/ˌmeθəˈdɒlədʒi/", "meaning_vi": "phương pháp nghiên cứu", "example_sentence": "We chose a mixed-methods evaluation methodology." },
+        { "word": "benchmark", "ipa": "/ˈbentʃmɑːrk/", "meaning_vi": "chuẩn đối sánh", "example_sentence": "We will benchmark latency against a baseline pipeline." },
+        { "word": "feasibility", "ipa": "/ˌfiːzəˈbɪləti/", "meaning_vi": "tính khả thi", "example_sentence": "API quotas directly affect the feasibility of live demos." },
+        { "word": "scope", "ipa": "/skoʊp/", "meaning_vi": "phạm vi đề tài", "example_sentence": "We narrowed the scope to turn-based roleplay dialogue." },
+        { "word": "limitation", "ipa": "/ˌlɪmɪˈteɪʃn/", "meaning_vi": "hạn chế nghiên cứu", "example_sentence": "Accent variation remains an acknowledged limitation." }
+      ]
+    },
+    {
+      "title": "Discussing Medical Test Results and Lifestyle",
+      "category": "Healthcare",
+      "difficulty_level": "B2",
+      "user_role": "Patient",
+      "ai_role": "Attending Physician",
+      "context_description": "You are reviewing your annual blood test results showing slightly elevated cholesterol and planning realistic lifestyle adjustments.",
+      "initial_ai_message": "Thanks for coming in to review your lab results. Overall things look good, though your cholesterol is slightly higher than last year. Do you have any questions so far?",
+      "goals": [
+        "Ask what the abnormal numbers mean for your health",
+        "Discuss your current diet and weekly exercise routine",
+        "Clarify whether medication is required right now",
+        "Agree on a concrete three-month retest plan"
+      ],
+      "system_prompt": "Communicate clearly, reassuringly, and scientifically as a physician speaking at a B2 level.",
+      "vocabulary_items": [
+        { "word": "cholesterol", "ipa": "/kəˈlestərɒl/", "meaning_vi": "mỡ máu (cholesterol)", "example_sentence": "My LDL cholesterol is mildly above the normal range." },
+        { "word": "elevated", "ipa": "/ˈelɪveɪtɪd/", "meaning_vi": "tăng nhẹ / cao hơn mức chuẩn", "example_sentence": "The report shows slightly elevated blood sugar." },
+        { "word": "preventive", "ipa": "/prɪˈventɪv/", "meaning_vi": "phòng ngừa", "example_sentence": "We focus on preventive lifestyle changes first." },
+        { "word": "balanced diet", "ipa": "/ˈbælənst ˈdaɪət/", "meaning_vi": "chế độ ăn cân bằng", "example_sentence": "A balanced diet with less fried food helps quickly." },
+        { "word": "side effect", "ipa": "/saɪd ɪˈfekt/", "meaning_vi": "tác dụng phụ", "example_sentence": "Are there any side effects if I start medication?" },
+        { "word": "retest", "ipa": "/ˌriːˈtest/", "meaning_vi": "xét nghiệm lại", "example_sentence": "Let us schedule a retest in three months." }
+      ]
+    },
+    {
+      "title": "Negotiating a Software Vendor Contract",
+      "category": "Professional",
+      "difficulty_level": "C1",
+      "user_role": "Engineering Director",
+      "ai_role": "Vendor Account Executive",
+      "context_description": "Your company is renewing an enterprise cloud AI contract. You need stronger SLA guarantees, data residency clauses, and volume pricing.",
+      "initial_ai_message": "We appreciate your partnership this past year. For the annual renewal, our standard tier keeps the current pricing with 99.5% uptime. What terms would you like to revisit?",
+      "goals": [
+        "Challenge the proposed SLA uptime and penalty credits",
+        "Negotiate explicit data privacy and zero-training clauses",
+        "Leverage annual commitment to seek tiered discounts",
+        "Define a clean exit and data-portability transition clause"
+      ],
+      "system_prompt": "Negotiate at a sharp executive C1 level, pushing back reasonably on concessions while staying collaborative.",
+      "vocabulary_items": [
+        { "word": "SLA", "ipa": "/ˌes el ˈeɪ/", "meaning_vi": "thỏa thuận mức dịch vụ", "example_sentence": "We require a 99.9% SLA backed by service credits." },
+        { "word": "liability", "ipa": "/ˌlaɪəˈbɪləti/", "meaning_vi": "trách nhiệm pháp lý", "example_sentence": "The liability cap should reflect potential outage losses." },
+        { "word": "data residency", "ipa": "/ˈdeɪtə ˈrezɪdənsi/", "meaning_vi": "vị trí lưu trữ dữ liệu theo vùng pháp lý", "example_sentence": "Enterprise compliance mandates strict data residency." },
+        { "word": "concession", "ipa": "/kənˈseʃn/", "meaning_vi": "sự nhượng bộ", "example_sentence": "We can commit annually in exchange for that concession." },
+        { "word": "termination clause", "ipa": "/ˌtɜːrmɪˈneɪʃn klɔːz/", "meaning_vi": "điều khoản chấm dứt hợp đồng", "example_sentence": "Please clarify the early termination clause in Section 8." },
+        { "word": "portability", "ipa": "/ˌpɔːrtəˈbɪləti/", "meaning_vi": "khả năng di chuyển dữ liệu", "example_sentence": "Data portability ensures we can export records cleanly." }
+      ]
+    },
+    {
+      "title": "Pitching an AI Startup to Investors",
+      "category": "Professional",
+      "difficulty_level": "C1",
+      "user_role": "Startup Founder",
+      "ai_role": "Venture Partner",
+      "context_description": "You have five minutes in a seed-round meeting to defend VocabTalk's market moat, unit economics, and customer retention strategy.",
+      "initial_ai_message": "Thanks for coming in. AI language tutors are becoming a crowded space — why will learners keep paying for your product instead of using a generic chatbot?",
+      "goals": [
+        "Articulate a clear competitive moat and differentiation",
+        "Defend unit economics and API cost per active learner",
+        "Outline a realistic go-to-market acquisition strategy",
+        "Address key execution risks transparently"
+      ],
+      "system_prompt": "Act like a skeptical, incisive VC partner probing unit economics, defensibility, and retention at a C1 level.",
+      "vocabulary_items": [
+        { "word": "moat", "ipa": "/moʊt/", "meaning_vi": "lợi thế cạnh tranh bền vững", "example_sentence": "Our curriculum loop and local accent tuning build a moat." },
+        { "word": "unit economics", "ipa": "/ˈjuːnɪt ˌiːkəˈnɒmɪks/", "meaning_vi": "hiệu quả kinh tế trên từng người dùng", "example_sentence": "Prompt batching keeps our unit economics positive." },
+        { "word": "retention", "ipa": "/rɪˈtenʃn/", "meaning_vi": "tỷ lệ giữ chân người dùng", "example_sentence": "Structured progress reports drive 30-day retention." },
+        { "word": "scalability", "ipa": "/ˌskeɪləˈbɪləti/", "meaning_vi": "khả năng mở rộng quy mô", "example_sentence": "Stateless backends ensure global scalability." },
+        { "word": "acquisition cost", "ipa": "/ˌækwɪˈzɪʃn kɒst/", "meaning_vi": "chi phí thu hút khách hàng", "example_sentence": "University partnerships lower our acquisition cost." },
+        { "word": "runway", "ipa": "/ˈrʌnweɪ/", "meaning_vi": "thời gian duy trì vốn trước khi cạn tiền", "example_sentence": "This seed round gives us 18 months of runway." }
+      ]
+    },
+    {
+      "title": "Debating AI Ethics in University Education",
+      "category": "Academic",
+      "difficulty_level": "C1",
+      "user_role": "Panelist",
+      "ai_role": "Symposium Moderator",
+      "context_description": "You are a speaker on an academic panel debating whether universities should restrict or formally integrate generative AI into graded coursework.",
+      "initial_ai_message": "Welcome to our symposium. Critics argue that AI undermines critical thinking and academic integrity. Where do you stand, and how should faculties respond?",
+      "goals": [
+        "Present a nuanced thesis balancing innovation and integrity",
+        "Cite concrete risks such as over-reliance or algorithmic bias",
+        "Propose practical assessment redesigns instead of outright bans",
+        "Rebut a counterargument respectfully with evidence"
+      ],
+      "system_prompt": "Moderate rigorously at a C1 academic level, introducing nuanced counterarguments to test critical reasoning.",
+      "vocabulary_items": [
+        { "word": "academic integrity", "ipa": "/ˌækəˈdemɪk ɪnˈteɡrəti/", "meaning_vi": "liêm chính học thuật", "example_sentence": "Policies must preserve academic integrity without stifling learning." },
+        { "word": "algorithmic bias", "ipa": "/ˌælɡəˈrɪðmɪk ˈbaɪəs/", "meaning_vi": "thiên lệch thuật toán", "example_sentence": "Algorithmic bias can disadvantage non-native speakers." },
+        { "word": "over-reliance", "ipa": "/ˌoʊvər rɪˈlaɪəns/", "meaning_vi": "sự phụ thuộc quá mức", "example_sentence": "Over-reliance on AI weakens independent debugging skills." },
+        { "word": "nuanced", "ipa": "/ˈnjuːɑːnst/", "meaning_vi": "đa chiều / tinh tế", "example_sentence": "This dilemma demands a nuanced institutional response." },
+        { "word": "pedagogy", "ipa": "/ˈpedəɡɒdʒi/", "meaning_vi": "phương pháp sư phạm", "example_sentence": "Effective pedagogy shifts focus toward critical verification." },
+        { "word": "transparency", "ipa": "/trænsˈpærənsi/", "meaning_vi": "tính minh bạch", "example_sentence": "Mandatory prompt logs promote transparency in grading." }
+      ]
+    },
+    {
+      "title": "Managing a Major Product Outage Crisis",
+      "category": "Professional",
+      "difficulty_level": "C1",
+      "user_role": "Incident Commander",
+      "ai_role": "Executive VP",
+      "context_description": "An authentication outage is blocking all paying customers during peak hours. You must lead executive communication without over-promising.",
+      "initial_ai_message": "Our enterprise clients are calling me directly. What do we know with certainty, what are we still guessing, and should I authorize a public status update now?",
+      "goals": [
+        "Separate confirmed facts from unverified hypotheses",
+        "Recommend whether and how to issue external communication",
+        "Coordinate ownership across engineering, security, and support",
+        "Commit to a disciplined post-incident review cadence"
+      ],
+      "system_prompt": "Keep pressure realistic like a demanding VP seeking crisp, accountable C1 executive communication.",
+      "vocabulary_items": [
+        { "word": "mitigation", "ipa": "/ˌmɪtɪˈɡeɪʃn/", "meaning_vi": "biện pháp giảm thiểu thiệt hại", "example_sentence": "Traffic shedding is our immediate mitigation step." },
+        { "word": "blast radius", "ipa": "/blæst ˈreɪdiəs/", "meaning_vi": "phạm vi lan rộng sự cố", "example_sentence": "Regional isolation limited the overall blast radius." },
+        { "word": "hypothesis", "ipa": "/haɪˈpɒθəsɪs/", "meaning_vi": "giả thuyết đang kiểm chứng", "example_sentence": "Token cache corruption remains our leading hypothesis." },
+        { "word": "stakeholder", "ipa": "/ˈsteɪkhoʊldər/", "meaning_vi": "bên liên quan", "example_sentence": "External stakeholders need hourly verified updates." },
+        { "word": "accountability", "ipa": "/əˌkaʊntəˈbɪləti/", "meaning_vi": "trách nhiệm giải trình", "example_sentence": "Clear accountability accelerates cross-team recovery." },
+        { "word": "cadence", "ipa": "/ˈkeɪdns/", "meaning_vi": "nhịp độ cập nhật", "example_sentence": "We will maintain a 30-minute communication cadence." }
+      ]
+    },
+    {
+      "title": "Evaluating Healthcare Privacy Policy Changes",
+      "category": "Healthcare",
+      "difficulty_level": "C1",
+      "user_role": "Compliance Officer",
+      "ai_role": "Hospital Director",
+      "context_description": "The hospital wants to adopt a third-party AI dictation tool for clinical notes. You must assess regulatory risks before approving deployment.",
+      "initial_ai_message": "Doctors are exhausted by paperwork and want this AI transcription tool launched next month. What compliance barriers actually justify delaying the rollout?",
+      "goals": [
+        "Articulate patient consent and encryption requirements",
+        "Distinguish temporary in-memory processing from retention",
+        "Weigh clinician efficiency gains against breach liability",
+        "Propose a gated pilot program with measurable safeguards"
+      ],
+      "system_prompt": "Challenge assumptions thoughtfully like a hospital director balancing clinician burnout and legal exposure at a C1 level.",
+      "vocabulary_items": [
+        { "word": "informed consent", "ipa": "/ɪnˈfɔːrmd kənˈsent/", "meaning_vi": "sự đồng thuận sau khi được giải thích rõ", "example_sentence": "Patients must give informed consent prior to recording." },
+        { "word": "de-identification", "ipa": "/ˌdiː aɪˌdentɪfɪˈkeɪʃn/", "meaning_vi": "ẩn danh hóa thông tin nhận dạng", "example_sentence": "De-identification strips personal names before storage." },
+        { "word": "audit trail", "ipa": "/ˈɔːdɪt treɪl/", "meaning_vi": "nhật ký truy vết kiểm toán", "example_sentence": "Every record access requires an immutable audit trail." },
+        { "word": "safeguard", "ipa": "/ˈseɪfɡɑːrd/", "meaning_vi": "biện pháp bảo vệ", "example_sentence": "Technical safeguards must accompany staff training." },
+        { "word": "ephemeral", "ipa": "/ɪˈfemərəl/", "meaning_vi": "tạm thời / không lưu lâu dài", "example_sentence": "We require strictly ephemeral audio processing." },
+        { "word": "breach", "ipa": "/briːtʃ/", "meaning_vi": "vi phạm / rò rỉ dữ liệu", "example_sentence": "A single breach erodes years of patient trust." }
+      ]
+    },
+    {
+      "title": "Resolving a Cross-Border Logistics Dispute",
+      "category": "Travel",
+      "difficulty_level": "C1",
+      "user_role": "Operations Lead",
+      "ai_role": "Customs Consultant",
+      "context_description": "An urgent shipment of exhibition equipment is stuck in customs due to mismatched tariff codes and incomplete commercial invoices.",
+      "initial_ai_message": "Customs has placed your shipment on hold pending clarification of the declared values and harmonized codes. How do you plan to clear this before Friday's opening?",
+      "goals": [
+        "Diagnose the discrepancy between the manifest and invoice",
+        "Negotiate expedited clearance documentation steps",
+        "Evaluate contingency shipping or local rental alternatives",
+        "Establish preventive checks for future international shipments"
+      ],
+      "system_prompt": "Respond sharply and practically as a senior customs consultant speaking precise C1 business English.",
+      "vocabulary_items": [
+        { "word": "discrepancy", "ipa": "/dɪˈskrepənsi/", "meaning_vi": "sự sai lệch / không khớp", "example_sentence": "There is a discrepancy in the declared customs value." },
+        { "word": "expedited", "ipa": "/ˈekspədaɪtɪd/", "meaning_vi": "đẩy nhanh / hỏa tốc", "example_sentence": "We requested expedited clearance for the conference gear." },
+        { "word": "tariff", "ipa": "/ˈtærɪf/", "meaning_vi": "thuế quan", "example_sentence": "The wrong tariff code triggered an automatic inspection." },
+        { "word": "contingency", "ipa": "/kənˈtɪndʒənsi/", "meaning_vi": "phương án dự phòng", "example_sentence": "Renting hardware locally is our contingency plan." },
+        { "word": "clearance", "ipa": "/ˈklɪərəns/", "meaning_vi": "thông quan", "example_sentence": "Customs clearance requires signed proof of origin." },
+        { "word": "manifest", "ipa": "/ˈmænɪfest/", "meaning_vi": "bảng kê hàng hóa", "example_sentence": "Please align the shipping manifest with the invoice." }
+      ]
+    }
+  ]
+}

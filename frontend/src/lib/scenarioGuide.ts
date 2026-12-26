@@ -1,16 +1,90 @@
 import type { Scenario } from "@/types/chat";
+import extensionLabels from "./extensionLabels.json";
+import lessonCues from "./lessonCues.json";
 
 const labels: Record<string, string> = {
+  ...extensionLabels,
   "Daily Life": "Đời sống",
   Professional: "Công việc",
   Travel: "Du lịch",
+  Shopping: "Mua sắm",
+  Academic: "Học tập",
+  Healthcare: "Y tế",
   "Ordering at a Coffee Shop": "Gọi cà phê",
   "IT Internship Interview": "Phỏng vấn thực tập IT",
   "Airport Flight Check-in": "Làm thủ tục ở sân bay",
   "Software Daily Scrum Meeting": "Họp nhóm đầu ngày",
   "Shopping at a Clothing Store": "Mua quần áo",
+  "Ordering Fast Food": "Gọi đồ ăn nhanh",
+  "Asking for Street Directions": "Hỏi đường đi",
+  "Introducing Yourself to a New Classmate": "Làm quen bạn cùng lớp",
+  "Buying Fresh Fruit at a Market": "Mua trái cây ở chợ",
+  "Booking a Simple Restaurant Table": "Đặt bàn nhà hàng",
+  "Checking In at a Hotel": "Nhận phòng khách sạn",
+  "Buying Groceries at a Supermarket": "Mua sắm ở siêu thị",
+  "Visiting a Pharmacy for Cold Medicine": "Mua thuốc cảm ở hiệu thuốc",
+  "Making a Weekend Plan with a Friend": "Lên kế hoạch cuối tuần",
+  "Asking a Librarian for a Book": "Mượn sách tại thư viện",
+  "Returning a Defective Product": "Đổi trả sản phẩm lỗi",
+  "Describing Symptoms to a Doctor": "Khai triệu chứng với bác sĩ",
+  "Booking a Train Ticket and Changing Seats": "Đặt vé tàu và đổi chỗ",
+  "Discussing a Group Project Assignment": "Thảo luận bài tập nhóm",
+  "Negotiating a Job Offer and Salary": "Thương lượng lương và offer",
+  "Reporting a Production Bug to Stakeholders": "Báo cáo lỗi production",
+  "Handling a Delayed Flight Complaint": "Khiếu nại chuyến bay trễ",
+  "Explaining Your Thesis Proposal to an Advisor": "Trình bày đề cương khóa luận",
+  "Discussing Medical Test Results and Lifestyle": "Trao đổi kết quả xét nghiệm",
+  "Negotiating a Software Vendor Contract": "Đàm phán hợp đồng nhà cung cấp",
+  "Pitching an AI Startup to Investors": "Gọi vốn startup AI",
+  "Debating AI Ethics in University Education": "Tranh luận đạo đức AI giáo dục",
+  "Managing a Major Product Outage Crisis": "Xử lý khủng hoảng sập hệ thống",
+  "Evaluating Healthcare Privacy Policy Changes": "Đánh giá chính sách riêng tư y tế",
+  "Resolving a Cross-Border Logistics Dispute": "Giải quyết tranh chấp hải quan",
   Customer: "Khách hàng",
   Barista: "Nhân viên pha chế",
+  Cashier: "Thu ngân",
+  Tourist: "Khách du lịch",
+  "Local Resident": "Người dân địa phương",
+  "New Student": "Sinh viên mới",
+  Classmate: "Bạn cùng lớp",
+  "Market Vendor": "Người bán hàng",
+  Guest: "Khách",
+  Host: "Nhân viên đón tiếp",
+  "Hotel Receptionist": "Lễ tân khách sạn",
+  "Store Clerk": "Nhân viên cửa hàng",
+  Pharmacist: "Dược sĩ",
+  Friend: "Bạn",
+  "Close Friend": "Bạn thân",
+  Student: "Sinh viên",
+  Librarian: "Thủ thư",
+  "Customer Service Representative": "Nhân viên CSKH",
+  Patient: "Bệnh nhân",
+  "General Practitioner": "Bác sĩ đa khoa",
+  Traveler: "Hành khách",
+  "Ticket Agent": "Nhân viên bán vé",
+  "Team Member": "Thành viên nhóm",
+  "Project Partner": "Bạn làm nhóm",
+  Candidate: "Ứng viên",
+  "HR Manager": "Quản lý nhân sự",
+  "Software Engineer": "Kỹ sư phần mềm",
+  "Product Manager": "Quản lý sản phẩm",
+  Passenger: "Hành khách",
+  "Airline Supervisor": "Giám sát hãng bay",
+  "Final-Year Student": "Sinh viên năm cuối",
+  "Thesis Advisor": "Giảng viên hướng dẫn",
+  "Attending Physician": "Bác sĩ điều trị",
+  "Engineering Director": "Giám đốc kỹ thuật",
+  "Vendor Account Executive": "Đại diện nhà cung cấp",
+  "Startup Founder": "Nhà sáng lập startup",
+  "Venture Partner": "Nhà đầu tư quỹ",
+  Panelist: "Diễn giả",
+  "Symposium Moderator": "Người điều phối hội thảo",
+  "Incident Commander": "Chỉ huy xử lý sự cố",
+  "Executive VP": "Phó tổng giám đốc",
+  "Compliance Officer": "Chuyên viên tuân thủ",
+  "Hospital Director": "Giám đốc bệnh viện",
+  "Operations Lead": "Trưởng bộ phận vận hành",
+  "Customs Consultant": "Chuyên gia hải quan",
   "Intern Candidate (3rd-year CS student)": "Ứng viên thực tập",
   "Technical Lead Interviewer": "Người phỏng vấn",
   "International Traveler": "Hành khách",
@@ -133,8 +207,10 @@ const prompts: Record<string, [task: string, example: string, meaning: string]> 
   ],
 };
 
+const additionalCues: Record<string, string[]> = lessonCues;
 export function exampleFor(goal: string) {
-  return Object.hasOwn(prompts, goal) ? prompts[goal] : undefined;
+  if (Object.hasOwn(prompts, goal)) return prompts[goal];
+  return Object.hasOwn(additionalCues, goal) ? additionalCues[goal] : undefined;
 }
 
 export function vi(text: string) {
@@ -150,7 +226,8 @@ function normalize(value: string) {
 }
 
 export function matchesScenario(s: Scenario, query: string) {
-  const fields = [s.title, s.category, s.user_role, s.ai_role, s.context_description, ...s.goals];
+  const fields = [s.title, s.category, s.user_role, s.ai_role, s.context_description, ...s.goals,
+    ...s.vocabulary_items.flatMap((v) => [v.word, v.meaning_vi])];
   const content = normalize([...fields, ...fields.map(vi)].join(" "));
   return normalize(query)
     .trim()
