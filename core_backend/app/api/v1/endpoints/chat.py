@@ -39,6 +39,15 @@ Use only one pair of parentheses. Make suggested_hints three possible learner
 answers in English, each 1-6 words, first one easy to repeat aloud.
 """
 
+TOEIC_COACH_PROMPT = """
+ETS TOEIC Certification Mode active.
+Keep dialogue crisp, professional, and authentic to ETS TOEIC Listening Part 3/4 and Speaking Parts 3-5.
+Use natural business paraphrases (e.g., postpone/reschedule, confirm/verify, reimburse/refund, prior to/before).
+Evaluate the learner's utterance for clarity, workplace grammar, polite tone, and task completion.
+In "better_phrasing", upgrade casual phrasing to higher-scoring TOEIC business English when helpful.
+In "suggested_hints", give 3 concise, natural TOEIC-style responses the learner can speak immediately.
+"""
+
 _MAX_AUDIO_BYTES = 10 * 1024 * 1024  # 10 MB limit for single speech turn
 _ALLOWED_AUDIO_EXTS = {".webm", ".wav", ".mp3", ".ogg", ".m4a", ".mp4", ".flac", ".mpeg", ".mpga"}
 
@@ -392,6 +401,12 @@ async def _complete_turn(
                 "Offer distinct short answer options including a different choice. "
                 "Never assign the example answer to the learner."
             )
+        custom_parts = [scenario.system_prompt or ""]
+        if scenario.toeic_topic or scenario.toeic_part:
+            custom_parts.append(TOEIC_COACH_PROMPT)
+        if guided:
+            custom_parts.append(BEGINNER_GUIDE)
+        custom_prompt = "\n".join(p for p in custom_parts if p.strip()) or None
         ai_data = await gemini_service.generate_turn_response(
             user_text=user_text,
             scenario_context=context,
@@ -401,8 +416,7 @@ async def _complete_turn(
             conversation_history=history,
             goals=scenario.goals or [],
             target_vocabularies=target_vocabularies,
-            custom_system_prompt=((scenario.system_prompt or "") + "\n" + BEGINNER_GUIDE
-                                  if guided else scenario.system_prompt),
+            custom_system_prompt=custom_prompt,
             scenario_id=scenario.id,
             scenario_title=scenario.title,
             turn_index=turn_index,

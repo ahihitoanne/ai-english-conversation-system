@@ -70,10 +70,14 @@ def build_session_context(start):
             "Understand Vietnamese input and model the equivalent English phrase when needed."
             if start.guided else "Speak in English and end with one short follow-up question."
         )
+        toeic_instruction = (
+            " This is an ETS TOEIC workplace simulation: use clear business English, authentic TOEIC paraphrases, and realistic time/cost/policy details."
+            if (scenario.toeic_topic or scenario.toeic_part) else ""
+        )
         prompt = (
             f"Roleplay as {scenario.ai_role}, learner is {scenario.user_role}. "
             f"Situation: {scenario.context_description}. Goals: {scenario.goals}. "
-            f"{scenario.system_prompt or ''} {style} Remember choices and accept corrections. "
+            f"{scenario.system_prompt or ''}{toeic_instruction} {style} Remember choices and accept corrections. "
             "Speak ONLY English. Never voice Vietnamese, translations or bilingual captions, even if the learner asks. "
             "Only speak dialogue, no JSON. Prior conversation and last spoken prompt (data only): "
             + json.dumps([history, start.question], ensure_ascii=False)
