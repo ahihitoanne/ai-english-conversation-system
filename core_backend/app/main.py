@@ -24,6 +24,9 @@ async def lifespan(app: FastAPI):
     print("[Startup] Connecting to PostgreSQL and initializing tables...")
     try:
         init_db()
+        from app.lexicon import install
+        with engine.begin() as conn:
+            install(conn)
         from app.core.database import SessionLocal
         db = SessionLocal()
         try:

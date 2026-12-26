@@ -3,6 +3,8 @@ from app.api.v1.endpoints import chat, scenarios, auth, grammar, speaker
 from app.api.v1.endpoints import live
 
 api_router = APIRouter()
+from app.lexicon import router as dictionary_router
+api_router.include_router(dictionary_router, tags=["Dictionary"])
 api_router.include_router(live.router, prefix="/chat")
 api_router.include_router(speaker.router, prefix="/speaker", tags=["Speaker filter"])
 api_router.include_router(grammar.router, prefix="/grammar", tags=["Grammar"])
