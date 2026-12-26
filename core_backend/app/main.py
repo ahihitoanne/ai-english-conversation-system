@@ -28,6 +28,9 @@ async def lifespan(app: FastAPI):
         db = SessionLocal()
         try:
             seed_default_scenarios(db)
+            from app.catalog_upgrade import upgrade
+            upgrade(db)
+            db.commit()
         finally:
             db.close()
         print("[Startup] PostgreSQL database initialized and seeded successfully!")

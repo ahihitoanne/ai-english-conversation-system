@@ -56,6 +56,7 @@ services:
       - LANGUAGETOOL_URL=http://languagetool:8081
     volumes:
       - ./core_backend/app:/app/core_backend/app
+      - ./core_backend/data:/app/core_backend/data:ro
       - ./core_backend/test_sprint1_sprint2.py:/app/core_backend/test_sprint1_sprint2.py
       - ./core_backend/test_sprint3.py:/app/core_backend/test_sprint3.py
       - ./core_backend/test_sprint4.py:/app/core_backend/test_sprint4.py

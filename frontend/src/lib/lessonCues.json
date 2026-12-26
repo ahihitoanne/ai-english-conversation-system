@@ -1,0 +1,402 @@
+{
+  "Order a burger or meal combo": [
+    "Gọi một phần ăn",
+    "I'd like a burger combo."
+  ],
+  "Choose a side dish and drink": [
+    "Chọn món phụ và đồ uống",
+    "Fries and a soft drink, please."
+  ],
+  "Say whether you will eat here or take away": [
+    "Chọn ăn tại chỗ hoặc mang đi",
+    "For here, please."
+  ],
+  "Ask for the total price and pay": [
+    "Hỏi tổng tiền và thanh toán",
+    "What's the total? I'll pay in cash."
+  ],
+  "Ask politely how to get to the train station": [
+    "Hỏi đường đến ga tàu",
+    "Excuse me, how do I get to the train station?"
+  ],
+  "Confirm which way to turn": [
+    "Xác nhận hướng rẽ",
+    "Do I turn left here?"
+  ],
+  "Ask how long it takes on foot": [
+    "Hỏi thời gian đi bộ",
+    "How long does it take on foot?"
+  ],
+  "Thank the local resident": [
+    "Cảm ơn người chỉ đường",
+    "Thank you for your help!"
+  ],
+  "Say your name and where you are from": [
+    "Nói tên và quê quán",
+    "Hi, I'm Linh. I'm from Hue."
+  ],
+  "Mention your major or job": [
+    "Giới thiệu ngành học hoặc công việc",
+    "My major is computer science."
+  ],
+  "Ask your classmate a friendly question": [
+    "Đặt câu hỏi làm quen",
+    "Is this your first day too?"
+  ],
+  "Share one hobby you enjoy": [
+    "Chia sẻ sở thích",
+    "My favorite hobby is painting."
+  ],
+  "Ask for a type of fruit and its quantity": [
+    "Nói loại quả và số lượng",
+    "A kilo of mangoes, please."
+  ],
+  "Ask how much one kilogram costs": [
+    "Hỏi giá một ký",
+    "How much is a kilo?"
+  ],
+  "Check if the fruit is fresh and sweet": [
+    "Hỏi độ tươi và vị ngọt",
+    "Are these fresh and sweet?"
+  ],
+  "Pay and say goodbye": [
+    "Thanh toán và chào tạm biệt",
+    "Here's the money. Have a nice day!"
+  ],
+  "Say how many people are in your group": [
+    "Nói số người trong nhóm",
+    "A table for two, please."
+  ],
+  "Ask for a table inside or near the window": [
+    "Chọn vị trí ngồi",
+    "Can we have a window seat?"
+  ],
+  "Ask to see the menu": [
+    "Xin thực đơn",
+    "Can I see the menu?"
+  ],
+  "Order a glass of water while waiting": [
+    "Gọi nước trong lúc chờ",
+    "Can I have some water while I wait?"
+  ],
+  "Give your reservation name and duration of stay": [
+    "Nêu tên đặt phòng và số đêm",
+    "I have a reservation for two nights under Tran."
+  ],
+  "Confirm room type and breakfast inclusion": [
+    "Xác nhận loại phòng và bữa sáng",
+    "Does the double room include breakfast?"
+  ],
+  "Ask for the Wi-Fi password": [
+    "Hỏi mật khẩu Wi-Fi",
+    "What's the Wi-Fi password?"
+  ],
+  "Ask what time check-out is": [
+    "Hỏi giờ trả phòng",
+    "What time is check-out?"
+  ],
+  "Ask which aisle has pasta or cooking oil": [
+    "Hỏi quầy bán mì hoặc dầu ăn",
+    "Which aisle has pasta?"
+  ],
+  "Check the expiry date or ask about organic options": [
+    "Kiểm tra hạn dùng hoặc hỏi hàng hữu cơ",
+    "Where is the expiry date?"
+  ],
+  "Ask if there is any promotion today": [
+    "Hỏi chương trình khuyến mãi",
+    "Are there any special offers today?"
+  ],
+  "Choose a reusable bag and pay at checkout": [
+    "Chọn túi và thanh toán",
+    "I'll take a reusable bag and pay by card."
+  ],
+  "Describe simple symptoms such as cough or sore throat": [
+    "Mô tả triệu chứng đơn giản",
+    "I have a sore throat and a cough."
+  ],
+  "Mention if you have any drug allergies": [
+    "Nêu tiền sử dị ứng thuốc",
+    "I have an allergy to penicillin."
+  ],
+  "Ask how often to take the medicine": [
+    "Hỏi tần suất dùng thuốc",
+    "How often should I take this tablet?"
+  ],
+  "Ask whether it makes you sleepy": [
+    "Hỏi thuốc có gây buồn ngủ không",
+    "Will this make me drowsy?"
+  ],
+  "Agree on a time that works for both of you": [
+    "Thống nhất thời gian rảnh",
+    "Are you free on Saturday afternoon?"
+  ],
+  "Suggest an activity or restaurant": [
+    "Đề xuất hoạt động hoặc quán ăn",
+    "Let's go to the movie theater."
+  ],
+  "Confirm the exact meeting spot": [
+    "Chốt địa điểm gặp mặt",
+    "Let's meet by the main entrance."
+  ],
+  "Offer to buy the tickets or snacks": [
+    "Đề nghị mua vé hoặc đồ ăn",
+    "I can book tickets for us."
+  ],
+  "Give the topic or title of the book you need": [
+    "Nêu tên hoặc chủ đề cuốn sách",
+    "I need a book about modern art."
+  ],
+  "Ask where the section is located": [
+    "Hỏi vị trí kệ sách",
+    "Which shelf is it on?"
+  ],
+  "Ask how long you can borrow the book": [
+    "Hỏi thời hạn mượn",
+    "How long can I borrow it?"
+  ],
+  "Ask if you can renew it online": [
+    "Hỏi cách gia hạn trực tuyến",
+    "Can I renew it online?"
+  ],
+  "Explain clearly what defect the product has": [
+    "Mô tả lỗi sản phẩm",
+    "The charging port seems defective."
+  ],
+  "Show proof of purchase or state when you bought it": [
+    "Xuất trình hóa đơn hoặc nêu ngày mua",
+    "Here's my receipt from yesterday."
+  ],
+  "Request either a replacement or a full refund": [
+    "Yêu cầu đổi hàng hoặc hoàn tiền",
+    "Could I get a full refund?"
+  ],
+  "Confirm how long the warranty or refund takes": [
+    "Hỏi thời hạn bảo hành hoặc hoàn tiền",
+    "How long will the refund take?"
+  ],
+  "Describe your symptoms and when they started": [
+    "Nêu triệu chứng và thời điểm khởi phát",
+    "The fatigue started three days ago."
+  ],
+  "Rate your pain or fever level": [
+    "Nêu mức độ đau hoặc sốt",
+    "My temperature was 38 degrees last night."
+  ],
+  "Mention any medicine you already took": [
+    "Kể tên thuốc đã dùng",
+    "I took a painkiller this morning."
+  ],
+  "Ask about recovery time and follow-up advice": [
+    "Hỏi thời gian hồi phục và tái khám",
+    "When should I come back for a follow-up?"
+  ],
+  "State your destination and travel dates": [
+    "Nêu điểm đến và ngày đi",
+    "I'd like a round-trip ticket to Hue for next weekend."
+  ],
+  "Choose between a sleeper berth or soft seat": [
+    "Chọn giường nằm hoặc ghế mềm",
+    "I'd prefer a sleeper cabin."
+  ],
+  "Ask about the ticket cancellation or change policy": [
+    "Hỏi điều kiện đổi trả vé",
+    "Can I reschedule without paying a fee?"
+  ],
+  "Confirm the platform number and boarding time": [
+    "Xác nhận sân ga và giờ lên tàu",
+    "Which platform should I go to, and when?"
+  ],
+  "Propose which section you will take ownership of": [
+    "Nhận phụ trách một phần dự án",
+    "I can take charge of the slide deck."
+  ],
+  "Agree on a realistic internal deadline": [
+    "Chốt hạn nội bộ khả thi",
+    "Can we set Friday as our first milestone?"
+  ],
+  "Suggest a quick rehearsal before presentation day": [
+    "Đề nghị tập thuyết trình trước",
+    "Let's have a rehearsal on Monday."
+  ],
+  "Clarify how to share and combine the files": [
+    "Thống nhất cách chia sẻ và ghép tệp",
+    "Let's combine our files in a shared folder."
+  ],
+  "Express genuine enthusiasm for the role first": [
+    "Thể hiện sự hào hứng với vị trí",
+    "I'm excited about the chance to join your team."
+  ],
+  "Propose a higher salary backed by your skills or market range": [
+    "Đề xuất mức lương kèm căn cứ",
+    "Given my experience, could we revisit the base salary?"
+  ],
+  "Discuss hybrid work or learning budget benefits": [
+    "Trao đổi chế độ làm việc hoặc đào tạo",
+    "Is hybrid work an option after probation?"
+  ],
+  "Confirm the final timeline to sign the offer": [
+    "Xác nhận hạn ký thư mời",
+    "When do you need my signed offer?"
+  ],
+  "Summarize the root cause clearly without excessive jargon": [
+    "Giải thích nguyên nhân dễ hiểu",
+    "The root cause was a failed update."
+  ],
+  "Estimate how many users are impacted": [
+    "Ước tính số người bị ảnh hưởng",
+    "We estimate the impact at around 200 users."
+  ],
+  "Propose a short-term workaround or rollback plan": [
+    "Đề xuất giải pháp tạm thời",
+    "A rollback would restore service today."
+  ],
+  "Give a realistic timeline for the permanent fix": [
+    "Nêu thời hạn sửa lỗi triệt để",
+    "We expect to test the permanent fix by Friday."
+  ],
+  "Explain calmly how the delay affects your connection": [
+    "Giải thích nguy cơ lỡ chuyến nối tiếp",
+    "I'll miss my connecting flight because of this delay."
+  ],
+  "Request rebooking on the next available flight": [
+    "Đề nghị đổi sang chuyến gần nhất",
+    "Could you help with rebooking on the next flight?"
+  ],
+  "Ask about meal vouchers or hotel accommodation": [
+    "Hỏi phiếu ăn hoặc chỗ nghỉ",
+    "Could you provide a meal voucher?"
+  ],
+  "Request written confirmation for travel insurance": [
+    "Xin xác nhận để làm bảo hiểm",
+    "Could I get written confirmation for my insurer?"
+  ],
+  "State the research gap and project objective concisely": [
+    "Nêu khoảng trống và mục tiêu nghiên cứu",
+    "My project addresses a research gap in rural education."
+  ],
+  "Justify your choice of architecture or dataset": [
+    "Giải thích lựa chọn kiến trúc hoặc dữ liệu",
+    "This dataset reflects the population we want to study."
+  ],
+  "Explain how you will measure evaluation metrics": [
+    "Trình bày cách đo hiệu quả",
+    "We'll compare accuracy against a published benchmark."
+  ],
+  "Address a concern about limited timeline or resources": [
+    "Xử lý hạn chế về thời gian hoặc nguồn lực",
+    "We can narrow the scope to one district."
+  ],
+  "Ask what the abnormal numbers mean for your health": [
+    "Hỏi ý nghĩa chỉ số bất thường",
+    "What does this elevated result mean for me?"
+  ],
+  "Discuss your current diet and weekly exercise routine": [
+    "Mô tả chế độ ăn và vận động",
+    "I try to eat a balanced diet and walk every day."
+  ],
+  "Clarify whether medication is required right now": [
+    "Hỏi có cần dùng thuốc ngay không",
+    "Do I need medication at this stage?"
+  ],
+  "Agree on a concrete three-month retest plan": [
+    "Chốt kế hoạch xét nghiệm lại",
+    "Can we schedule a retest in three months?"
+  ],
+  "Challenge the proposed SLA uptime and penalty credits": [
+    "Trao đổi cam kết vận hành và bồi hoàn",
+    "Could the SLA specify credits for prolonged downtime?"
+  ],
+  "Negotiate explicit data privacy and zero-training clauses": [
+    "Thỏa thuận quyền riêng tư và giới hạn huấn luyện AI",
+    "We need a clause barring model training on our data."
+  ],
+  "Leverage annual commitment to seek tiered discounts": [
+    "Đề nghị chiết khấu theo cam kết năm",
+    "What volume discount could an annual commitment secure?"
+  ],
+  "Define a clean exit and data-portability transition clause": [
+    "Làm rõ điều khoản chấm dứt và chuyển dữ liệu",
+    "The termination clause must guarantee data portability."
+  ],
+  "Articulate a clear competitive moat and differentiation": [
+    "Giải thích lợi thế khó sao chép",
+    "Our distribution network gives us a competitive moat."
+  ],
+  "Defend unit economics and API cost per active learner": [
+    "Bảo vệ hiệu quả kinh tế trên mỗi người học",
+    "Our unit economics account for API costs per active learner."
+  ],
+  "Outline a realistic go-to-market acquisition strategy": [
+    "Nêu chiến lược thu hút khách hàng",
+    "University partnerships could reduce acquisition cost."
+  ],
+  "Address key execution risks transparently": [
+    "Trình bày rủi ro triển khai",
+    "Slow adoption could shorten our runway."
+  ],
+  "Present a nuanced thesis balancing innovation and integrity": [
+    "Cân bằng đổi mới và liêm chính học thuật",
+    "AI can support learning without undermining academic integrity."
+  ],
+  "Cite concrete risks such as over-reliance or algorithmic bias": [
+    "Nêu rủi ro cụ thể",
+    "Algorithmic bias can distort automated feedback."
+  ],
+  "Propose practical assessment redesigns instead of outright bans": [
+    "Đề xuất đổi cách đánh giá thay cho cấm AI",
+    "Oral defenses could reveal how students reason."
+  ],
+  "Rebut a counterargument respectfully with evidence": [
+    "Phản biện lịch sự bằng dẫn chứng",
+    "I see your concern, but our pilot showed higher participation."
+  ],
+  "Separate confirmed facts from unverified hypotheses": [
+    "Phân biệt sự kiện và giả thuyết",
+    "We confirmed the outage, but overload remains a hypothesis."
+  ],
+  "Recommend whether and how to issue external communication": [
+    "Đề xuất cách thông báo ra bên ngoài",
+    "We should publish an update describing the blast radius."
+  ],
+  "Coordinate ownership across engineering, security, and support": [
+    "Phân công các nhóm xử lý",
+    "Engineering owns mitigation while support handles updates."
+  ],
+  "Commit to a disciplined post-incident review cadence": [
+    "Cam kết lịch rà soát sau sự cố",
+    "Let's agree on a weekly review cadence."
+  ],
+  "Articulate patient consent and encryption requirements": [
+    "Nêu yêu cầu đồng thuận và mã hóa",
+    "We require informed consent and encryption at rest."
+  ],
+  "Distinguish temporary in-memory processing from retention": [
+    "Phân biệt xử lý tạm thời và lưu trữ",
+    "Processing is ephemeral unless a clinician saves the record."
+  ],
+  "Weigh clinician efficiency gains against breach liability": [
+    "Cân nhắc hiệu quả và trách nhiệm khi rò rỉ",
+    "Time savings must justify the potential cost of a breach."
+  ],
+  "Propose a gated pilot program with measurable safeguards": [
+    "Đề xuất thử nghiệm có tiêu chí kiểm soát",
+    "Let's require a complete audit trail before expanding the pilot."
+  ],
+  "Diagnose the discrepancy between the manifest and invoice": [
+    "Tìm chênh lệch giữa vận đơn và hóa đơn",
+    "The manifest lists two more units than the invoice."
+  ],
+  "Negotiate expedited clearance documentation steps": [
+    "Thương lượng thủ tục thông quan nhanh",
+    "Would a revised invoice allow expedited clearance?"
+  ],
+  "Evaluate contingency shipping or local rental alternatives": [
+    "Đánh giá phương án vận chuyển hoặc thuê tại chỗ",
+    "Local rental is a viable contingency if shipping stalls."
+  ],
+  "Establish preventive checks for future international shipments": [
+    "Đề xuất kiểm tra phòng ngừa",
+    "We should reconcile both documents before each shipment."
+  ]
+}

@@ -1,6 +1,6 @@
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import func, or_
 from app.core.database import get_db
 from app.core.security import get_password_hash
@@ -53,7 +53,7 @@ def _build_topic_schema(db: Session, topic: Topic) -> TopicSchema:
     )
 
 
-@router.get("", response_model=List[ScenarioSchema])
+@router.get("", response_model=List[ScenarioSchema], response_model_exclude={"__all__": {"system_prompt"}})
 def get_all_scenarios(
     category: Optional[str] = Query(None, description="Filter by category: Daily Life, Professional, Travel"),
     difficulty: Optional[str] = Query(None, description="Filter by CEFR difficulty: A1, A2, B1, B2, C1"),
@@ -73,7 +73,9 @@ def get_all_scenarios(
         kw = f"%{search.strip()}%"
         query = query.filter(or_(Scenario.title.ilike(kw), Scenario.context_description.ilike(kw)))
 
-    return query.order_by(Scenario.id.asc()).all()
+    return query.options(selectinload(Scenario.vocabulary_items)).order_by(
+        Scenario.difficulty_level, Scenario.category, Scenario.title, Scenario.id
+    ).all()
 
 
 @router.get("/admin", response_model=List[ScenarioSchema])
@@ -106,7 +108,7 @@ def get_admin_scenarios(
     return query.order_by(Scenario.id.asc()).all()
 
 
-@router.get("/{scenario_id}", response_model=ScenarioSchema)
+@router.get("/{scenario_id}", response_model=ScenarioSchema, response_model_exclude={"system_prompt"})
 def get_scenario_by_id(scenario_id: int, db: Session = Depends(get_db)):
     """
     US02 / US03 - Retrieve complete scenario details including 6 goals and target vocabulary.

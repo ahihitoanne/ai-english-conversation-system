@@ -1,0 +1,1232 @@
+[
+  {
+    "title": "Talking About Family",
+    "category": "Social",
+    "difficulty_level": "A1",
+    "user_role": "Student",
+    "ai_role": "Classmate",
+    "initial_ai_message": "Who do you live with?",
+    "context_description": "Talking About Family. You are the student speaking with a classmate. Describe your household.",
+    "goals": [
+      "Describe your household",
+      "Introduce a sibling",
+      "Say where your parents live",
+      "Ask about a sibling"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "family",
+        "meaning_vi": "gia đình",
+        "ipa": "/ˈfæməli/",
+        "example_sentence": "There are four people in my family."
+      },
+      {
+        "word": "sister",
+        "meaning_vi": "chị hoặc em gái",
+        "ipa": "/ˈsɪstər/",
+        "example_sentence": "My sister is ten."
+      },
+      {
+        "word": "parents",
+        "meaning_vi": "bố mẹ",
+        "ipa": "/ˈperənts/",
+        "example_sentence": "My parents live in Hue."
+      },
+      {
+        "word": "brother",
+        "meaning_vi": "anh hoặc em trai",
+        "ipa": "/ˈbrʌðər/",
+        "example_sentence": "Do you have a brother?"
+      }
+    ]
+  },
+  {
+    "title": "Taking the Bus to Campus",
+    "category": "Transport",
+    "difficulty_level": "A1",
+    "user_role": "Student",
+    "ai_role": "Local Resident",
+    "initial_ai_message": "Where do you need to go?",
+    "context_description": "Taking the Bus to Campus. You are the student speaking with a local resident. Ask which bus to take.",
+    "goals": [
+      "Ask which bus to take",
+      "Find the nearest stop",
+      "Ask about the fare",
+      "Ask for change"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "bus",
+        "meaning_vi": "xe buýt",
+        "ipa": "/bʌs/",
+        "example_sentence": "Which bus goes to campus?"
+      },
+      {
+        "word": "stop",
+        "meaning_vi": "điểm dừng",
+        "ipa": "/stɑp/",
+        "example_sentence": "Where is the nearest stop?"
+      },
+      {
+        "word": "ticket",
+        "meaning_vi": "vé",
+        "ipa": "/ˈtɪkɪt/",
+        "example_sentence": "How much is a ticket?"
+      },
+      {
+        "word": "change",
+        "meaning_vi": "tiền thừa",
+        "ipa": "/tʃeɪndʒ/",
+        "example_sentence": "Can I get some change?"
+      }
+    ]
+  },
+  {
+    "title": "Showing a Friend Around Your Home",
+    "category": "Housing",
+    "difficulty_level": "A1",
+    "user_role": "Student",
+    "ai_role": "Friend",
+    "initial_ai_message": "Can you show me around?",
+    "context_description": "Showing a Friend Around Your Home. You are the student speaking with a friend. Show where you cook.",
+    "goals": [
+      "Show where you cook",
+      "Describe your bedroom",
+      "Point out the view",
+      "Offer your friend a seat"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "kitchen",
+        "meaning_vi": "nhà bếp",
+        "ipa": "/ˈkɪtʃən/",
+        "example_sentence": "This is our kitchen."
+      },
+      {
+        "word": "bedroom",
+        "meaning_vi": "phòng ngủ",
+        "ipa": "/ˈbɛdruːm/",
+        "example_sentence": "My bedroom is small."
+      },
+      {
+        "word": "window",
+        "meaning_vi": "cửa sổ",
+        "ipa": "/ˈwɪndoʊ/",
+        "example_sentence": "Look out the window!"
+      },
+      {
+        "word": "chair",
+        "meaning_vi": "ghế",
+        "ipa": "/tʃer/",
+        "example_sentence": "You can sit on this chair."
+      }
+    ]
+  },
+  {
+    "title": "Your First Morning at Work",
+    "category": "Professional",
+    "difficulty_level": "A1",
+    "user_role": "Intern",
+    "ai_role": "Team Member",
+    "initial_ai_message": "Welcome! Are you new here?",
+    "context_description": "Your First Morning at Work. You are the intern speaking with a team member. Introduce yourself at work.",
+    "goals": [
+      "Introduce yourself at work",
+      "Find your desk",
+      "Ask about your team",
+      "Ask when to eat"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "new",
+        "meaning_vi": "mới",
+        "ipa": "/nuː/",
+        "example_sentence": "Hi, I'm new here."
+      },
+      {
+        "word": "desk",
+        "meaning_vi": "bàn làm việc",
+        "ipa": "/dɛsk/",
+        "example_sentence": "Where is my desk?"
+      },
+      {
+        "word": "team",
+        "meaning_vi": "nhóm",
+        "ipa": "/tiːm/",
+        "example_sentence": "Are you on my team?"
+      },
+      {
+        "word": "lunch",
+        "meaning_vi": "bữa trưa",
+        "ipa": "/lʌntʃ/",
+        "example_sentence": "What time is lunch?"
+      }
+    ]
+  },
+  {
+    "title": "Choosing a Sport Together",
+    "category": "Hobbies",
+    "difficulty_level": "A1",
+    "user_role": "Student",
+    "ai_role": "Friend",
+    "initial_ai_message": "What sport do you like?",
+    "context_description": "Choosing a Sport Together. You are the student speaking with a friend. Name a sport you like.",
+    "goals": [
+      "Name a sport you like",
+      "Invite a friend to play",
+      "Suggest a place to play",
+      "Agree on a day"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "football",
+        "meaning_vi": "bóng đá",
+        "ipa": "/ˈfʊtbɔl/",
+        "example_sentence": "I like football."
+      },
+      {
+        "word": "play",
+        "meaning_vi": "chơi",
+        "ipa": "/pleɪ/",
+        "example_sentence": "Do you want to play?"
+      },
+      {
+        "word": "park",
+        "meaning_vi": "công viên",
+        "ipa": "/pɑrk/",
+        "example_sentence": "Let's go to the park."
+      },
+      {
+        "word": "tomorrow",
+        "meaning_vi": "ngày mai",
+        "ipa": "/təˈmɑroʊ/",
+        "example_sentence": "See you tomorrow!"
+      }
+    ]
+  },
+  {
+    "title": "Buying Breakfast at a Bakery",
+    "category": "Food",
+    "difficulty_level": "A1",
+    "user_role": "Customer",
+    "ai_role": "Cashier",
+    "initial_ai_message": "Good morning! What would you like?",
+    "context_description": "Buying Breakfast at a Bakery. You are the customer speaking with a cashier. Choose something to eat.",
+    "goals": [
+      "Choose something to eat",
+      "Add a drink",
+      "Ask for a bag",
+      "Choose how to pay"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "bread",
+        "meaning_vi": "bánh mì",
+        "ipa": "/brɛd/",
+        "example_sentence": "I'd like some bread."
+      },
+      {
+        "word": "milk",
+        "meaning_vi": "sữa",
+        "ipa": "/mɪlk/",
+        "example_sentence": "Can I have some milk?"
+      },
+      {
+        "word": "bag",
+        "meaning_vi": "túi",
+        "ipa": "/bæɡ/",
+        "example_sentence": "Can I have a bag?"
+      },
+      {
+        "word": "cash",
+        "meaning_vi": "tiền mặt",
+        "ipa": "/kæʃ/",
+        "example_sentence": "I'll pay in cash."
+      }
+    ]
+  },
+  {
+    "title": "Opening a Student Account",
+    "category": "Banking",
+    "difficulty_level": "A2",
+    "user_role": "Student",
+    "ai_role": "Bank Clerk",
+    "initial_ai_message": "What kind of account do you need?",
+    "context_description": "Opening a Student Account. You are the student speaking with a bank clerk. Explain why you came to the bank.",
+    "goals": [
+      "Explain why you came to the bank",
+      "Show your identification",
+      "Ask about monthly fees",
+      "Ask when the card will arrive"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "account",
+        "meaning_vi": "tài khoản",
+        "ipa": "/əˈkaʊnt/",
+        "example_sentence": "I need a student account."
+      },
+      {
+        "word": "student ID",
+        "meaning_vi": "thẻ sinh viên",
+        "ipa": "/ˈstuːdənt aɪ ˈdiː/",
+        "example_sentence": "Here is my student ID."
+      },
+      {
+        "word": "fee",
+        "meaning_vi": "phí",
+        "ipa": "/fiː/",
+        "example_sentence": "Is there a monthly fee?"
+      },
+      {
+        "word": "card",
+        "meaning_vi": "thẻ",
+        "ipa": "/kɑrd/",
+        "example_sentence": "When will I get my card?"
+      }
+    ]
+  },
+  {
+    "title": "Looking for a Room Near Campus",
+    "category": "Housing",
+    "difficulty_level": "A2",
+    "user_role": "Student",
+    "ai_role": "Landlord",
+    "initial_ai_message": "What kind of room are you looking for?",
+    "context_description": "Looking for a Room Near Campus. You are the student speaking with a landlord. Ask about monthly rent.",
+    "goals": [
+      "Ask about monthly rent",
+      "Describe your ideal room",
+      "Check the deposit amount",
+      "Suggest a move-in date"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "rent",
+        "meaning_vi": "tiền thuê",
+        "ipa": "/rɛnt/",
+        "example_sentence": "How much is the rent?"
+      },
+      {
+        "word": "quiet",
+        "meaning_vi": "yên tĩnh",
+        "ipa": "/ˈkwaɪət/",
+        "example_sentence": "I need a quiet room."
+      },
+      {
+        "word": "deposit",
+        "meaning_vi": "tiền đặt cọc",
+        "ipa": "/dɪˈpɑzɪt/",
+        "example_sentence": "How much is the deposit?"
+      },
+      {
+        "word": "move in",
+        "meaning_vi": "dọn vào",
+        "ipa": "/muːv ɪn/",
+        "example_sentence": "Can I move in on Friday?"
+      }
+    ]
+  },
+  {
+    "title": "Swapping a Weekend Shift",
+    "category": "Professional",
+    "difficulty_level": "A2",
+    "user_role": "Team Member",
+    "ai_role": "Team Member",
+    "initial_ai_message": "You wanted to change your hours?",
+    "context_description": "Swapping a Weekend Shift. You are the team member speaking with a team member. Identify your current shift.",
+    "goals": [
+      "Identify your current shift",
+      "Explain a schedule conflict",
+      "Request a swap",
+      "Offer another day"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "shift",
+        "meaning_vi": "ca làm",
+        "ipa": "/ʃɪft/",
+        "example_sentence": "I have the morning shift."
+      },
+      {
+        "word": "exam",
+        "meaning_vi": "kỳ thi",
+        "ipa": "/ɪɡˈzæm/",
+        "example_sentence": "I have an exam that day."
+      },
+      {
+        "word": "swap",
+        "meaning_vi": "đổi cho nhau",
+        "ipa": "/swɑp/",
+        "example_sentence": "Can we swap shifts?"
+      },
+      {
+        "word": "instead",
+        "meaning_vi": "thay vào đó",
+        "ipa": "/ɪnˈstɛd/",
+        "example_sentence": "I can work on Sunday instead."
+      }
+    ]
+  },
+  {
+    "title": "Getting Online at the Library",
+    "category": "Technology",
+    "difficulty_level": "A2",
+    "user_role": "Student",
+    "ai_role": "Librarian",
+    "initial_ai_message": "Do you need help with your laptop?",
+    "context_description": "Getting Online at the Library. You are the student speaking with a librarian. Ask about network access.",
+    "goals": [
+      "Ask about network access",
+      "Ask for the guest password",
+      "Report a connection problem",
+      "Confirm the fix"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "Wi-Fi",
+        "meaning_vi": "mạng không dây",
+        "ipa": "/ˈwaɪ faɪ/",
+        "example_sentence": "Is there free Wi-Fi here?"
+      },
+      {
+        "word": "password",
+        "meaning_vi": "mật khẩu",
+        "ipa": "/ˈpæswɜrd/",
+        "example_sentence": "What is the guest password?"
+      },
+      {
+        "word": "connect",
+        "meaning_vi": "kết nối",
+        "ipa": "/kəˈnɛkt/",
+        "example_sentence": "I still can't connect."
+      },
+      {
+        "word": "works",
+        "meaning_vi": "hoạt động được",
+        "ipa": "/wɜrks/",
+        "example_sentence": "It works now, thanks!"
+      }
+    ]
+  },
+  {
+    "title": "Inviting a Friend to a Birthday Party",
+    "category": "Social",
+    "difficulty_level": "A2",
+    "user_role": "Student",
+    "ai_role": "Friend",
+    "initial_ai_message": "What's happening this weekend?",
+    "context_description": "Inviting a Friend to a Birthday Party. You are the student speaking with a friend. Explain the occasion.",
+    "goals": [
+      "Explain the occasion",
+      "Invite your guest",
+      "Offer directions",
+      "Tell your friend what to bring"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "birthday",
+        "meaning_vi": "sinh nhật",
+        "ipa": "/ˈbɜrθdeɪ/",
+        "example_sentence": "It's my birthday on Saturday."
+      },
+      {
+        "word": "party",
+        "meaning_vi": "bữa tiệc",
+        "ipa": "/ˈpɑrti/",
+        "example_sentence": "Can you come to my party?"
+      },
+      {
+        "word": "address",
+        "meaning_vi": "địa chỉ",
+        "ipa": "/ˈædrɛs/",
+        "example_sentence": "I'll send you the address."
+      },
+      {
+        "word": "bring",
+        "meaning_vi": "mang theo",
+        "ipa": "/brɪŋ/",
+        "example_sentence": "Please bring a jacket."
+      }
+    ]
+  },
+  {
+    "title": "Joining a Photography Club",
+    "category": "Hobbies",
+    "difficulty_level": "A2",
+    "user_role": "Student",
+    "ai_role": "Club Leader",
+    "initial_ai_message": "Have you tried photography before?",
+    "context_description": "Joining a Photography Club. You are the student speaking with a club leader. Describe your experience.",
+    "goals": [
+      "Describe your experience",
+      "Ask about equipment",
+      "Request a loan",
+      "Ask how to sign up"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "beginner",
+        "meaning_vi": "người mới bắt đầu",
+        "ipa": "/bɪˈɡɪnər/",
+        "example_sentence": "I'm a beginner."
+      },
+      {
+        "word": "camera",
+        "meaning_vi": "máy ảnh",
+        "ipa": "/ˈkæmərə/",
+        "example_sentence": "Do I need a camera?"
+      },
+      {
+        "word": "borrow",
+        "meaning_vi": "mượn",
+        "ipa": "/ˈbɑroʊ/",
+        "example_sentence": "Can I borrow one?"
+      },
+      {
+        "word": "join",
+        "meaning_vi": "tham gia",
+        "ipa": "/dʒɔɪn/",
+        "example_sentence": "How can I join the club?"
+      }
+    ]
+  },
+  {
+    "title": "Sharing Chores with a Roommate",
+    "category": "Daily Life",
+    "difficulty_level": "B1",
+    "user_role": "Student",
+    "ai_role": "Roommate",
+    "initial_ai_message": "How should we split the housework?",
+    "context_description": "Sharing Chores with a Roommate. You are the student speaking with a roommate. Identify a problem with chores.",
+    "goals": [
+      "Identify a problem with chores",
+      "Choose a task to take on",
+      "Suggest sharing a task",
+      "Confirm a weekly plan"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "chores",
+        "meaning_vi": "việc nhà",
+        "ipa": "/tʃɔrz/",
+        "example_sentence": "I do most of the chores."
+      },
+      {
+        "word": "laundry",
+        "meaning_vi": "việc giặt giũ",
+        "ipa": "/ˈlɔndri/",
+        "example_sentence": "I can do the laundry."
+      },
+      {
+        "word": "take turns",
+        "meaning_vi": "thay phiên nhau",
+        "ipa": "/teɪk tɜrnz/",
+        "example_sentence": "Let's take turns cooking."
+      },
+      {
+        "word": "schedule",
+        "meaning_vi": "lịch trình",
+        "ipa": "/ˈskɛdʒuːl/",
+        "example_sentence": "I'll put the schedule on the fridge."
+      }
+    ]
+  },
+  {
+    "title": "Correcting a Restaurant Order",
+    "category": "Food",
+    "difficulty_level": "B1",
+    "user_role": "Customer",
+    "ai_role": "Server",
+    "initial_ai_message": "How is your meal so far?",
+    "context_description": "Correcting a Restaurant Order. You are the customer speaking with a server. Point out a mix-up politely.",
+    "goals": [
+      "Point out a mix-up politely",
+      "Clarify the original dish",
+      "Request a new dish",
+      "Check the final charge"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "order",
+        "meaning_vi": "đơn gọi món",
+        "ipa": "/ˈɔrdər/",
+        "example_sentence": "I think this is the wrong order."
+      },
+      {
+        "word": "vegetarian",
+        "meaning_vi": "chay",
+        "ipa": "/ˌvɛdʒəˈteriən/",
+        "example_sentence": "I asked for the vegetarian noodles."
+      },
+      {
+        "word": "replacement",
+        "meaning_vi": "món thay thế",
+        "ipa": "/rɪˈpleɪsmənt/",
+        "example_sentence": "Could I get a replacement?"
+      },
+      {
+        "word": "bill",
+        "meaning_vi": "hóa đơn",
+        "ipa": "/bɪl/",
+        "example_sentence": "Could you check the bill too?"
+      }
+    ]
+  },
+  {
+    "title": "Reporting a Lost Bank Card",
+    "category": "Banking",
+    "difficulty_level": "B1",
+    "user_role": "Customer",
+    "ai_role": "Bank Clerk",
+    "initial_ai_message": "What happened to your card?",
+    "context_description": "Reporting a Lost Bank Card. You are the customer speaking with a bank clerk. Describe when the loss occurred.",
+    "goals": [
+      "Describe when the loss occurred",
+      "Request a temporary block",
+      "Flag an unfamiliar payment",
+      "Arrange a new card"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "wallet",
+        "meaning_vi": "ví tiền",
+        "ipa": "/ˈwɑlət/",
+        "example_sentence": "I lost my wallet on the bus."
+      },
+      {
+        "word": "freeze",
+        "meaning_vi": "khóa tạm thời",
+        "ipa": "/friːz/",
+        "example_sentence": "Can you freeze my card?"
+      },
+      {
+        "word": "transaction",
+        "meaning_vi": "giao dịch",
+        "ipa": "/trænˈzækʃən/",
+        "example_sentence": "I don't recognize this transaction."
+      },
+      {
+        "word": "replacement",
+        "meaning_vi": "vật thay thế",
+        "ipa": "/rɪˈpleɪsmənt/",
+        "example_sentence": "How soon can I get a replacement?"
+      }
+    ]
+  },
+  {
+    "title": "Organizing a Campus Cleanup",
+    "category": "Environment",
+    "difficulty_level": "B1",
+    "user_role": "Student",
+    "ai_role": "Club Leader",
+    "initial_ai_message": "Which area needs attention first?",
+    "context_description": "Organizing a Campus Cleanup. You are the student speaking with a club leader. Identify a dirty area.",
+    "goals": [
+      "Identify a dirty area",
+      "Suggest how to recruit help",
+      "List supplies to bring",
+      "Plan how to sort waste"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "litter",
+        "meaning_vi": "rác vứt bừa bãi",
+        "ipa": "/ˈlɪtər/",
+        "example_sentence": "There's litter around the lake."
+      },
+      {
+        "word": "volunteer",
+        "meaning_vi": "tình nguyện viên",
+        "ipa": "/ˌvɑlənˈtɪr/",
+        "example_sentence": "Each class could send a volunteer."
+      },
+      {
+        "word": "gloves",
+        "meaning_vi": "găng tay",
+        "ipa": "/ɡlʌvz/",
+        "example_sentence": "We'll need gloves and bags."
+      },
+      {
+        "word": "recycle",
+        "meaning_vi": "tái chế",
+        "ipa": "/riːˈsaɪkəl/",
+        "example_sentence": "We can recycle the plastic bottles."
+      }
+    ]
+  },
+  {
+    "title": "Recovering a Bag Left in a Taxi",
+    "category": "Transport",
+    "difficulty_level": "B1",
+    "user_role": "Traveler",
+    "ai_role": "Dispatcher",
+    "initial_ai_message": "Can you tell me about your journey?",
+    "context_description": "Recovering a Bag Left in a Taxi. You are the traveler speaking with a dispatcher. Identify the pickup location.",
+    "goals": [
+      "Identify the pickup location",
+      "Explain where the bag was left",
+      "Describe a distinctive feature",
+      "Arrange to collect the bag"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "pick up",
+        "meaning_vi": "đón khách",
+        "ipa": "/pɪk ʌp/",
+        "example_sentence": "Did your driver pick up anyone at the mall?"
+      },
+      {
+        "word": "back seat",
+        "meaning_vi": "ghế sau",
+        "ipa": "/bæk siːt/",
+        "example_sentence": "I left it on the back seat."
+      },
+      {
+        "word": "striped",
+        "meaning_vi": "có sọc",
+        "ipa": "/straɪpt/",
+        "example_sentence": "It has a striped handle."
+      },
+      {
+        "word": "collect",
+        "meaning_vi": "đến nhận",
+        "ipa": "/kəˈlɛkt/",
+        "example_sentence": "Where can I collect it?"
+      }
+    ]
+  },
+  {
+    "title": "Apologizing for Missing a Meeting",
+    "category": "Social",
+    "difficulty_level": "B1",
+    "user_role": "Student",
+    "ai_role": "Friend",
+    "initial_ai_message": "I waited for half an hour. What happened?",
+    "context_description": "Apologizing for Missing a Meeting. You are the student speaking with a friend. Acknowledge the inconvenience.",
+    "goals": [
+      "Acknowledge the inconvenience",
+      "Explain the misunderstanding",
+      "Suggest another meeting",
+      "Promise a practical change"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "sorry",
+        "meaning_vi": "xin lỗi",
+        "ipa": "/ˈsɑri/",
+        "example_sentence": "I'm sorry I kept you waiting."
+      },
+      {
+        "word": "mixed up",
+        "meaning_vi": "nhầm lẫn",
+        "ipa": "/mɪkst ʌp/",
+        "example_sentence": "I mixed up the dates."
+      },
+      {
+        "word": "reschedule",
+        "meaning_vi": "đổi lịch",
+        "ipa": "/ˌriːˈskɛdʒuːl/",
+        "example_sentence": "Can we reschedule for Friday?"
+      },
+      {
+        "word": "reminder",
+        "meaning_vi": "lời nhắc",
+        "ipa": "/rɪˈmaɪndər/",
+        "example_sentence": "I'll set a reminder next time."
+      }
+    ]
+  },
+  {
+    "title": "Negotiating a Lease Renewal",
+    "category": "Housing",
+    "difficulty_level": "B2",
+    "user_role": "Tenant",
+    "ai_role": "Landlord",
+    "initial_ai_message": "How do you feel about the proposed rent increase?",
+    "context_description": "Negotiating a Lease Renewal. You are the tenant speaking with a landlord. State your intention to renew.",
+    "goals": [
+      "State your intention to renew",
+      "Compare local rents",
+      "Raise an unresolved maintenance issue",
+      "Propose alternative terms"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "lease",
+        "meaning_vi": "hợp đồng thuê",
+        "ipa": "/liːs/",
+        "example_sentence": "I'd like to renew the lease."
+      },
+      {
+        "word": "comparable",
+        "meaning_vi": "tương đương",
+        "ipa": "/ˈkɑmpərəbəl/",
+        "example_sentence": "Comparable apartments cost less."
+      },
+      {
+        "word": "repairs",
+        "meaning_vi": "việc sửa chữa",
+        "ipa": "/rɪˈperz/",
+        "example_sentence": "The repairs are still overdue."
+      },
+      {
+        "word": "counteroffer",
+        "meaning_vi": "đề nghị đối ứng",
+        "ipa": "/ˈkaʊntərˌɔfər/",
+        "example_sentence": "My counteroffer is a two-year lease at the current rate."
+      }
+    ]
+  },
+  {
+    "title": "Disputing a Warranty Exclusion",
+    "category": "Shopping",
+    "difficulty_level": "B2",
+    "user_role": "Customer",
+    "ai_role": "Store Manager",
+    "initial_ai_message": "Why do you think the damage is covered?",
+    "context_description": "Disputing a Warranty Exclusion. You are the customer speaking with a store manager. Explain your coverage.",
+    "goals": [
+      "Explain your coverage",
+      "Describe evidence of a defect",
+      "Request an independent check",
+      "Negotiate a fallback remedy"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "warranty",
+        "meaning_vi": "bảo hành",
+        "ipa": "/ˈwɔrənti/",
+        "example_sentence": "The warranty covers manufacturing defects."
+      },
+      {
+        "word": "faulty",
+        "meaning_vi": "bị lỗi",
+        "ipa": "/ˈfɔlti/",
+        "example_sentence": "The switch was faulty on arrival."
+      },
+      {
+        "word": "inspection",
+        "meaning_vi": "việc kiểm tra",
+        "ipa": "/ɪnˈspɛkʃən/",
+        "example_sentence": "I'd like an independent inspection."
+      },
+      {
+        "word": "refund",
+        "meaning_vi": "hoàn tiền",
+        "ipa": "/ˈriːfʌnd/",
+        "example_sentence": "If repair fails, I expect a refund."
+      }
+    ]
+  },
+  {
+    "title": "Reducing Plastic at a Campus Cafe",
+    "category": "Environment",
+    "difficulty_level": "B2",
+    "user_role": "Club Leader",
+    "ai_role": "Store Manager",
+    "initial_ai_message": "How can we cut waste without losing customers?",
+    "context_description": "Reducing Plastic at a Campus Cafe. You are the club leader speaking with a store manager. Identify a source of waste.",
+    "goals": [
+      "Identify a source of waste",
+      "Present an alternative",
+      "Motivate participation",
+      "Define a measurable pilot"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "single-use",
+        "meaning_vi": "dùng một lần",
+        "ipa": "/ˈsɪŋɡəl juːs/",
+        "example_sentence": "Single-use cups fill our bins."
+      },
+      {
+        "word": "reusable",
+        "meaning_vi": "tái sử dụng được",
+        "ipa": "/riːˈjuːzəbəl/",
+        "example_sentence": "We could lend customers reusable cups."
+      },
+      {
+        "word": "incentive",
+        "meaning_vi": "biện pháp khuyến khích",
+        "ipa": "/ɪnˈsɛntɪv/",
+        "example_sentence": "A small discount could be an incentive."
+      },
+      {
+        "word": "trial",
+        "meaning_vi": "đợt thử nghiệm",
+        "ipa": "/ˈtraɪəl/",
+        "example_sentence": "Let's count returns during a two-week trial."
+      }
+    ]
+  },
+  {
+    "title": "Explaining a Data Dashboard",
+    "category": "Technology",
+    "difficulty_level": "B2",
+    "user_role": "Analyst",
+    "ai_role": "Team Member",
+    "initial_ai_message": "Why did sign-ups fall last month?",
+    "context_description": "Explaining a Data Dashboard. You are the analyst speaking with a team member. Summarize the trend.",
+    "goals": [
+      "Summarize the trend",
+      "Discuss a limitation",
+      "Offer a possible explanation",
+      "Propose a follow-up test"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "trend",
+        "meaning_vi": "xu hướng",
+        "ipa": "/trɛnd/",
+        "example_sentence": "The downward trend began in June."
+      },
+      {
+        "word": "sample",
+        "meaning_vi": "mẫu dữ liệu",
+        "ipa": "/ˈsæmpəl/",
+        "example_sentence": "Our sample excludes mobile users."
+      },
+      {
+        "word": "hypothesis",
+        "meaning_vi": "giả thuyết",
+        "ipa": "/haɪˈpɑθəsɪs/",
+        "example_sentence": "My hypothesis is that the form is too long."
+      },
+      {
+        "word": "feedback",
+        "meaning_vi": "phản hồi",
+        "ipa": "/ˈfiːdbæk/",
+        "example_sentence": "Let's gather feedback from mobile users."
+      }
+    ]
+  },
+  {
+    "title": "Resolving a Noise Complaint",
+    "category": "Daily Life",
+    "difficulty_level": "B2",
+    "user_role": "Tenant",
+    "ai_role": "Neighbor",
+    "initial_ai_message": "Your music kept us awake again. Can we talk?",
+    "context_description": "Resolving a Noise Complaint. You are the tenant speaking with a neighbor. Recognize the disturbance.",
+    "goals": [
+      "Recognize the disturbance",
+      "Explain the unexpected noise",
+      "Offer a compromise on hours",
+      "Agree on future communication"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "disturbance",
+        "meaning_vi": "sự làm phiền",
+        "ipa": "/dɪˈstɜrbəns/",
+        "example_sentence": "I apologize for the disturbance."
+      },
+      {
+        "word": "rehearsal",
+        "meaning_vi": "buổi tập",
+        "ipa": "/rɪˈhɜrsəl/",
+        "example_sentence": "Our rehearsal ran late."
+      },
+      {
+        "word": "compromise",
+        "meaning_vi": "sự thỏa hiệp",
+        "ipa": "/ˈkɑmprəmaɪz/",
+        "example_sentence": "Would finishing by eight be a fair compromise?"
+      },
+      {
+        "word": "notice",
+        "meaning_vi": "thông báo trước",
+        "ipa": "/ˈnoʊtɪs/",
+        "example_sentence": "I'll give you advance notice next time."
+      }
+    ]
+  },
+  {
+    "title": "Planning a Community Film Festival",
+    "category": "Hobbies",
+    "difficulty_level": "B2",
+    "user_role": "Organizer",
+    "ai_role": "Club Leader",
+    "initial_ai_message": "We have one screen and a limited budget. What should we show?",
+    "context_description": "Planning a Community Film Festival. You are the organizer speaking with a club leader. Define the intended viewers.",
+    "goals": [
+      "Define the intended viewers",
+      "Propose a suitable program",
+      "Suggest a source of funding",
+      "Plan for bad weather"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "audience",
+        "meaning_vi": "khán giả",
+        "ipa": "/ˈɔdiəns/",
+        "example_sentence": "Our main audience is local families."
+      },
+      {
+        "word": "screening",
+        "meaning_vi": "buổi chiếu phim",
+        "ipa": "/ˈskriːnɪŋ/",
+        "example_sentence": "I'd start with a free outdoor screening."
+      },
+      {
+        "word": "sponsor",
+        "meaning_vi": "nhà tài trợ",
+        "ipa": "/ˈspɑnsər/",
+        "example_sentence": "A local sponsor could cover equipment costs."
+      },
+      {
+        "word": "contingency",
+        "meaning_vi": "phương án dự phòng",
+        "ipa": "/kənˈtɪndʒənsi/",
+        "example_sentence": "We need a contingency plan in case of rain."
+      }
+    ]
+  },
+  {
+    "title": "Debating a Car-Free City Center",
+    "category": "Transport",
+    "difficulty_level": "C1",
+    "user_role": "Resident",
+    "ai_role": "City Planner",
+    "initial_ai_message": "Should we restrict private vehicles downtown?",
+    "context_description": "Debating a Car-Free City Center. You are the resident speaking with a city planner. Frame the transport problem.",
+    "goals": [
+      "Frame the transport problem",
+      "Anticipate an equity concern",
+      "Defend a targeted exception",
+      "Outline a gradual rollout"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "congestion",
+        "meaning_vi": "ùn tắc",
+        "ipa": "/kənˈdʒɛstʃən/",
+        "example_sentence": "Congestion is undermining local commerce."
+      },
+      {
+        "word": "accessibility",
+        "meaning_vi": "khả năng tiếp cận",
+        "ipa": "/əkˌsɛsəˈbɪləti/",
+        "example_sentence": "We must preserve accessibility for disabled residents."
+      },
+      {
+        "word": "exemption",
+        "meaning_vi": "trường hợp miễn trừ",
+        "ipa": "/ɪɡˈzɛmpʃən/",
+        "example_sentence": "A delivery exemption could protect small businesses."
+      },
+      {
+        "word": "phased",
+        "meaning_vi": "theo từng giai đoạn",
+        "ipa": "/feɪzd/",
+        "example_sentence": "A phased rollout would let us assess the impact."
+      }
+    ]
+  },
+  {
+    "title": "Challenging a Loan Proposal",
+    "category": "Banking",
+    "difficulty_level": "C1",
+    "user_role": "Founder",
+    "ai_role": "Bank Manager",
+    "initial_ai_message": "Which terms would you like to revisit?",
+    "context_description": "Challenging a Loan Proposal. You are the founder speaking with a bank manager. Question the security requirement.",
+    "goals": [
+      "Question the security requirement",
+      "Explain seasonal constraints",
+      "Request more flexible terms",
+      "Offer a reciprocal concession"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "collateral",
+        "meaning_vi": "tài sản bảo đảm",
+        "ipa": "/kəˈlætərəl/",
+        "example_sentence": "The collateral seems disproportionate to the loan."
+      },
+      {
+        "word": "cash flow",
+        "meaning_vi": "dòng tiền",
+        "ipa": "/kæʃ floʊ/",
+        "example_sentence": "Our cash flow fluctuates with seasonal demand."
+      },
+      {
+        "word": "grace period",
+        "meaning_vi": "thời gian ân hạn",
+        "ipa": "/ɡreɪs ˈpɪriəd/",
+        "example_sentence": "A grace period would ease the initial burden."
+      },
+      {
+        "word": "concession",
+        "meaning_vi": "sự nhượng bộ",
+        "ipa": "/kənˈsɛʃən/",
+        "example_sentence": "In return for that concession, we could report monthly."
+      }
+    ]
+  },
+  {
+    "title": "Mediating a Coastal Development Debate",
+    "category": "Environment",
+    "difficulty_level": "C1",
+    "user_role": "Moderator",
+    "ai_role": "Developer",
+    "initial_ai_message": "Why delay a project that could create hundreds of jobs?",
+    "context_description": "Mediating a Coastal Development Debate. You are the moderator speaking with a developer. Acknowledge economic interests.",
+    "goals": [
+      "Acknowledge economic interests",
+      "Assess long-term risks",
+      "Define a protective condition",
+      "Identify common ground"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "livelihood",
+        "meaning_vi": "sinh kế",
+        "ipa": "/ˈlaɪvlihʊd/",
+        "example_sentence": "Fishing is also a vital livelihood here."
+      },
+      {
+        "word": "irreversible",
+        "meaning_vi": "không thể đảo ngược",
+        "ipa": "/ˌɪrɪˈvɜrsəbəl/",
+        "example_sentence": "Habitat loss may be irreversible."
+      },
+      {
+        "word": "safeguard",
+        "meaning_vi": "biện pháp bảo vệ",
+        "ipa": "/ˈseɪfɡɑrd/",
+        "example_sentence": "An independent review is a necessary safeguard."
+      },
+      {
+        "word": "consensus",
+        "meaning_vi": "sự đồng thuận",
+        "ipa": "/kənˈsɛnsəs/",
+        "example_sentence": "Could we reach consensus on a smaller site?"
+      }
+    ]
+  },
+  {
+    "title": "Mediating a Dispute Between Friends",
+    "category": "Social",
+    "difficulty_level": "C1",
+    "user_role": "Mediator",
+    "ai_role": "Friend",
+    "initial_ai_message": "Why should I apologize when they broke our agreement?",
+    "context_description": "Mediating a Dispute Between Friends. You are the mediator speaking with a friend. Validate one side without taking sides.",
+    "goals": [
+      "Validate one side without taking sides",
+      "Question a hidden assumption",
+      "Separate responsibility from blame",
+      "Suggest a way to restore trust"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "perspective",
+        "meaning_vi": "góc nhìn",
+        "ipa": "/pərˈspɛktɪv/",
+        "example_sentence": "I understand your perspective on the agreement."
+      },
+      {
+        "word": "assumption",
+        "meaning_vi": "giả định",
+        "ipa": "/əˈsʌmpʃən/",
+        "example_sentence": "What led you to that assumption about their motives?"
+      },
+      {
+        "word": "accountability",
+        "meaning_vi": "trách nhiệm giải trình",
+        "ipa": "/əˌkaʊntəˈbɪləti/",
+        "example_sentence": "Accountability need not involve public blame."
+      },
+      {
+        "word": "rebuild",
+        "meaning_vi": "xây dựng lại",
+        "ipa": "/riːˈbɪld/",
+        "example_sentence": "A small commitment could help rebuild trust."
+      }
+    ]
+  },
+  {
+    "title": "Negotiating a Catering Contract",
+    "category": "Food",
+    "difficulty_level": "C1",
+    "user_role": "Organizer",
+    "ai_role": "Caterer",
+    "initial_ai_message": "What concerns do you have about our catering quote?",
+    "context_description": "Negotiating a Catering Contract. You are the organizer speaking with a caterer. Request transparent pricing.",
+    "goals": [
+      "Request transparent pricing",
+      "Set conditions for changing ingredients",
+      "Clarify responsibility for delays",
+      "Propose a contractual amendment"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "itemized",
+        "meaning_vi": "liệt kê từng khoản",
+        "ipa": "/ˈaɪtəmaɪzd/",
+        "example_sentence": "Could you provide an itemized estimate?"
+      },
+      {
+        "word": "substitution",
+        "meaning_vi": "sự thay thế",
+        "ipa": "/ˌsʌbstɪˈtuːʃən/",
+        "example_sentence": "Any substitution requires prior approval."
+      },
+      {
+        "word": "liability",
+        "meaning_vi": "trách nhiệm pháp lý",
+        "ipa": "/ˌlaɪəˈbɪləti/",
+        "example_sentence": "How is liability for late delivery allocated?"
+      },
+      {
+        "word": "clause",
+        "meaning_vi": "điều khoản",
+        "ipa": "/klɔz/",
+        "example_sentence": "I'd amend the cancellation clause to allow partial refunds."
+      }
+    ]
+  },
+  {
+    "title": "Examining Sustainable Fashion Claims",
+    "category": "Shopping",
+    "difficulty_level": "C1",
+    "user_role": "Journalist",
+    "ai_role": "Store Manager",
+    "initial_ai_message": "Our new collection is sustainable. What would you like to know?",
+    "context_description": "Examining Sustainable Fashion Claims. You are the journalist speaking with a store manager. Question the sourcing process.",
+    "goals": [
+      "Question the sourcing process",
+      "Request independent evidence",
+      "Challenge conflicting figures",
+      "Seek a commitment to transparency"
+    ],
+    "vocabulary_items": [
+      {
+        "word": "traceability",
+        "meaning_vi": "khả năng truy xuất nguồn gốc",
+        "ipa": "/ˌtreɪsəˈbɪləti/",
+        "example_sentence": "How do you ensure traceability across suppliers?"
+      },
+      {
+        "word": "audit",
+        "meaning_vi": "kiểm toán",
+        "ipa": "/ˈɔdɪt/",
+        "example_sentence": "Has an external audit verified these figures?"
+      },
+      {
+        "word": "discrepancy",
+        "meaning_vi": "sự chênh lệch",
+        "ipa": "/dɪˈskrɛpənsi/",
+        "example_sentence": "How do you explain the discrepancy between reports?"
+      },
+      {
+        "word": "disclosure",
+        "meaning_vi": "việc công bố thông tin",
+        "ipa": "/dɪsˈkloʊʒər/",
+        "example_sentence": "Will you commit to annual disclosure of supplier data?"
+      }
+    ]
+  }
+]

@@ -29,7 +29,7 @@ class Scenario(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     # Relationships
-    vocabulary_items = relationship("Vocabulary", back_populates="scenario", cascade="all, delete-orphan")
+    vocabulary_items = relationship("Vocabulary", back_populates="scenario", cascade="all, delete-orphan", order_by="Vocabulary.id")
     sessions = relationship("SessionHistory", back_populates="scenario")
 
 
