@@ -25,6 +25,17 @@ export async function loginUser(payload: {
   });
 }
 
+export async function googleAuthUser(payload: {
+  credential: string;
+  level?: string;
+}): Promise<AuthTokenResponse> {
+  return requestJson<AuthTokenResponse>(`${getApiBaseUrl()}/auth/google`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
 export async function logoutUser(): Promise<void> {
   try {
     await requestJson<{ message: string }>(`${getApiBaseUrl()}/auth/logout`, {
