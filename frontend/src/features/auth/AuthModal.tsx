@@ -57,8 +57,16 @@ export function AuthModal({
       setErrorMsg("Vui lòng nhập địa chỉ email.");
       return;
     }
+    if (mode === "register" && (!fullName.trim() || fullName.trim().length > 100)) {
+      setErrorMsg("Nhập họ tên từ 1 đến 100 ký tự.");
+      return;
+    }
+    if (mode === "register" && data.get("confirm") !== password) {
+      setErrorMsg("Hai mật khẩu chưa trùng nhau.");
+      return;
+    }
     if (mode === "register" && password.length < 8) {
-      setErrorMsg("Mật khẩu đăng ký phải có ít nhất 8 ký tự (theo chuẩn PA02).");
+      setErrorMsg("Mật khẩu đăng ký phải có ít nhất 8 ký tự.");
       return;
     }
     if (!secret) {
@@ -146,7 +154,7 @@ export function AuthModal({
                 Họ và tên
               </label>
               <input
-                id="auth-fullname"
+                id="auth-fullname" required maxLength={100}
                 name="full_name"
                 type="text"
                 autoComplete="name"
@@ -210,6 +218,9 @@ export function AuthModal({
               }}
               className="tap-target w-full rounded-md border px-3 py-2 text-sm surface-muted"
             />
+            <label className="block text-sm font-medium pt-3" htmlFor="auth-confirm">Xác nhận mật khẩu</label>
+            <input id="auth-confirm" name="confirm" type={showPassword ? "text" : "password"}
+              autoComplete="new-password" required className="w-full rounded-lg border p-3" />
             <span id="auth-password-help" className="block text-xs" style={{ color: "var(--text-muted)" }}>
               {mode === "register"
                 ? "Tối thiểu 8 ký tự. Cho phép dán mật khẩu từ trình quản lý mật khẩu."
