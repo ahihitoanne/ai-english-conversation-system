@@ -1,9 +1,9 @@
 "use client";
 
-import { vi } from "@/lib/scenarioGuide";
+import { vi, exampleFor } from "@/lib/scenarioGuide";
 import { useEffect, useRef, useState } from "react";
 import { checkGrammar, checkSpeaker, sendTextTurn, transcribeAudio } from "@/lib/api";
-import { guidedQuestion, liveHints, nudge, englishSpeech, starter } from "@/lib/beginnerGuide";
+import { hasStarter, guidedQuestion, liveHints, nudge, englishSpeech, starter } from "@/lib/beginnerGuide";
 import { VoiceActivity } from "@/lib/voiceActivity";
 import { LiveAudio } from "@/lib/liveAudio";
 import type { ChatTurnResponse, Scenario } from "@/types/chat";
@@ -28,7 +28,7 @@ const labels = {
   stopped: "Đã tắt micro",
 };
 
-export function LiveConversation({ session, onClose }: {session: LiveSession; onClose: () => void}) {
+export function LiveConversation({ session, onClose, onFinish, progress: statusLine }: {session: LiveSession; onClose: () => void; onFinish: () => void; progress: React.ReactNode}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const meter = useRef<HTMLMeterElement>(null);
   const skip = useRef<() => void>(() => {});
@@ -37,7 +37,9 @@ export function LiveConversation({ session, onClose }: {session: LiveSession; on
   const [error, setError] = useState("");
   const [heard, setHeard] = useState("");
   const [suggestion, setSuggestion] = useState("");
-  const first = starter(session.scenario.title);
+  const first = hasStarter(session.scenario.title) ? starter(session.scenario.title) : {
+    reply:session.opening, hint:exampleFor(session.scenario.goals[0])?.[1] || session.scenario.vocabulary_items[0]?.example_sentence || ""
+  };
   const [reply, setReply] = useState(session.guided
     ? (session.previous ? guidedQuestion(session.previous.ai_reply) : first.reply) : session.opening);
   const [hint, setHint] = useState(session.previous?.suggested_hints?.[0] || first.hint);
@@ -371,6 +373,7 @@ export function LiveConversation({ session, onClose }: {session: LiveSession; on
   return (
     <dialog ref={dialog} aria-labelledby="live-title" onCancel={e => { e.preventDefault(); leave(); }}>
       <div className="space-y-5 p-5 sm:p-7">
+        <div className="vt-session-strip">{statusLine}</div>
         <h2 id="live-title" className="text-lg font-bold">{vi(session.scenario.title)}</h2>
         <div className="flex flex-wrap gap-2 justify-between items-center text-sm">
           <label className="flex items-center gap-2">
@@ -449,6 +452,7 @@ export function LiveConversation({ session, onClose }: {session: LiveSession; on
               Bật lại micro
             </button>
           )}
+          <button type="button" className="vt-btn" disabled={pending} onClick={onFinish}>Kết thúc và xem báo cáo</button>
           <button type="button" className="tap-target rounded-lg px-4 py-2 font-semibold" disabled={pending && phase === "stopped"}
             style={{background:"var(--danger-bg)",color:"var(--danger-text)"}} onClick={leave}>
             {phase === "stopped" ? "Về phòng luyện" : "Dừng rảnh tay"}

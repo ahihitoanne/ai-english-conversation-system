@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { BookOpen, Settings, Target } from "lucide-react";
 import { vi } from "@/lib/scenarioGuide";
 import { ConversationPreview } from "./ConversationPreview";
@@ -18,6 +18,16 @@ function formatTimer(ms: number): string {
   return `${minutes}:${seconds}`;
 }
 
+function SessionTimer({from}: {from:number | null}) {
+  const [now,setNow] = useState(Date.now);
+  useEffect(() => {
+    if (!from) return;
+    const timer = window.setInterval(() => setNow(Date.now()),1000);
+    return () => window.clearInterval(timer);
+  },[from]);
+  return <time>{formatTimer(from ? Math.max(0,now-from) : 0)}</time>;
+}
+
 export function PracticeRoom({ workspace }: { workspace: Workspace }) {
   const {
     scenarios,
@@ -28,12 +38,9 @@ export function PracticeRoom({ workspace }: { workspace: Workspace }) {
     sessionIdInput,
     setSessionIdInput,
     setSessionStartedAt,
-    turnIndexInput,
     setTurnIndexInput,
     sessionError,
-    setSessionError,
     turnIndexError,
-    setTurnIndexError,
     draft,
     setDraft,
     live,
@@ -53,8 +60,6 @@ export function PracticeRoom({ workspace }: { workspace: Workspace }) {
     setStatusMessage,
     turns,
     setTurns,
-    sessionInputRef,
-    turnInputRef,
     textAreaRef,
     fileInputRef,
     recorder,
@@ -69,7 +74,6 @@ export function PracticeRoom({ workspace }: { workspace: Workspace }) {
     handleTextSubmit,
     handleTextareaKeyDown,
     handleUseHint,
-    handleCreateSession,
     handleCompleteSession,
   } = workspace;
   const topAudioTools = (
@@ -152,10 +156,8 @@ export function PracticeRoom({ workspace }: { workspace: Workspace }) {
           )}
         </div>
 
-        <div className="vt-audio-pane is-upload">
-          <div className="vt-audio-head">
-            <h3>Tải lên tệp âm thanh</h3>
-          </div>
+        <details className="vt-audio-pane is-upload">
+          <summary className="cursor-pointer font-semibold">Tải lên tệp âm thanh</summary>
           <label htmlFor="audio-file-input" className="text-xs" style={{ color: "#3b5d8c" }}>
             Chọn file (mp3, wav, m4a, webm...)
           </label>
@@ -184,7 +186,7 @@ export function PracticeRoom({ workspace }: { workspace: Workspace }) {
               {manualFallbackMode ? "Nghe & nhập" : "Nhận dạng tệp"}
             </button>
           </div>
-        </div>
+        </details>
       </div>
 
       {isSubmitting && (
@@ -289,92 +291,7 @@ export function PracticeRoom({ workspace }: { workspace: Workspace }) {
         <strong>Lưu ý riêng tư:</strong> Chỉ lưu văn bản (không lưu file ghi âm). Không đọc/nhập
         SĐT, CCCD, mật khẩu.
       </div>
-      <details open={!!sessionError || !!turnIndexError || undefined} className="vt-session-meta">
-        <summary className="cursor-pointer font-semibold text-[#475569] hover:text-[#0f172a]">
-          Thông số phiên {sessionIdInput ? `(#${sessionIdInput} · Lượt ${turnIndexInput})` : "(tự động tạo khi gửi)"}
-        </summary>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          <div className="flex flex-col gap-1">
-            <label htmlFor="session-id" className="text-xs font-semibold">
-              Session ID
-            </label>
-            <div className="flex gap-2">
-              <input
-                ref={sessionInputRef}
-                id="session-id"
-                name="session_id"
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9]*"
-                value={sessionIdInput}
-                onChange={(e) => {
-                  setSessionIdInput(e.target.value);
-                  if (sessionError) setSessionError(null);
-                }}
-                aria-invalid={sessionError ? "true" : undefined}
-                aria-describedby={sessionError ? "session-id-error" : "session-id-help"}
-                placeholder="Tự động tạo khi gửi"
-                className="tap-target w-full rounded-md border px-3 py-1.5 text-xs surface-muted"
-              />
-              <button
-                type="button"
-                onClick={handleCreateSession}
-                disabled={isSubmitting || selectedScenarioId === null}
-                className="tap-target shrink-0 rounded-md border bg-white px-3 py-1.5 text-xs font-semibold disabled:opacity-60"
-                style={{ borderColor: "var(--border)" }}
-              >
-                Tạo mới
-              </button>
-            </div>
-            <span id="session-id-help" className="text-[11px] text-[#64748b]">
-              Dùng chung giữa Luyện từng lượt và Bật mic luyện nói.
-            </span>
-            {sessionError && (
-              <span id="session-id-error" className="text-xs font-medium text-[#b91c1c]">
-                {sessionError}
-              </span>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <label htmlFor="turn-index" className="text-xs font-semibold">
-              Lượt nói hiện tại <span aria-hidden="true">*</span>
-            </label>
-            <div className="flex gap-2">
-              <input
-                ref={turnInputRef}
-                id="turn-index"
-                name="turn_index"
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9]+"
-                required
-                value={turnIndexInput}
-                onChange={(e) => {
-                  setTurnIndexInput(e.target.value);
-                  if (turnIndexError) setTurnIndexError(null);
-                }}
-                aria-invalid={turnIndexError ? "true" : undefined}
-                aria-describedby={turnIndexError ? "turn-index-error" : undefined}
-                className="tap-target w-full rounded-md border px-3 py-1.5 text-xs surface-muted"
-              />
-              <button
-                type="button"
-                onClick={() => setTurnIndexInput("1")}
-                className="tap-target shrink-0 rounded-md border bg-white px-3 py-1.5 text-xs font-medium"
-                style={{ borderColor: "var(--border)" }}
-              >
-                Về 1
-              </button>
-            </div>
-            {turnIndexError && (
-              <span id="turn-index-error" className="text-xs font-medium text-[#b91c1c]">
-                {turnIndexError}
-              </span>
-            )}
-          </div>
-        </div>
-      </details>
+      {(sessionError || turnIndexError) && <p role="alert">{sessionError || turnIndexError}</p>}
       <div role="status" aria-live="polite" className="visually-hidden">
         {statusMessage}
       </div>
@@ -395,7 +312,16 @@ export function PracticeRoom({ workspace }: { workspace: Workspace }) {
 
   return (
     <main className="vt-practice-shell">
-      {live && <LiveConversation session={live} onClose={() => setLive(null)} />}
+      <div className="vt-session-strip">
+        <strong>{activeScenario ? vi(activeScenario.title) : "Luyện nói"}</strong>
+        <SessionTimer from={workspace.sessionStartedAt}/>
+        <span>{turns.length} lượt · {usedVocabWords.length}/{activeScenario?.vocabulary_items.length ?? 0} từ</span>
+        <button className="vt-btn" aria-pressed={manualFallbackMode} disabled={isSubmitting || isCompleting || recorder.status==="recording"}
+          onClick={() => setManualFallbackMode(!manualFallbackMode)}>{manualFallbackMode ? "Dùng lại AI" : "Dùng câu mẫu"}</button>
+        {sessionIdInput && <button className="vt-btn dark-btn" disabled={isSubmitting || isCompleting || recorder.status==="recording"} onClick={handleCompleteSession}>Kết thúc</button>}
+      </div>
+      {live && <LiveConversation session={live} onClose={() => setLive(null)} onFinish={handleCompleteSession}
+        progress={<><SessionTimer from={workspace.sessionStartedAt}/> · {achievedGoalsSet.size}/{activeScenario?.goals.length} nhiệm vụ · {usedVocabWords.length}/{activeScenario?.vocabulary_items.length} từ</>} />}
 
       <div className="vt-practice-toolbar" role="toolbar" aria-label="Tiện ích phòng luyện">
         <button
@@ -530,6 +456,11 @@ export function PracticeRoom({ workspace }: { workspace: Workspace }) {
             onSelect={(id) => {
               closeModal(scenarioDialogRef);
               if (id === selectedScenarioId) return;
+              if (sessionIdInput && !window.confirm("Đổi bài và rời phiên chưa tổng kết?")) return;
+              setDraft(null);
+              recorder.clearRecording();
+              setSelectedFile(null);
+              setTextInput("");
               setSessionIdInput("");
               setSessionStartedAt(null);
               setSelectedScenarioId(id);

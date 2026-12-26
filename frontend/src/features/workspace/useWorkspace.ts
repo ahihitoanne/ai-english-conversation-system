@@ -108,8 +108,6 @@ export function useWorkspace() {
   // Post-session summary state (US05 / PB24)
   const [latestSummary, setLatestSummary] = useState<SessionSummary | null>(null);
 
-  const sessionInputRef = useRef<HTMLInputElement | null>(null);
-  const turnInputRef = useRef<HTMLInputElement | null>(null);
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -228,6 +226,13 @@ export function useWorkspace() {
   };
 
   const handleStartPracticeFromLibrary = async (scenario: Scenario, handsFree = false) => {
+    if (isSubmitting || isCompleting) return;
+    if (sessionIdInput && !window.confirm("Bắt đầu bài mới? Phiên đang luyện sẽ chưa có báo cáo.")) return;
+    setDraft(null);
+    recorder.clearRecording();
+    setSelectedFile(null);
+    setTextInput("");
+    setSessionStartedAt(null);
     setSessionIdInput("");
     setSelectedScenarioId(scenario.id);
     setTurns([]);
@@ -283,14 +288,12 @@ export function useWorkspace() {
     const sessionCheck = parseOptionalPositiveInt(sessionIdInput);
     if (!sessionCheck.valid) {
       setSessionError("Session ID phải là số nguyên dương hoặc để trống.");
-      sessionInputRef.current?.focus();
       return null;
     }
 
     const turnCheck = parseOptionalPositiveInt(turnIndexInput);
     if (!turnCheck.valid || turnCheck.value === null) {
       setTurnIndexError("Turn index phải là số nguyên >= 1.");
-      turnInputRef.current?.focus();
       return null;
     }
 
@@ -487,44 +490,21 @@ export function useWorkspace() {
     textAreaRef.current?.focus();
   };
 
-  const handleCreateSession = async () => {
-    setSubmitError(null);
-    setSessionError(null);
-    if (selectedScenarioId === null) {
-      setSubmitError("Chưa chọn kịch bản để tạo session.");
-      return;
-    }
-    setIsSubmitting(true);
-    try {
-      const created = await createSession(selectedScenarioId);
-      setSessionIdInput(String(created.session_id));
-      setSessionStartedAt(Date.now());
-      setTurns([]);
-      setTurnIndexInput("1");
-      const intro = created.initial_ai_message
-        ? ` · AI mở đầu: "${created.initial_ai_message}"`
-        : "";
-      setStatusMessage(`Đã tạo session mới #${created.session_id}${intro}`);
-    } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : String(error));
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   const handleCompleteSession = async () => {
+    if (isCompleting || isSubmitting || !window.confirm("Kết thúc buổi luyện và xem báo cáo?")) return;
+    setLive(null);
     setSubmitError(null);
     const parsedSession = parseOptionalPositiveInt(sessionIdInput);
     if (!parsedSession.valid || parsedSession.value === null) {
       setSubmitError(
-        "Bạn cần bấm 'Tạo Session' trước khi kết thúc phiên để lưu điểm và báo cáo vào PostgreSQL.",
+        "Hãy bắt đầu một lượt luyện trước khi xem báo cáo.",
       );
       return;
     }
 
     const durationSec = sessionStartedAt
-      ? Math.max(10, Math.round((Date.now() - sessionStartedAt) / 1000))
-      : Math.max(15, turns.length * 25);
+      ? Math.max(0, Math.round((Date.now() - sessionStartedAt) / 1000))
+      : 0;
 
     setIsCompleting(true);
     try {
@@ -532,6 +512,9 @@ export function useWorkspace() {
         duration_seconds: durationSec,
         target_vocab_used: usedVocabWords,
       });
+      setSessionStartedAt(null);
+      recorder.clearRecording();
+      setSelectedFile(null);
       setLatestSummary(summary);
       setSessionIdInput("");
       if (currentUser) {
@@ -574,6 +557,7 @@ export function useWorkspace() {
     scenariosLoading,
     scenariosError,
     sessionIdInput,
+    sessionStartedAt,
     setSessionIdInput,
     setSessionStartedAt,
     turnIndexInput,
@@ -609,8 +593,6 @@ export function useWorkspace() {
     setTurns,
     latestSummary,
     setLatestSummary,
-    sessionInputRef,
-    turnInputRef,
     textAreaRef,
     fileInputRef,
     recorder,
@@ -627,7 +609,6 @@ export function useWorkspace() {
     handleTextSubmit,
     handleTextareaKeyDown,
     handleUseHint,
-    handleCreateSession,
     handleCompleteSession,
     isAdmin,
     navigate,

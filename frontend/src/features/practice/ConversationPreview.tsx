@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { BookOpen, Mic, Volume2 } from "lucide-react";
 import type { Scenario, TurnLogItem } from "@/types/chat";
-import { vi } from "@/lib/scenarioGuide";
+import { exampleFor, vi } from "@/lib/scenarioGuide";
 import { englishSpeech, hasStarter, starter } from "@/lib/beginnerGuide";
 
 interface Props {
@@ -34,7 +34,7 @@ export function ConversationPreview({
   const intro = starter(selected.title);
   const customOpening = !hasStarter(selected.title) && selected.initial_ai_message;
   const question = response?.ai_reply || customOpening || englishSpeech(intro.reply);
-  const answer = response ? response.user_text : customOpening ? "" : intro.hint;
+  const answer = response ? response.user_text : customOpening ? exampleFor(selected.goals[0])?.[1] || selected.vocabulary_items[0]?.example_sentence : intro.hint;
 
   useEffect(() => {
     setVocab(false);
