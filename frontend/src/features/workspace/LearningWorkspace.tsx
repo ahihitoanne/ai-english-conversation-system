@@ -10,7 +10,9 @@ import { SessionReportView } from "@/features/learning/SessionReportView";
 
 import { Navigation } from "./Navigation";
 import { HomePage } from "../home/HomePage";
+import { Dictionary } from "../library/Dictionary";
 import "./theme.css";
+import "./routes.css";
 
 export function LearningWorkspace() {
   const workspace = useWorkspace();
@@ -26,11 +28,7 @@ export function LearningWorkspace() {
     health,
     healthError,
     scenarios,
-    topics,
-    libraryFilters,
     setLibraryFilters,
-    selectedScenarioId,
-    setSelectedScenarioId,
     scenariosLoading,
     scenariosError,
     manualFallbackMode,
@@ -38,7 +36,6 @@ export function LearningWorkspace() {
     latestSummary,
     setLatestSummary,
     loadBackendData,
-    activeScenario,
     handleLogout,
     handleStartPracticeFromLibrary,
     isAdmin,
@@ -58,10 +55,10 @@ export function LearningWorkspace() {
         }}
         logout={handleLogout}
         hasReport={!!latestSummary}
-        search={(search) => setLibraryFilters({ category: "", difficulty: "", search })}
+        search={(search) => {workspace.setLibraryPage(1); setLibraryFilters({ category: "", difficulty: "", search });}}
       />
       {activeView === "home" && (
-        <HomePage
+        <HomePage key={currentUser?.id ?? "guest"} workspace={workspace}
           scenarios={scenarios}
           error={scenariosError}
           loading={scenariosLoading}
@@ -69,6 +66,7 @@ export function LearningWorkspace() {
           navigate={navigate}
           live={!manualFallbackMode && !isSubmitting}
           byLevel={(difficulty) => {
+            workspace.setLibraryPage(1);
             setLibraryFilters({ category: "", difficulty, search: "" });
             navigate("library");
           }}
@@ -77,21 +75,16 @@ export function LearningWorkspace() {
       )}
       <div className={activeView === "home" ? "" : "vt-content space-y-6"}>
         {/* VIEW 1: SCENARIO LIBRARY & VOCAB WARM-UP (MH02 & MH03) */}
-        {activeView === "library" && (
-          <ScenarioLibraryView
-            key={JSON.stringify(libraryFilters)}
-            scenarios={scenarios}
-            topics={topics}
-            selectedScenarioId={selectedScenarioId}
-            isLoading={scenariosLoading}
-            loadError={scenariosError}
-            filters={libraryFilters}
-            onApplyFilters={setLibraryFilters}
-            onSelectScenario={setSelectedScenarioId}
-            onStartPractice={handleStartPracticeFromLibrary}
-            handsFreeAvailable={!manualFallbackMode && !isSubmitting}
-          />
-        )}
+        {(activeView === "library" || activeView === "lesson") &&
+          <ScenarioLibraryView key={currentUser?.id ?? "guest"} workspace={workspace}/>}
+        {activeView === "dictionary" && <main className="vt-library">
+          <h1>Từ điển tiếng Anh</h1>
+          <Dictionary open={id => setActiveView("lesson", id)} />
+        </main>}
+        {activeView === "report" && !latestSummary && <div className="vt-brief">
+          <h2>Chưa mở báo cáo</h2>
+          <button className="vt-btn" onClick={() => navigate("history")}>Chọn phiên trong lịch sử</button>
+        </div>}
 
         {/* VIEW 2: VOICE PRACTICE ROOM (MH04) */}
         {activeView === "practice" && <PracticeRoom workspace={workspace} />}
@@ -100,10 +93,11 @@ export function LearningWorkspace() {
         {activeView === "report" && latestSummary && (
           <SessionReportView
             summary={latestSummary}
+            lesson={scenarios.find(s => s.id === latestSummary.scenario_id)}
             streakCount={currentUser?.streak_count}
             onRetryScenario={() => {
               const target =
-                scenarios.find((s) => s.id === latestSummary.scenario_id) ?? activeScenario;
+                scenarios.find((s) => s.id === latestSummary.scenario_id);
               if (target) {
                 handleStartPracticeFromLibrary(target);
               } else {
@@ -116,8 +110,8 @@ export function LearningWorkspace() {
         )}
 
         {/* VIEW 4: LEARNING HISTORY & PROFILE (MH06 - PB25) */}
-        {activeView === "history" && (
-          <HistoryAndProfileView
+        {(activeView === "history" || activeView === "profile") && (
+          <HistoryAndProfileView subTab={activeView} setSubTab={navigate}
             currentUser={currentUser}
             onRequireLogin={() => {
               setAuthModalMode("login");
@@ -126,7 +120,7 @@ export function LearningWorkspace() {
             onUserUpdated={setCurrentUser}
             onOpenReport={(summary) => {
               setLatestSummary(summary);
-              setActiveView("report");
+              setActiveView("report", summary.session_id);
             }}
           />
         )}
@@ -149,9 +143,7 @@ export function LearningWorkspace() {
           <button onClick={() => navigate("home")}>Trang chủ</button>
           <button onClick={() => navigate("library")}>Thư viện</button>
           <button onClick={() => navigate("history")}>Lịch sử và hồ sơ</button>
-          <button onClick={() => navigate("admin")}>
-            {isAdmin ? "Quản trị nội dung" : "Cổng quản trị"}
-          </button>
+          {isAdmin && <button onClick={() => navigate("admin")}>Quản trị nội dung</button>}
         </div>
         <div>
           <small>© 2026 VocabTalk</small>

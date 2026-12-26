@@ -1,13 +1,13 @@
 import {
   AudioLines, LogOut, Menu, Search, X, Home, Library, History, ChartColumn,
-  ShieldCheck, UserRound, UserPlus, LogIn, type LucideIcon,
+  BookOpen, ShieldCheck, UserRound, UserPlus, LogIn, type LucideIcon,
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { PracticeSettings } from "./PracticeSettings";
 import type { Workspace } from "./useWorkspace";
 import type { UserProfile } from "@/types/chat";
 
-export type ActiveView = "home" | "library" | "practice" | "report" | "history" | "admin";
+export type ActiveView = "home" | "lesson" | "dictionary" | "profile" | "library" | "practice" | "report" | "history" | "admin";
 
 interface Props {
   settings: Workspace;
@@ -33,7 +33,7 @@ export function Navigation({ settings, view, navigate, user, auth, logout, hasRe
     auth(mode);
   };
   const link = (target: ActiveView, title: string, Icon: LucideIcon) => (
-    <button aria-current={view === target ? "page" : undefined} onClick={() => go(target)}>
+    <button aria-current={(view === target || (view === "lesson" && target === "library")) ? "page" : undefined} onClick={() => go(target)}>
       <Icon size={20} /> {title}
     </button>
   );
@@ -75,7 +75,7 @@ export function Navigation({ settings, view, navigate, user, auth, logout, hasRe
         </form>
         {user ? (
           <>
-            <button className="vt-icon vt-profile" aria-label="Hồ sơ" onClick={() => go("history")}>
+            <button className="vt-icon vt-profile" aria-label="Hồ sơ" onClick={() => go("profile")}>
               <UserRound size={22} />
             </button>
             <button className="vt-btn" onClick={logout}>
@@ -86,6 +86,16 @@ export function Navigation({ settings, view, navigate, user, auth, logout, hasRe
           <button className="vt-btn" onClick={() => signIn("login")}><LogIn size={17} /> Đăng nhập</button>
         )}
       </div>
+      <nav className="vt-route-bar" aria-label="Khu vực học tập">
+        {link("home", "Hôm nay", Home)}
+        {link("library", "Thư viện", Library)}
+        {link("dictionary", "Từ điển", BookOpen)}
+        {link("practice", "Luyện nói", AudioLines)}
+        {link("history", "Lịch sử", History)}
+        {hasReport && link("report", "Báo cáo", ChartColumn)}
+        {user && link("profile", "Hồ sơ", UserRound)}
+        {settings.isAdmin && link("admin", "Quản trị", ShieldCheck)}
+      </nav>
       <dialog
         ref={drawer}
         id="vt-drawer"
@@ -103,7 +113,9 @@ export function Navigation({ settings, view, navigate, user, auth, logout, hasRe
           {link("library", "Thư viện", Library)}
           {link("practice", "Phòng luyện", AudioLines)}
           {hasReport && link("report", "Báo cáo", ChartColumn)}
-          {link("history", "Lịch sử và hồ sơ", History)}
+          {link("dictionary", "Từ điển", BookOpen)}
+          {link("history", "Lịch sử học", History)}
+          {link("profile", "Hồ sơ cá nhân", UserRound)}
           {user && (user.is_admin || user.role === "admin") && link("admin", "Quản trị", ShieldCheck)}
         </nav>
         <PracticeSettings workspace={settings} />

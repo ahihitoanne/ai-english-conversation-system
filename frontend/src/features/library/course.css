@@ -1,0 +1,62 @@
+.vt-course-top, .vt-progress, .vt-progress button {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+.vt-course-levels {
+  display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px; margin:18px 0;
+}
+.vt-course-levels button {
+  padding:10px 14px; border:1px solid var(--border); border-radius:12px;
+  background:#f7f9fb; text-align:left;
+}
+.vt-course-levels b {font-size:21px; display:block;}
+.vt-course-levels button:hover {border-color:var(--text);}
+.vt-course-levels button[aria-pressed=true] {background:#ffedac; border-color:var(--text); box-shadow:2px 3px var(--text);}
+.vt-progress {padding:12px 16px; border-radius:12px; background:#e3f5f0; color:#154f49;}
+.vt-progress progress {display:block; height:6px; margin-top:6px; accent-color:#146956;}
+.vt-progress button {font-weight:700; text-align:left; flex-wrap:nowrap;}
+.vt-progress button:hover {text-decoration:underline;}
+.vt-course {display:grid; grid-template-columns:minmax(255px, 26%) minmax(0,1fr); gap:22px; align-items:start;}
+.vt-course nav {
+  display:grid; grid-template-columns:minmax(0,1fr); max-height: min(75vh,740px);
+  overflow:auto; padding:1px 9px 8px 1px; align-content:start; gap:8px;
+}
+.vt-course nav button {text-align:left; gap:12px; border-color:var(--border); border-radius:12px;}
+.vt-course nav button b {
+  display:grid; place-items:center; width:32px; height:32px; background:#f1f4f6;
+  border-radius:50%; font-size:14px; flex:none;
+}
+.vt-course nav [aria-pressed=true] b {background:var(--text); color:white;}
+.vt-course nav small {display:block; font-size:13px;}
+.vt-course .vt-lesson {scroll-margin-top:14px; overflow-wrap:anywhere;}
+.vt-course .vt-lesson-body {grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:18px; padding:20px;}
+.vt-course .vt-actions {display:flex; flex-wrap:wrap; justify-content:center; gap:10px;}
+.vt-course .vt-lesson h2 {font-size:clamp(22px,2vw,29px);}
+.vt-course .vt-try .vt-sample {font-size:clamp(19px,1.65vw,24px);}
+.vt-dictionary {display:grid; gap:14px;}
+.vt-dictionary a {text-decoration:underline;}
+.vt-dictionary > small, .vt-definitions small {color:var(--text-muted);}
+.vt-definitions {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr)); gap:16px;}
+.vt-definitions article {border:1px solid var(--border); border-radius:16px; padding:18px; overflow-wrap:anywhere;}
+.vt-definitions article:has(button) {background:#eff8fc; border-color:#9dcad9;}
+.vt-definitions h3 {font-size:23px; font-weight:700; margin:4px 0;}
+.vt-definitions h3 small {font-size:16px; font-weight:400;}
+.vt-definitions blockquote {font-style:italic; border-left:3px solid #f6cd62; padding-left:10px; margin:12px 0;}
+.vt-definitions button {margin-top:10px;}
+@media(max-width:989px) {
+  .vt-course {grid-template-columns:minmax(0,1fr); gap:14px;}
+  .vt-course nav {display:flex; flex-wrap:nowrap; max-height:none; padding-bottom:10px;}
+  .vt-course nav button {flex:0 0 225px;}
+  .vt-course-levels button {padding:8px; font-size:14px;}
+}
+@media(max-width:700px) {
+  .vt-course-levels {gap:6px; margin:12px 0;}
+  .vt-course-levels span {display:none;}
+  .vt-course-levels button {padding:10px 0; text-align:center;}
+  .vt-course-levels b {font-size:15px;}
+  .vt-course .vt-lesson-body {grid-template-columns:minmax(0,1fr); padding:12px;}
+  .vt-progress {gap:5px; font-size:15px;}
+  .vt-library form select {grid-column:1/-1;}
+  .vt-course-top h1 {font-size:22px;}
+  .vt-course-top .vt-btn {font-size:14px; padding:8px;}
+  .vt-library .vt-dictionary form {grid-template-columns:minmax(0,1fr) auto;}
+}
