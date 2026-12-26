@@ -105,7 +105,7 @@ def lookup(q: str = Query(min_length=1, max_length=100), offset: int = Query(0, 
         return []
     prefix = term.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%"
     rows = db.execute(text("""
-        SELECT d.id, lemma, pos, definition, source,
+        SELECT d.id, lemma, d.pos, definition, source,
                coalesce(v.example_sentence,example) AS example, coalesce(v.ipa,d.ipa) AS ipa,
                v.scenario_id
         FROM dictionary_senses d
